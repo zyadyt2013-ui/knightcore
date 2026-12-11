@@ -21,9 +21,22 @@ python3 -m http.server 8000
 
 Then visit `http://localhost:8000`.
 
+## Deploy to GitHub Pages
+
+The site is deployed from the repository root without a build step. After enabling
+GitHub Pages, pushes to `main` deploy automatically:
+
+1. In the repository, open **Settings** → **Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Wait for the **Deploy to GitHub Pages** workflow to finish.
+
+The published site will be available at
+<https://zyadyt2013-ui.github.io/knightcore/>.
+
 ## Repository
 
 - `index.html` - Complete KnightCore app
+- `favicon.svg` - Browser tab icon
 - `robots.txt` - Search crawler permissions
 
 ## Credits
