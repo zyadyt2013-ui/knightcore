@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -29,7 +30,56 @@ jobs:
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: .
+      - name: Wait for Pages artifact availability
+        env:
+          ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node <<'NODE'
+          const apiUrl = process.env.GITHUB_API_URL || `${process.env.GITHUB_SERVER_URL}/api/v3`;
+          const url = `${apiUrl}/repos/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}/artifacts?per_page=100`;
+          const deadline = Date.now() + 60000;
+
+          async function waitForArtifact() {
+            while (Date.now() < deadline) {
+              const response = await fetch(url, {
+                headers: {
+                  accept: 'application/vnd.github+json',
+                  authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+                  'x-github-api-version': '2022-11-28'
+                }
+              });
+              if (!response.ok) {
+                throw new Error(`Could not check Pages artifacts: HTTP ${response.status}`);
+              }
+
+              const { artifacts = [] } = await response.json();
+              const matches = artifacts.filter((artifact) =>
+                artifact.name === process.env.ARTIFACT_NAME && !artifact.expired
+              );
+              if (matches.length === 1) {
+                console.log(`Artifact ${process.env.ARTIFACT_NAME} is ready.`);
+                return;
+              }
+              if (matches.length > 1) {
+                throw new Error(`Found multiple artifacts named ${process.env.ARTIFACT_NAME}.`);
+              }
+
+              console.log(`Waiting for artifact ${process.env.ARTIFACT_NAME} to appear...`);
+              await new Promise((resolve) => setTimeout(resolve, 2000));
+            }
+            throw new Error(`Artifact ${process.env.ARTIFACT_NAME} was not available within 60 seconds.`);
+          }
+
+          waitForArtifact().catch((error) => {
+            console.error(error);
+            process.exitCode = 1;
+          });
+          NODE
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
