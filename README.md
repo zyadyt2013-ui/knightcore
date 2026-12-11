@@ -1,14 +1,13 @@
 # KnightCore
 
-KnightCore is a free, browser-based chess app for pass-and-play games or playing against a lightweight local bot.
+KnightCore is a free, browser-based chess analysis and play app with built-in engine fallbacks.
 
 ## Features
 
-- Interactive 8 x 8 chess board
-- Pass-and-play and local bot modes
-- Legal move filtering and check/checkmate/stalemate detection
-- Move history, FEN display, board flipping, and undo
-- Bug-report email and clipboard tools
+- Interactive chessboard with castling, en passant, promotion, hints, and move navigation
+- Stockfish, Maia 3, and Lc0 profiles, with a built-in local engine fallback
+- Live evaluations, engine lines, opening labels, move ratings, and accuracy
+- FEN/PGN import and export, clocks, board themes, and bug-report tools
 - Responsive desktop and mobile layout
 
 ## Use
