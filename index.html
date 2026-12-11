@@ -437,7 +437,7 @@ html, body {
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
-  touch-action: none;
+  touch-action: pan-y pinch-zoom;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
   background: var(--dk);
   border: 1px solid var(--bd);
@@ -2949,6 +2949,13 @@ td:first-child {
           } catch (_) {
             dragFrom = null;
           }
+        });
+
+        boardEl.addEventListener('pointercancel', () => {
+          if (!dragFrom) return;
+          dragFrom = null;
+          sel = null;
+          render();
         });
 
         boardEl.addEventListener('click', (e) => {
