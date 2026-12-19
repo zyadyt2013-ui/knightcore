@@ -437,7 +437,7 @@ html, body {
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
-  touch-action: none;
+  touch-action: manipulation;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
   background: var(--dk);
   border: 1px solid var(--bd);
@@ -1266,7 +1266,6 @@ td:first-child {
   class FallbackChess {
     constructor(fen) {
       this._history = [];
-      this._header = {};
       this.load(fen || START_FEN);
     }
     _clone() {
@@ -1628,81 +1627,8 @@ td:first-child {
     history(opts = {}) {
       return opts.verbose ? this._history.map((x) => x.move) : this._history.map((x) => x.move.san);
     }
-    header() { return { ...this._header }; }
-    load_pgn(pgn) {
-      if (typeof pgn !== 'string') return false;
-      const headers = {};
-      const moveLines = [];
-      for (const line of pgn.replace(/\r\n?/g, '\n').split('\n')) {
-        const tag = line.match(/^\s*\[([A-Za-z0-9_]+)\s+"((?:\\.|[^"\\])*)"\]\s*$/);
-        if (tag) {
-          headers[tag[1]] = tag[2].replace(/\\(["\\])/g, '$1');
-        } else {
-          moveLines.push(line);
-        }
-      }
-
-      const initialFen = headers.FEN || START_FEN;
-      if (!this.validate_fen(initialFen).valid) return false;
-      this.load(initialFen);
-      this._header = headers;
-
-      let moveText = moveLines.join('\n')
-        .replace(/\{[^}]*\}/g, ' ')
-        .replace(/;[^\n]*/g, ' ');
-      let previous;
-      do {
-        previous = moveText;
-        moveText = moveText.replace(/\([^()]*\)/g, ' ');
-      } while (moveText !== previous);
-
-      let result = '';
-      for (const rawToken of moveText.match(/[^\s]+/g) || []) {
-        const sanToken = rawToken
-          .replace(/^\d+\.(?:\.\.)?/, '')
-          .replace(/\$\d+$/, '')
-          .replace(/[!?]+$/, '');
-        if (!sanToken) continue;
-        if (/^(1-0|0-1|1\/2-1\/2|\*)$/.test(sanToken)) {
-          result = sanToken;
-          break;
-        }
-
-        const san = sanToken.replace(/e\.p\.$/i, '').replace(/[+#]+$/, '').replace(/0/g, 'O');
-        if (!san) continue;
-        const legalMoves = this.moves({ verbose: true });
-        let matches;
-        if (san === 'O-O' || san === 'O-O-O') {
-          const flag = san === 'O-O' ? 'k' : 'q';
-          matches = legalMoves.filter((move) => move.flags === flag);
-        } else {
-          const parts = san.match(/^([KQRBN])?([a-h]?[1-8]?)(x?)([a-h][1-8])(?:=?([QRBN]))?$/);
-          if (!parts) return false;
-          const piece = (parts[1] || 'P').toLowerCase();
-          const disambiguation = parts[2];
-          const capture = Boolean(parts[3]);
-          const to = parts[4];
-          const promotion = parts[5] ? parts[5].toLowerCase() : null;
-          const sourceFile = disambiguation.match(/[a-h]/);
-          const sourceRank = disambiguation.match(/[1-8]/);
-          matches = legalMoves.filter((move) =>
-            move.piece === piece &&
-            move.to === to &&
-            (!sourceFile || move.from[0] === sourceFile[0]) &&
-            (!sourceRank || move.from[1] === sourceRank[0]) &&
-            Boolean(move.captured) === capture &&
-            (promotion ? move.promotion === promotion : !move.promotion));
-        }
-        if (matches.length !== 1) return false;
-        const move = matches[0];
-        const played = this.move({ from: move.from, to: move.to, promotion: move.promotion });
-        if (!played) return false;
-        played.san = sanToken;
-      }
-
-      if (result && !this._header.Result) this._header.Result = result;
-      return this._history.length > 0 || Boolean(this._header.Result);
-    }
+    header() { return {}; }
+    load_pgn() { return false; }
   }
 
   function createChess(fen) {
@@ -2557,7 +2483,6 @@ td:first-child {
           const fb = chess.fen();
           const played = chess.move({ from: m.from, to: m.to, promotion: m.promotion });
           if (!played) break;
-          played.san = m.san;
           const att = chess.moves({ verbose: true }).some((x) => x.to === played.to && x.captured);
           const sac = ['n', 'b', 'r', 'q'].includes(played.piece) && att && ((PVAL[played.piece] || 0) - (played.captured ? (PVAL[played.captured] || 0) : 0)) >= 2;
           hist.push({
@@ -2882,7 +2807,7 @@ td:first-child {
           cnt[x.color][x.cls] = (cnt[x.color][x.cls] || 0) + 1;
           accPts[x.color].push(scoreMap[x.cls] ?? 80);
         }
-        const tag = (x.m.flags && x.m.flags.includes('e')) ? ' e.p.' : '';
+        const tag = (x.m.flags && x.m.flags.includes('e')) ? ' e.p.' : x.m.promotion ? `=${x.m.promotion.toUpperCase()}` : '';
         const plyOffset = startsBlack ? i + 1 : i;
         const moveNum = baseMoveNum + Math.floor(plyOffset / 2);
         const numLabel = x.color === 'w' ? `<span class="mut">${moveNum}.</span>` : (i === 0 ? `<span class="mut">${moveNum}...</span>` : '');
