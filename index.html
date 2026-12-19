@@ -927,9 +927,47 @@ td:first-child {
 .dev-link:hover {
   text-decoration: underline;
 }
+
+/* ===== KnightCore v1.1 additions ===== */
+#kcLoader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 38%,#16243a 0%,#0b1220 64%);color:#e2e8f0;padding:24px;transition:opacity .55s ease,visibility .55s ease}
+#kcLoader.done{opacity:0;visibility:hidden;pointer-events:none}
+.kcl-inner{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;width:min(320px,86vw)}
+.kcl-crest{width:108px;height:108px;filter:drop-shadow(0 0 18px rgba(45,212,191,.45));animation:kclFloat 2.4s ease-in-out infinite}
+.kcl-title{font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-weight:700;font-size:30px;letter-spacing:.5px;color:#f8fafc}
+.kcl-title span{color:#2dd4bf}
+.kcl-sub{font-size:14px;color:#94a3b8;min-height:20px}
+.kcl-bar{width:100%;height:6px;border-radius:99px;background:rgba(148,163,184,.22);overflow:hidden}
+.kcl-bar i{display:block;height:100%;width:8%;border-radius:99px;background:linear-gradient(90deg,#14b8a6,#5eead4);transition:width .5s ease}
+.kcl-ver{font-size:11px;color:#64748b;letter-spacing:.4px}
+@keyframes kclFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.kcl-crest{animation:none}#kcLoader,.kcl-bar i{transition:none}}
+.gear-btn.has-new{position:relative}
+.gear-btn.has-new::after{content:'';position:absolute;top:1px;right:1px;width:10px;height:10px;border-radius:50%;background:#a855f7;border:2px solid var(--card)}
+.log-ver{margin:0 0 6px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.log-tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--ac-soft);color:var(--ac)}
+.log-date{font-size:12px;color:var(--mut);font-weight:500}
+.log-list{margin:0 0 16px;padding-left:18px;font-size:13.5px;line-height:1.55}
+.log-list li{margin:4px 0}
 </style>
 </head>
 <body>
+<div id="kcLoader" role="status" aria-live="polite" aria-label="Loading KnightCore">
+  <div class="kcl-inner">
+    <svg class="kcl-crest" viewBox="0 0 64 64" role="img" aria-label="KnightCore crest">
+        <polygon points="32,4 37,13 32,10 27,13" fill="#f8fafc" stroke="#0b1220" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M18 25C18 16 24.2 12 32 12C39.8 12 46 16 46 25L41 23L32 16L23 23Z" fill="#f8fafc" stroke="#0b1220" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M32 16L13 13L17 23L13 33L21 31L18 44L32 57Z" fill="#cbd5e1" stroke="#0b1220" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M32 16L51 13L47 23L51 33L43 31L46 44L32 57Z" fill="#94a3b8" stroke="#0b1220" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M21 29L32 33L43 29L36 35L35 47L29 47L28 35Z" fill="#0f172a" stroke="#0b1220" stroke-width="1.3" stroke-linejoin="round"/>
+        <line x1="32" y1="10" x2="32" y2="56" stroke="#ffffff" stroke-width="1.3" opacity="0.7"/>
+      </svg>
+    <div class="kcl-title">Knight<span>Core</span></div>
+    <div class="kcl-sub" id="kclMsg">Waking up the engines…</div>
+    <div class="kcl-bar"><i id="kclFill"></i></div>
+    <div class="kcl-ver">v1.1.0 · 100% free chess analysis</div>
+  </div>
+</div>
+<script>setTimeout(function(){var e=document.getElementById('kcLoader');if(e){e.classList.add('done');setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);},700);}},9000);</script>
 <div class="app-shell">
   <header class="hdr">
     <div class="brand-group">
@@ -946,6 +984,7 @@ td:first-child {
     </div>
     <div class="hdr-right">
       <span class="free-badge">✓ 100% Free Chess Analysis</span>
+      <button id="bLog" class="gear-btn" type="button" title="Update log" aria-label="Update log">📜</button>
       <button id="bGear" class="gear-btn" type="button" title="Settings" aria-label="Settings">⚙️</button>
     </div>
   </header>
@@ -956,6 +995,32 @@ td:first-child {
   </div>
 
   <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Update Log Modal -->
+  <div class="modal-bg" id="logModal" role="dialog" aria-modal="true" aria-labelledby="logTitle">
+    <div class="modal">
+      <div class="modal-hdr">
+        <b id="logTitle" style="font-size:16px">📜 Update Log</b>
+        <button id="bCloseLog" type="button" style="padding:4px 10px">✕</button>
+      </div>
+      <div class="log-ver">v1.1.0 <span class="log-tag">NEW</span><span class="log-date">Dec 19, 2026 · Tricky Moves &amp; Turbo Engines</span></div>
+      <ul class="log-list">
+        <li>✨ <b>New move label: Tricky (!?)</b> — a purple badge for playable, non-best moves that set a trap, sacrifice a piece for pressure, or leave your opponent only one good reply.</li>
+        <li>🎬 <b>New loading screen</b> with the KnightCore crest and a progress bar.</li>
+        <li>⚡ <b>Engine Speed setting</b> (Settings): Fast, Standard or Deep.</li>
+        <li>🕸️ <b>Faster Lc0 profile</b> — smarter pruning, captures searched in value order (MVV-LVA) and cheaper leaf checks.</li>
+        <li>🔧 The built-in engine and Maia 3 share the same search speed-ups; the Stockfish worker no longer resends unchanged options and uses a 32 MB hash.</li>
+        <li>📜 <b>Update log</b> (this panel). A purple dot shows when there is something new.</li>
+      </ul>
+      <div class="log-ver">v1.0.0 <span class="log-date">Launch</span></div>
+      <ul class="log-list">
+        <li>♟️ Interactive board with castling, en passant, promotion, hints and move navigation.</li>
+        <li>🧠 Stockfish, Maia 3 and Lc0 profiles, with a built-in local engine fallback.</li>
+        <li>📊 Live evaluations, engine lines, opening labels, move ratings and accuracy.</li>
+        <li>📥 FEN/PGN import and export, clocks, board themes and bug-report tools.</li>
+      </ul>
+    </div>
+  </div>
 
   <!-- Settings Modal -->
   <div class="modal-bg" id="setModal" role="dialog" aria-modal="true" aria-labelledby="setTitle">
@@ -971,6 +1036,14 @@ td:first-child {
             <option value="stockfish" selected>Stockfish</option>
             <option value="maia3">Maia 3 (Human Rating)</option>
             <option value="lc0">Lc0 (Neural Policy / WDL)</option>
+          </select>
+        </div>
+        <div class="set-row">
+          <span style="font-size:14px">⚡ Engine Speed</span>
+          <select id="sSpeedSet">
+            <option value="fast">Fast</option>
+            <option value="standard" selected>Standard</option>
+            <option value="deep">Deep</option>
           </select>
         </div>
         <div class="set-row" id="maiaRatingRow" style="display:none">
@@ -1213,6 +1286,7 @@ td:first-child {
   const NAME = { p: 'Pawn', n: 'Knight', b: 'Bishop', r: 'Rook', k: 'King', q: 'Queen' };
   const PVAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
   const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+  const KC_VERSION = '1.1.0';
   const SF_URL = 'https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js';
 
   const LEVELS = {
@@ -1236,6 +1310,7 @@ td:first-child {
     book: ['Book', '📖', '#a88a64'],
     brilliant: ['Brilliant', '!!', '#14b8a6'],
     great: ['Great', '!', '#3b82f6'],
+    tricky: ['Tricky', '!?', '#a855f7'],
     correct: ['Correct', '★', '#22c55e'],
     excellent: ['Excellent', '👍', '#84cc16'],
     good: ['Good', '✓', '#8aa17a'],
@@ -1921,6 +1996,7 @@ td:first-child {
             customUrl: urlOverride ? targetUrl : eng.customUrl,
             customLabel: urlOverride ? (targetUrl.split('/').pop() || 'Custom Worker') : eng.customLabel
           };
+          try { w.postMessage('setoption name Hash value 32'); } catch (_) {}
         } else {
           try { w.terminate(); } catch (_) {}
         }
@@ -1967,8 +2043,8 @@ td:first-child {
             res(arr);
           }
         };
-        eng.w.postMessage('setoption name Skill Level value ' + skill);
-        eng.w.postMessage('setoption name MultiPV value ' + pv);
+        if (eng._skill !== skill) { eng.w.postMessage('setoption name Skill Level value ' + skill); eng._skill = skill; }
+        if (eng._pv !== pv) { eng.w.postMessage('setoption name MultiPV value ' + pv); eng._pv = pv; }
         eng.w.postMessage('position fen ' + fen);
         eng.w.postMessage(depth > 0 ? `go depth ${depth} movetime ${ms}` : `go movetime ${ms}`);
       } catch (_) {
@@ -1994,11 +2070,13 @@ td:first-child {
   }
 
   function nm(c, d, a, b, ply) {
+    if (!d && !c.in_check()) return (c.insufficient_material() || c.in_stalemate()) ? 0 : ev(c);
     const ms = c.moves({ verbose: true });
     if (!ms.length) return c.in_check() ? -(100000 - 100 * Math.ceil(ply / 2)) : 0;
     if (c.insufficient_material()) return 0;
     if (!d) return ev(c);
-    ms.sort((x, y) => (y.captured ? 1 : 0) - (x.captured ? 1 : 0));
+    for (const m of ms) m._o = (m.captured ? 1000 + 10 * (PVAL[m.captured] || 1) - (PVAL[m.piece] || 0) : 0) + (m.promotion ? 900 : 0);
+    ms.sort((x, y) => y._o - x._o);
     for (const m of ms) {
       c.move(m);
       const v = -nm(c, d - 1, -b, -a, ply + 1);
@@ -2070,24 +2148,51 @@ td:first-child {
     return topK[0].m.from + topK[0].m.to + (topK[0].m.promotion || '');
   }
 
+  const SPEEDS = {
+    fast: { msMul: 0.5, depthAdd: -1 },
+    standard: { msMul: 1, depthAdd: 0 },
+    deep: { msMul: 1.8, depthAdd: 1 }
+  };
+  function speedCfg() {
+    const el = $('#sSpeedSet');
+    return SPEEDS[el ? el.value : 'standard'] || SPEEDS.standard;
+  }
+
   function runLc0(fen, pv, lvl) {
     return new Promise((r) => setTimeout(() => {
       try {
         const c = createChess(fen);
         const leg = c.moves({ verbose: true });
-        const d = Math.max(1, Math.min(3, lvl.fbDepth || 2));
-        const items = leg.map((m) => {
-          const policyPrior =
+        const d = Math.max(1, Math.min(3, (lvl.fbDepth || 2) + speedCfg().depthAdd));
+        const K = Math.max(1, pv);
+        const cand = leg.map((m) => ({
+          m,
+          prior:
             (m.flags && /[kq]/.test(m.flags) ? 24 : 0) +
             (['d4', 'e4', 'd5', 'e5', 'c4', 'f4'].includes(m.to) ? 14 : 0) +
             ((m.piece === 'n' || m.piece === 'b') ? 10 : 0) +
-            (m.captured ? (PVAL[m.captured] || 1) * 22 : 0);
+            (m.captured ? (PVAL[m.captured] || 1) * 22 : 0)
+        })).sort((x, y) => y.prior - x.prior);
+        const keep = [];
+        for (const it of cand) {
+          const m = it.m;
           c.move(m);
-          const val = -nm(c, d, -1e9, 1e9, 1) + (c.in_check() ? 12 : 0);
+          const add = it.prior * 0.65 + (c.in_check() ? 12 : 0) + (lvl.jitter ? (Math.random() - 0.5) * lvl.jitter : 0);
+          let val = null;
+          if (keep.length < K) {
+            val = -nm(c, d, -1e9, 1e9, 1);
+          } else {
+            const A0 = keep[K - 1].sc - add;
+            const rr = nm(c, d, -1e9, -A0, 1);
+            if (rr < -A0) val = -rr;
+          }
           c.undo();
-          return { sc: val + policyPrior * 0.65 + (lvl.jitter ? (Math.random() - 0.5) * lvl.jitter : 0), pv: [m.from + m.to + (m.promotion || '')] };
-        }).sort((a, b) => b.sc - a.sc);
-        r(items.slice(0, pv));
+          if (val === null) continue;
+          keep.push({ sc: val + add, pv: [m.from + m.to + (m.promotion || '')] });
+          keep.sort((x, y) => y.sc - x.sc);
+          if (keep.length > K) keep.length = K;
+        }
+        r(keep);
       } catch (_) {
         r([]);
       }
@@ -2095,7 +2200,10 @@ td:first-child {
   }
 
   const run = (fen, ms, pv, skill = 20, depth = 0, fbDepth = 2, jitter = 0) => {
-    q = q.then(() => (eng.kind === 'sf' ? runSF(fen, ms, pv, skill, depth) : runFB(fen, pv, fbDepth, jitter)).catch(() => []));
+    const sp = speedCfg();
+    const ms2 = Math.max(60, Math.round(ms * sp.msMul));
+    const fbd = Math.max(1, Math.min(3, fbDepth + sp.depthAdd));
+    q = q.then(() => (eng.kind === 'sf' ? runSF(fen, ms2, pv, skill, depth) : runFB(fen, pv, fbd, jitter)).catch(() => []));
     return q;
   };
 
@@ -2175,8 +2283,12 @@ td:first-child {
       const pc = hist[i - 1] && hist[i - 1].cls;
       const prevBad = ['inaccuracy', 'bad', 'blunder', 'miss'].includes(pc);
       const recap = h.m.captured && hist[i - 1] && hist[i - 1].m.to === h.m.to;
+      const aNext = A[h.fa];
+      const oppGap = (aNext && aNext.lines && aNext.lines.length > 1) ? wp(aNext.lines[0].sc) - wp(aNext.lines[1].sc) : 0;
+      const tricky = !isBest && !recap && loss >= 0.5 && loss < 5 && aw >= 40 && aw < 92 && (h.sac || oppGap >= 18);
       let k;
       if (isBest || loss < 0.5) k = (h.sac && aw >= 40 && bestWP < 85) ? 'brilliant' : (gap >= 12 && bestWP < 97 && !recap) ? 'great' : 'correct';
+      else if (tricky) k = 'tricky';
       else if (loss < 2) k = 'excellent';
       else if (loss < 5) k = 'good';
       else if (loss < 20 && prevBad && bestWP >= 65) k = 'miss';
@@ -2800,7 +2912,7 @@ td:first-child {
       const startParts = startFen.split(/\s+/);
       const baseMoveNum = parseInt(startParts[5], 10) || 1;
       const startsBlack = startParts[1] === 'b';
-      const scoreMap = { book: 100, brilliant: 100, great: 100, correct: 100, checkmate: 100, excellent: 95, good: 84, inaccuracy: 62, miss: 45, bad: 35, blunder: 10 };
+      const scoreMap = { book: 100, brilliant: 100, great: 100, tricky: 90, correct: 100, checkmate: 100, excellent: 95, good: 84, inaccuracy: 62, miss: 45, bad: 35, blunder: 10 };
 
       hist.forEach((x, i) => {
         if (x.cls && cnt[x.color]) {
@@ -3165,6 +3277,24 @@ td:first-child {
         };
       }
 
+      const logModal = $('#logModal'), bLog = $('#bLog'), bCloseLog = $('#bCloseLog');
+      if (bLog && logModal) {
+        try { if (localStorage.getItem('kc_log_seen') !== KC_VERSION) bLog.classList.add('has-new'); } catch (_) { bLog.classList.add('has-new'); }
+        bLog.onclick = () => {
+          logModal.classList.add('open');
+          bLog.classList.remove('has-new');
+          try { localStorage.setItem('kc_log_seen', KC_VERSION); } catch (_) {}
+        };
+      }
+      if (bCloseLog && logModal) bCloseLog.onclick = () => logModal.classList.remove('open');
+      if (logModal) {
+        logModal.onclick = (e) => {
+          if (e.target === logModal) logModal.classList.remove('open');
+        };
+      }
+      const sSpeed = $('#sSpeedSet');
+      if (sSpeed) sSpeed.onchange = (e) => toast(`⚡ Engine speed: ${e.target.value === 'fast' ? 'Fast' : e.target.value === 'deep' ? 'Deep' : 'Standard'}`);
+
       const modal = $('#setModal'), bGear = $('#bGear'), bCloseSet = $('#bCloseSet');
       if (bGear && modal) bGear.onclick = () => modal.classList.add('open');
       if (bCloseSet && modal) bCloseSet.onclick = () => modal.classList.remove('open');
@@ -3176,7 +3306,10 @@ td:first-child {
 
       document.addEventListener('keydown', (e) => {
         try {
-          if (e.key === 'Escape' && modal) modal.classList.remove('open');
+          if (e.key === 'Escape') {
+            if (modal) modal.classList.remove('open');
+            if (logModal) logModal.classList.remove('open');
+          }
           if (document.activeElement === $('#txtImp') || document.activeElement === $('#txtCustomUrl') || document.activeElement === $('#txtBugDesc')) return;
           if (e.key === 'ArrowLeft') jumpTo(viewIdx - 1);
           else if (e.key === 'ArrowRight') jumpTo(viewIdx + 1);
@@ -3185,24 +3318,48 @@ td:first-child {
     } catch (_) {}
   }
 
+  const KC_T0 = Date.now();
+  function kcLoad(pct, msg) {
+    try {
+      const f = document.getElementById('kclFill'), t = document.getElementById('kclMsg');
+      if (f) f.style.width = pct + '%';
+      if (t && msg) t.textContent = msg;
+    } catch (_) {}
+  }
+  function kcHideLoader() {
+    try {
+      const el = document.getElementById('kcLoader');
+      if (!el) return;
+      kcLoad(100, 'Ready! ♞');
+      setTimeout(() => {
+        el.classList.add('done');
+        setTimeout(() => { try { el.remove(); } catch (_) {} }, 700);
+      }, Math.max(350, 1300 - (Date.now() - KC_T0)));
+    } catch (_) {}
+  }
+
   function initApp() {
     try {
+      kcLoad(18, 'Setting up the board…');
       buildBook();
       bindEvents();
       render();
       busy = true;
+      kcLoad(40, 'Loading Stockfish engine…');
       initEngine()
         .catch(() => {})
-        .then(() => ensure(chess.fen(), 500, true))
+        .then(() => { kcLoad(72, 'Warming up analysis…'); return ensure(chess.fen(), 500, true); })
         .catch(() => {})
         .finally(() => {
           busy = false;
           render();
           engineMove();
+          kcHideLoader();
         });
     } catch (err) {
       render();
       toast('⚠️ Recovered with built-in chess engine');
+      kcHideLoader();
     }
   }
 
