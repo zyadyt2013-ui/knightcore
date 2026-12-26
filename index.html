@@ -3520,7 +3520,7 @@ const pr = e.target.closest('[data-pr]');
   }
 
 
-  /* ===== Online play, opening explorer, key moments ===== */
+  /* ===== Home screen, online play, opening explorer, key moments ===== */
   (function () {
     OPENINGS.push(
       ["C53 · Italian: Classical", ['e4','e5','Nf3','Nc6','Bc4','Bc5','c3']],
@@ -3532,22 +3532,53 @@ const pr = e.target.closest('[data-pr]');
       ["A80 · Dutch Defense", ['d4','f5']]
     );
     const css = document.createElement('style');
-    css.textContent = '.kcx{margin:10px 0;padding:10px;border:1px solid rgba(128,128,128,.35);border-radius:12px}.kcx button{margin:4px 4px 0 0;font-size:12px}';
+    css.textContent = [
+      '.kcx{margin:10px 0;padding:10px;border:1px solid var(--bd);border-radius:12px;overflow-wrap:anywhere}',
+      '.kcx button{margin:6px 6px 0 0;font-size:12px}',
+      '#kcHome{position:fixed;inset:0;z-index:50;overflow:auto;background:#0b1526;color:#f8fafc;padding:max(24px,env(safe-area-inset-top)) 14px 24px}',
+      '#kcHome div{max-width:600px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}',
+      '#kcHome h1{grid-column:1/-1;margin:0 0 6px;font:700 28px Georgia,serif}',
+      '#kcHome button{display:flex;flex-direction:column;padding:0;overflow:hidden;border:1px solid #c9a45c;border-radius:10px;background:#111f36;color:#f8fafc;text-align:left;cursor:pointer}',
+      '#kcHome img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}',
+      '#kcHome span{padding:10px;font-weight:700;font-size:14px}',
+      '#kcMenu{margin-bottom:8px}',
+      'body.kc-online #bar,body.kc-online #topLines{display:none!important}'
+    ].join('');
     document.head.appendChild(css);
-    const box = document.createElement('div');
-    box.innerHTML = '<div class="kcx"><b>🌐 Play a friend</b><div id="kcNet">Send a link and play live.</div><button type="button" id="kcInvite">Create invite link</button></div>' +
-      '<div class="kcx"><b>📖 Opening explorer</b><div id="kcBook"></div></div>' +
-      '<div class="kcx"><b>🔍 Key moments</b><div id="kcKey"></div></div>';
-    document.getElementById('board').parentElement.parentElement.appendChild(box);
     const $id = (x) => document.getElementById(x);
-    let ch = null, mine = null, queue = Promise.resolve(), seen = '';
+
+    const box = document.createElement('div');
+    box.innerHTML = '<div class="kcx" id="kcNetBox"><b id="kcNetTitle"></b><div id="kcNet"></div><button type="button" id="kcInvite">Create invite link</button></div>' +
+      '<div class="kcx" id="kcBookBox"><b>Opening explorer</b><div id="kcBook"></div></div>' +
+      '<div class="kcx" id="kcKeyBox"><b>Key moments</b><div id="kcKey"></div></div>';
+    $id('botStrip').after(box); // outside the board row, so the board keeps its full width
+    const menu = document.createElement('button');
+    menu.type = 'button'; menu.id = 'kcMenu'; menu.textContent = 'Menu';
+    $id('topStrip').before(menu);
+
+    const home = document.createElement('nav');
+    home.id = 'kcHome';
+    home.innerHTML = '<div><h1>KnightCore</h1>' + [
+      ['analysis', 'Analysis'], ['openings', 'Opening explorer'],
+      ['random', 'Online game without a friend'], ['friend', 'Online game with a friend']
+    ].map(([m, t]) => '<button type="button" data-m="' + m + '"><img src="assets/home-' + m + '.webp" alt=""><span>' + t + '</span></button>').join('') + '</div>';
+    document.body.appendChild(home);
+
+    let db = null, ch = null, lobby = null, mine = null, online = false, queue = Promise.resolve(), seen = '';
     const sans = () => hist.map((h) => h.m.san);
+    const getDb = () => db || (db = window.supabase.createClient('https://nkimirilrkskldqhwfgg.supabase.co', 'sb_publishable_y0nvmmJrBBbB4hPrToVCJA_uFenfxZM'));
+    const status = (t) => { $id('kcNet').textContent = t; };
+    const hidden = (on) => {
+      document.body.classList.toggle('kc-online', on);
+      ['bNew', 'bUndo', 'bHint', 'bImp'].forEach((x) => { if ($id(x)) $id(x).style.display = on ? 'none' : ''; });
+      ['lines', 'sum'].forEach((x) => { const c = $id(x) && $id(x).closest('.card'); if (c) c.style.display = on ? 'none' : ''; });
+    };
 
     function paint() {
       const line = sans().slice(0, viewIdx + 1);
-      const key = line.join(' ') + '|' + hist.map((h) => h.cls).join() + '|' + startFen + mine;
-      if (key === seen) return;
-      seen = key;
+      const sig = line.join(' ') + '|' + hist.map((h) => h.cls).join() + '|' + startFen;
+      if (sig === seen) return;
+      seen = sig;
       const path = line.join(' ');
       const next = startFen !== START_FEN ? [] : Object.keys(BOOK_TRIE).filter((k) => {
         const t = k.split(' ');
@@ -3560,80 +3591,122 @@ const pr = e.target.closest('[data-pr]');
         const b = document.createElement('button');
         b.type = 'button';
         b.textContent = san + ' · ' + BOOK_TRIE[k];
-        b.onclick = () => {
-          const ac = activeChess(), m = ac.move(san);
-          if (m && !busy) attemptMoveOrSelect(m.from, m.to);
-        };
+        b.onclick = () => { const m = createChess(activeChess().fen()).move(san); if (m && !busy) attemptMoveOrSelect(m.from, m.to); };
         book.appendChild(b);
       });
-      const key_ = $id('kcKey');
-      key_.textContent = '';
-      const icons = { brilliant: '‼️', great: '❗', tricky: '⁉️', miss: '❌', bad: '❓', blunder: '⁇' };
+      const list = $id('kcKey');
+      list.textContent = '';
+      const marks = { brilliant: '!!', great: '!', tricky: '!?', miss: '×', bad: '?', blunder: '??' };
       hist.forEach((h, i) => {
-        if (mine || !icons[h.cls]) return;
+        if (!marks[h.cls]) return;
         const b = document.createElement('button');
         b.type = 'button';
-        b.textContent = icons[h.cls] + ' ' + (Math.floor(i / 2) + 1) + (i % 2 ? '… ' : '. ') + h.m.san;
+        b.textContent = (Math.floor(i / 2) + 1) + (i % 2 ? '… ' : '. ') + h.m.san + ' ' + marks[h.cls];
         b.onclick = () => jumpTo(i);
-        key_.appendChild(b);
+        list.appendChild(b);
       });
-      if (!key_.childNodes.length) key_.textContent = mine ? 'Available after the friend game.' : 'Play or paste a game to see them.';
+      if (!list.childNodes.length) list.textContent = 'Play or paste a game to see them.';
     }
 
     const baseRender = render;
     render = function () { baseRender.apply(this, arguments); paint(); };
-    const notMyTurn = () => mine && activeChess().turn() !== mine;
+    const blocked = () => online && (!mine || activeChess().turn() !== mine);
     const baseSq = onSq, baseTry = attemptMoveOrSelect, basePlay = play;
-    onSq = function (sq) { if (!notMyTurn()) return baseSq(sq); };
-    attemptMoveOrSelect = function (a, b) { return notMyTurn() ? false : baseTry(a, b); };
+    onSq = function (sq) { if (!blocked()) return baseSq(sq); };
+    attemptMoveOrSelect = function (a, b) { return blocked() ? false : baseTry(a, b); };
     const send = () => ch && ch.send({ type: 'broadcast', event: 'state', payload: { sans: sans() } });
     play = function (o) {
-      if (mine && viewIdx !== hist.length - 1) { jumpTo(hist.length - 1); return; }
+      if (online && viewIdx !== hist.length - 1) { jumpTo(hist.length - 1); return; }
       const before = hist.length, p = basePlay(o);
-      if (mine && hist.length > before) send();
+      if (online && hist.length > before) send();
       return p;
     };
-
     function receive(list) {
       queue = queue.then(async () => {
         if (!Array.isArray(list) || sans().some((s, i) => s !== list[i])) return;
-        for (const san of list.slice(hist.length)) {
-          viewIdx = hist.length - 1;
-          await basePlay(san);
-        }
+        for (const san of list.slice(hist.length)) { viewIdx = hist.length - 1; await basePlay(san); }
       }).catch(() => {});
     }
 
+    function leave() {
+      if (ch) db.removeChannel(ch);
+      if (lobby) db.removeChannel(lobby);
+      ch = lobby = mine = null;
+      if (online) { online = false; hidden(false); resetGame(); }
+    }
+
     function join(room, color) {
-      if (!window.supabase) { toast('⚠️ Online play could not load'); return; }
       mine = color;
-      syncSide('off');
       resetGame();
       flip = color === 'b';
-      ['bNew', 'bUndo', 'bHint', 'bImp'].forEach((x) => { if ($id(x)) $id(x).style.display = 'none'; });
-      const db = window.supabase.createClient('https://nkimirilrkskldqhwfgg.supabase.co', 'sb_publishable_y0nvmmJrBBbB4hPrToVCJA_uFenfxZM');
-      ch = db.channel('kc-' + room);
-      ch.on('broadcast', { event: 'state' }, (m) => receive(m.payload.sans))
-        .on('broadcast', { event: 'hello' }, () => { send(); $id('kcNet').textContent = 'Friend connected ✅ You are ' + (mine === 'w' ? 'White' : 'Black'); })
+      const me = color === 'w' ? 'White' : 'Black';
+      ch = getDb().channel('kc-' + room);
+      ch.on('broadcast', { event: 'state' }, (m) => { status('Opponent connected. You are ' + me + '.'); receive(m.payload.sans); })
+        .on('broadcast', { event: 'hello' }, () => { send(); status('Opponent connected. You are ' + me + '.'); })
         .subscribe((s) => {
           if (s !== 'SUBSCRIBED') return;
           ch.send({ type: 'broadcast', event: 'hello', payload: {} });
-          if (color === 'b') $id('kcNet').textContent = 'Joined ✅ You are Black';
+          status((color === 'b' ? 'Joined. ' : 'Waiting for your opponent. ') + 'You are ' + me + '.');
         });
       render();
     }
 
+    function findOpponent() {
+      const id = Math.random().toString(36).slice(2, 10), since = Date.now();
+      status('Looking for an opponent…');
+      lobby = getDb().channel('kc-lobby', { config: { presence: { key: id } } });
+      const start = (room, color) => { const l = lobby; lobby = null; db.removeChannel(l); join(room, color); };
+      lobby.on('presence', { event: 'sync' }, () => {
+        if (!lobby) return;
+        const state = lobby.presenceState();
+        const wait = Object.keys(state).sort((a, b) => state[a][0].since - state[b][0].since || a.localeCompare(b));
+        const i = wait.indexOf(id);
+        if (i < 0 || i % 2 || !wait[i + 1]) return; // the earlier player of each pair invites
+        const l = lobby;
+        l.send({ type: 'broadcast', event: 'match', payload: { to: wait[i + 1], room: id } })
+          .then(() => { if (lobby === l) start(id, 'w'); });
+      }).on('broadcast', { event: 'match' }, (m) => { if (lobby && m.payload.to === id) start(m.payload.room, 'b'); })
+        .subscribe((s) => { if (s === 'SUBSCRIBED' && lobby) lobby.track({ since }); });
+    }
+
+    function open(m, room) {
+      const net = m === 'random' || m === 'friend';
+      if (net && !window.supabase) { toast('Online play could not load. Refresh and try again.'); return; }
+      leave();
+      home.style.display = 'none';
+      $id('kcNetBox').style.display = net ? '' : 'none';
+      $id('kcBookBox').style.display = m === 'openings' ? '' : 'none';
+      $id('kcKeyBox').style.display = m === 'analysis' ? '' : 'none';
+      syncSide('off');
+      if (!net) { render(); return; }
+      online = true;
+      hidden(true);
+      resetGame();
+      $id('kcNetTitle').textContent = m === 'friend' ? 'Play with a friend' : 'Play without a friend';
+      $id('kcInvite').style.display = m === 'friend' && !room ? '' : 'none';
+      if (room) join(room, 'b');
+      else if (m === 'random') findOpponent();
+      else status('Create a link and send it to your friend.');
+    }
+
+    home.querySelectorAll('button').forEach((b) => { b.onclick = () => open(b.dataset.m); });
+    menu.onclick = () => { leave(); home.style.display = ''; };
     $id('kcInvite').onclick = () => {
-      const room = Math.random().toString(36).slice(2, 10);
-      const url = location.origin + location.pathname + '?room=' + room;
-      join(room, 'w');
+      const code = Math.random().toString(36).slice(2, 10);
+      const url = location.origin + location.pathname + '?room=' + code;
+      join(code, 'w');
       $id('kcInvite').style.display = 'none';
-      $id('kcNet').textContent = 'Send this to your friend: ' + url;
       copyText(url, 'Invite link');
+      const t = document.createElement('div');
+      t.textContent = url;
+      $id('kcNet').after(t);
+      menu.addEventListener('click', () => t.remove(), { once: true });
     };
     const room = new URLSearchParams(location.search).get('room');
-    if (room) window.addEventListener('load', () => setTimeout(() => { $id('kcInvite').style.display = 'none'; join(room, 'b'); }, 1500));
-    paint();
+    if (room) {
+      home.style.display = 'none';
+      window.addEventListener('load', () => setTimeout(() => open('friend', room), 1500));
+    }
   })();
 
   if (document.readyState === 'loading') {
