@@ -948,6 +948,17 @@ td:first-child {
 .log-date{font-size:12px;color:var(--mut);font-weight:500}
 .log-list{margin:0 0 16px;padding-left:18px;font-size:13.5px;line-height:1.55}
 .log-list li{margin:4px 0}
+
+/* v1.1.5: fixed row heights so the board stays put */
+.eval-card .eval-top { flex-wrap: nowrap; height: 26px; }
+.eval-card .eval-top > * { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.eval-card .eval-top > div:first-child { flex: 1; flex-wrap: nowrap !important; }
+#stat { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.eval-card .op-pill { display: block; max-width: 45%; }
+.top-lines { flex-wrap: nowrap; height: 28px; align-items: center; overflow-x: auto; scrollbar-width: none; }
+.top-line-chip, .top-lines > span { flex: none; white-space: nowrap; }
+.p-info { flex-wrap: nowrap; overflow: hidden; }
+#lines { min-height: 90px; }
 </style>
 </head>
 <body>
@@ -964,7 +975,7 @@ td:first-child {
     <div class="kcl-title">Knight<span>Core</span></div>
     <div class="kcl-sub" id="kclMsg">Waking up the engines…</div>
     <div class="kcl-bar"><i id="kclFill"></i></div>
-    <div class="kcl-ver">v1.1.4 · 100% free chess analysis</div>
+    <div class="kcl-ver">v1.1.5 · 100% free chess analysis</div>
   </div>
 </div>
 <script>setTimeout(function(){var e=document.getElementById('kcLoader');if(e){e.classList.add('done');setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);},700);}},9000);</script>
@@ -1003,7 +1014,11 @@ td:first-child {
         <b id="logTitle" style="font-size:16px">📜 Update Log</b>
         <button id="bCloseLog" type="button" style="padding:4px 10px">✕</button>
       </div>
-      <div class="log-ver">v1.1.4 <span class="log-tag">NEW</span><span class="log-date">Dec 26, 2026 · Move Labels</span></div>
+      <div class="log-ver">v1.1.5 <span class="log-tag">NEW</span><span class="log-date">Dec 26, 2026 · Steady Board</span></div>
+      <ul class="log-list">
+        <li>📌 The page should no longer jump when you play a move.</li>
+      </ul>
+      <div class="log-ver">v1.1.4 <span class="log-date">Dec 26, 2026 · Move Labels</span></div>
       <ul class="log-list">
         <li>🏷️ “Correct” is now <b>Best</b> and “Bad” is now <b>Mistake</b>.</li>
       </ul>
@@ -1306,7 +1321,7 @@ td:first-child {
   const NAME = { p: 'Pawn', n: 'Knight', b: 'Bishop', r: 'Rook', k: 'King', q: 'Queen' };
   const PVAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
   const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
-  const KC_VERSION = '1.1.4';
+  const KC_VERSION = '1.1.5';
   const SF_URL = 'engine/stockfish-19-lite-single.js';
 
   const LEVELS = {
