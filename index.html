@@ -964,7 +964,7 @@ td:first-child {
     <div class="kcl-title">Knight<span>Core</span></div>
     <div class="kcl-sub" id="kclMsg">Waking up the engines…</div>
     <div class="kcl-bar"><i id="kclFill"></i></div>
-    <div class="kcl-ver">v1.1.0 · 100% free chess analysis</div>
+    <div class="kcl-ver">v1.1.1 · 100% free chess analysis</div>
   </div>
 </div>
 <script>setTimeout(function(){var e=document.getElementById('kcLoader');if(e){e.classList.add('done');setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);},700);}},9000);</script>
@@ -1003,7 +1003,13 @@ td:first-child {
         <b id="logTitle" style="font-size:16px">📜 Update Log</b>
         <button id="bCloseLog" type="button" style="padding:4px 10px">✕</button>
       </div>
-      <div class="log-ver">v1.1.0 <span class="log-tag">NEW</span><span class="log-date">Dec 19, 2026 · Tricky Moves &amp; Turbo Engines</span></div>
+      <div class="log-ver">v1.1.1 <span class="log-tag">NEW</span><span class="log-date">Dec 26, 2026 · Drag &amp; Drop</span></div>
+      <ul class="log-list">
+        <li>✋ <b>Drag and drop</b> — drag pieces with your finger or mouse. Tap-to-move still works.</li>
+        <li>📱 Swiping on the board no longer scrolls the page.</li>
+        <li>🧹 A cancelled drag is now cleared properly.</li>
+      </ul>
+      <div class="log-ver">v1.1.0 <span class="log-date">Dec 19, 2026 · Tricky Moves &amp; Turbo Engines</span></div>
       <ul class="log-list">
         <li>✨ <b>New move label: Tricky (!?)</b> — a purple badge for playable, non-best moves that set a trap, sacrifice a piece for pressure, or leave your opponent only one good reply.</li>
         <li>🎬 <b>New loading screen</b> with the KnightCore crest and a progress bar.</li>
@@ -1286,7 +1292,7 @@ td:first-child {
   const NAME = { p: 'Pawn', n: 'Knight', b: 'Bishop', r: 'Rook', k: 'King', q: 'Queen' };
   const PVAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
   const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
-  const KC_VERSION = '1.1.0';
+  const KC_VERSION = '1.1.1';
   const SF_URL = 'https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js';
 
   const LEVELS = {
