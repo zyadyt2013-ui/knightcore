@@ -966,11 +966,6 @@ html[data-piece-style="modern"] .pc-sprite { background-image:url("assets/pieces
 html[data-piece-style="staunton"] .pc-sprite { background-image:url("assets/pieces-staunton.webp"); }
 .pc-sprite[data-piece="wk"] {background-position:0% 0%} .pc-sprite[data-piece="wq"] {background-position:20% 0%} .pc-sprite[data-piece="wr"] {background-position:40% 0%} .pc-sprite[data-piece="wb"] {background-position:60% 0%} .pc-sprite[data-piece="wn"] {background-position:80% 0%} .pc-sprite[data-piece="wp"] {background-position:100% 0%}
 .pc-sprite[data-piece="bk"] {background-position:0% 100%} .pc-sprite[data-piece="bq"] {background-position:20% 100%} .pc-sprite[data-piece="br"] {background-position:40% 100%} .pc-sprite[data-piece="bb"] {background-position:60% 100%} .pc-sprite[data-piece="bn"] {background-position:80% 100%} .pc-sprite[data-piece="bp"] {background-position:100% 100%}
-/* Official project artwork: Stockfish, Lc0, and Maia */
-.eng-active-label::before { content:""; display:inline-block; width:28px; height:28px; flex:0 0 28px; border-radius:8px; background-color:var(--card-2); background-repeat:no-repeat; background-position:center; background-size:cover; border:1px solid var(--bd); }
-html[data-engine="stockfish"] .eng-active-label::before { background-image:url("https://stockfishchess.org/images/logo/icon_128x128@2x.webp"); }
-html[data-engine="lc0"] .eng-active-label::before { background-image:url("https://lczero.org/images/logo.svg"); background-color:#fff; background-size:contain; }
-html[data-engine="maia"] .eng-active-label::before { background-image:url("https://www.microsoft.com/en-us/research/wp-content/uploads/2020/11/1400x788_AiChess_nologo.gif"); background-position:center; background-size:cover; }
 .move-mark { --mark:#94a3b8; display:inline-flex; align-items:center; justify-content:center; width:17px; height:17px; min-width:17px; border-radius:50%; color:#fff; background:var(--mark); font:800 10px/1 Inter,system-ui,sans-serif; font-style:normal; vertical-align:middle; box-shadow:0 1px 2px rgba(15,23,42,.18); }
 .move-mark::before { content:""; }
 .move-mark[data-move="book"] {--mark:#9b8060} .move-mark[data-move="book"]::before {content:"▤";font-size:10px}
@@ -998,6 +993,33 @@ html[data-engine="maia"] .eng-active-label::before { background-image:url("https
 .mc-count { text-align:center; font-variant-numeric:tabular-nums; font-size:13px; }
 @media (max-width:380px) { .mc-head,.mc-row {grid-template-columns:minmax(0,1fr) 34px 34px;gap:5px;padding-left:7px;padding-right:7px} .mc-label {gap:6px;font-size:12px} }
 @media (prefers-reduced-motion:reduce) { .pc-sprite {animation:none} }
+/* Official engine identities beside both engine selectors */
+.engine-picker,.engine-setting-picker{display:flex;align-items:center;gap:8px;min-width:0}
+.engine-picker{width:100%;padding:0 8px;border:1px solid var(--bd);border-radius:10px;background:var(--card)}
+.engine-picker select{border:0!important;background:transparent!important;box-shadow:none!important;min-width:0;flex:1}
+.engine-setting-picker select{min-width:0;flex:1}
+.engine-choice-icon{display:block;flex:0 0 28px;width:28px;height:28px;border-radius:8px;background-color:var(--card-2);background-repeat:no-repeat;background-position:center;background-size:contain;border:1px solid var(--bd)}
+html[data-engine="stockfish"] .engine-choice-icon,html[data-engine="stockfish"] .eng-active-label::before{background-image:url("https://stockfishchess.org/images/logo/icon_512x512@2x.webp")}
+html[data-engine="lc0"] .engine-choice-icon,html[data-engine="lc0"] .eng-active-label::before{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Leela_Chess_Zero_logo.svg");background-color:#111;background-size:contain}
+html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-active-label::before{background-image:url("https://www.microsoft.com/en-us/research/wp-content/uploads/2020/11/1400x788_AiChess_nologo.gif");background-size:cover;background-position:center}
+.eng-active-label::before{content:"";display:inline-block;width:28px;height:28px;flex:0 0 28px;border-radius:8px;background-color:var(--card-2);background-repeat:no-repeat;background-position:center;background-size:contain;border:1px solid var(--bd)}
+
+/* Higgsfield-generated original move-classification icon atlas */
+.move-mark{background-image:url("https://d8j0ntlcm91z4.cloudfront.net/user_3KsMpxlcjWXSM5yq3XYuQFlXZ7b/hf_20261226_171141_5a401ce9-976b-489e-b07f-d5992bcf4a0c.865c552925f2b486664080524c933d1015b35b7062210e63b2217f3d2f3d3f5d.png");background-repeat:no-repeat;background-size:400% 300%;background-color:transparent!important;border-radius:0!important;box-shadow:none!important}
+.move-mark::before{content:none!important}
+.move-mark[data-move="book"]{background-position:0% 0%}
+.move-mark[data-move="brilliant"]{background-position:33.333% 0%}
+.move-mark[data-move="great"]{background-position:66.666% 0%}
+.move-mark[data-move="tricky"]{background-position:100% 0%}
+.move-mark[data-move="correct"]{background-position:0% 50%}
+.move-mark[data-move="excellent"]{background-position:33.333% 50%}
+.move-mark[data-move="good"]{background-position:66.666% 50%}
+.move-mark[data-move="inaccuracy"]{background-position:100% 50%}
+.move-mark[data-move="bad"]{background-position:0% 100%}
+.move-mark[data-move="miss"]{background-position:33.333% 100%}
+.move-mark[data-move="blunder"]{background-position:66.666% 100%}
+.move-mark[data-move="checkmate"]{background-position:100% 100%}
+.bdg.move-mark{border:0!important}
 </style>
 </head>
 <body>
@@ -1014,7 +1036,7 @@ html[data-engine="maia"] .eng-active-label::before { background-image:url("https
     <div class="kcl-title">Knight<span>Core</span></div>
     <div class="kcl-sub" id="kclMsg">Waking up the engines…</div>
     <div class="kcl-bar"><i id="kclFill"></i></div>
-    <div class="kcl-ver">v1.2.0 · 100% free chess analysis</div>
+    <div class="kcl-ver">v1.2.1 · 100% free chess analysis</div>
   </div>
 </div>
 <script>setTimeout(function(){var e=document.getElementById('kcLoader');if(e){e.classList.add('done');setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);},700);}},9000);</script>
@@ -1110,11 +1132,11 @@ html[data-engine="maia"] .eng-active-label::before { background-image:url("https
       <div class="set-list">
         <div class="set-row">
           <span style="font-size:14px">🧠 Engine Profile</span>
-          <select id="sEngineSet">
+          <div class="engine-setting-picker"><span class="engine-choice-icon" aria-hidden="true"></span><select id="sEngineSet">
             <option value="stockfish" selected>Stockfish</option>
             <option value="maia3">Maia 3 (Human Rating)</option>
             <option value="lc0">Lc0 (Neural Policy / WDL)</option>
-          </select>
+          </select></div>
         </div>
         <div class="set-row">
           <span style="font-size:14px">⚡ Engine Speed</span>
@@ -1220,11 +1242,11 @@ html[data-engine="maia"] .eng-active-label::before { background-image:url("https
 
   <!-- Quick Engine, Side & Skill Selector -->
   <div class="quick-bar">
-    <select id="sEngine" aria-label="Engine selector">
+    <div class="engine-picker"><span class="engine-choice-icon" aria-hidden="true"></span><select id="sEngine" aria-label="Engine selector">
       <option value="stockfish" selected>⚡ Stockfish</option>
       <option value="maia3">👤 Maia 3</option>
-      <option value="lc0">🕸️ Lc0</option>
-    </select>
+      <option value="lc0">Lc0</option>
+    </select></div>
     <select id="sSide" aria-label="Side selector">
       <option value="off" selected>👥 Pass &amp; Play / Analysis</option>
       <option value="b">Play as White</option>
@@ -1368,7 +1390,7 @@ html[data-engine="maia"] .eng-active-label::before { background-image:url("https
   const NAME = { p: 'Pawn', n: 'Knight', b: 'Bishop', r: 'Rook', k: 'King', q: 'Queen' };
   const PVAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
   const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
-  const KC_VERSION = '1.2.0';
+  const KC_VERSION = '1.2.1';
   const SF_URL = 'engine/stockfish-19-lite-single.js';
 
   const LEVELS = {
