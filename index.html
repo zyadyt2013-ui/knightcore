@@ -960,24 +960,44 @@ td:first-child {
 .p-info { flex-wrap: nowrap; overflow: hidden; }
 #lines { min-height: 90px; }
 
-/* KnightCore 2D Studio artwork */
-.eng-active-label { display:inline-flex; align-items:center; gap:9px; }
-.eng-active-label::before { content:""; display:inline-block; width:25px; height:25px; flex:0 0 25px; border-radius:7px; background-image:url("https://d8j0ntlcm91z4.cloudfront.net/user_3KsMpxlcjWXSM5yq3XYuQFlXZ7b/hf_20261226_170954_70ace0aa-8b57-411d-a0f7-df7dc864cc38.e63612eaa68d3121087f55c826b8f500daa065c32b0818acf4bdcb5c60cfd25b.png"); background-size:300% 100%; background-repeat:no-repeat; background-position:0% 50%; animation:kc-art-in .32s ease-out both; }
-html[data-engine="maia"] .eng-active-label::before { background-position:50% 50%; }
-html[data-engine="lc0"] .eng-active-label::before { background-position:100% 50%; }
-.pc-art { width:84%; height:84%; display:block; position:relative; z-index:1; flex:none; pointer-events:none; background-image:url("https://d8j0ntlcm91z4.cloudfront.net/user_3KsMpxlcjWXSM5yq3XYuQFlXZ7b/hf_20261226_171344_3f789f25-749e-4daf-aa24-4fc6d3d5036b.6d526362b43a14f71910a6632389c2974d4cad87ab0b73300451a536454a5ef5.png"); background-repeat:no-repeat; background-size:600% 200%; animation:kc-piece-in .22s ease-out both; }
-.pc-art[data-piece="wk"] {background-position:0% 0%} .pc-art[data-piece="wq"] {background-position:20% 0%} .pc-art[data-piece="wr"] {background-position:40% 0%} .pc-art[data-piece="wb"] {background-position:60% 0%} .pc-art[data-piece="wn"] {background-position:80% 0%} .pc-art[data-piece="wp"] {background-position:100% 0%}
-.pc-art[data-piece="bk"] {background-position:0% 100%} .pc-art[data-piece="bq"] {background-position:20% 100%} .pc-art[data-piece="br"] {background-position:40% 100%} .pc-art[data-piece="bb"] {background-position:60% 100%} .pc-art[data-piece="bn"] {background-position:80% 100%} .pc-art[data-piece="bp"] {background-position:100% 100%}
-.move-art { display:inline-block; background-image:url("https://d8j0ntlcm91z4.cloudfront.net/user_3KsMpxlcjWXSM5yq3XYuQFlXZ7b/hf_20261226_171141_5a401ce9-976b-489e-b07f-d5992bcf4a0c.865c552925f2b486664080524c933d1015b35b7062210e63b2217f3d2f3d3f5d.png"); background-repeat:no-repeat; background-size:400% 300%; background-position:0% 0%; vertical-align:middle; }
-.move-art[data-move="book"] {background-position:0% 0%} .move-art[data-move="brilliant"] {background-position:33.333% 0%} .move-art[data-move="great"] {background-position:66.666% 0%} .move-art[data-move="tricky"] {background-position:100% 0%}
-.move-art[data-move="correct"] {background-position:0% 50%} .move-art[data-move="excellent"] {background-position:33.333% 50%} .move-art[data-move="good"] {background-position:66.666% 50%} .move-art[data-move="inaccuracy"] {background-position:100% 50%}
-.move-art[data-move="bad"] {background-position:0% 100%} .move-art[data-move="miss"] {background-position:33.333% 100%} .move-art[data-move="blunder"] {background-position:66.666% 100%} .move-art[data-move="checkmate"] {background-position:100% 100%}
-.bdg.move-art { width:28%; height:28%; min-width:14px; min-height:14px; border-radius:0; background-color:transparent!important; background-size:400% 300%; filter:drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
-.mv .move-art { width:17px; height:17px; min-width:17px; margin-left:4px; border-radius:4px; background-color:transparent!important; }
-.mv .move-pending { font-style:normal; }
-@keyframes kc-art-in { from {opacity:0; transform:scale(.82)} to {opacity:1; transform:scale(1)} }
-@keyframes kc-piece-in { from {opacity:.65; transform:translateY(2px)} to {opacity:1; transform:translateY(0)} }
-@media (prefers-reduced-motion:reduce) { .pc-art,.eng-active-label::before {animation:none} }
+/* KnightCore 2D Studio — rebuilt sprite sets and Chess.com-inspired classification UI */
+.pc-sprite { width:84%; height:84%; display:block; position:relative; z-index:1; flex:none; pointer-events:none; background-repeat:no-repeat; background-size:600% 200%; filter:drop-shadow(0 1px 1px rgba(0,0,0,.18)); }
+html[data-piece-style="modern"] .pc-sprite { background-image:url("assets/pieces-modern.webp"); }
+html[data-piece-style="staunton"] .pc-sprite { background-image:url("assets/pieces-staunton.webp"); }
+.pc-sprite[data-piece="wk"] {background-position:0% 0%} .pc-sprite[data-piece="wq"] {background-position:20% 0%} .pc-sprite[data-piece="wr"] {background-position:40% 0%} .pc-sprite[data-piece="wb"] {background-position:60% 0%} .pc-sprite[data-piece="wn"] {background-position:80% 0%} .pc-sprite[data-piece="wp"] {background-position:100% 0%}
+.pc-sprite[data-piece="bk"] {background-position:0% 100%} .pc-sprite[data-piece="bq"] {background-position:20% 100%} .pc-sprite[data-piece="br"] {background-position:40% 100%} .pc-sprite[data-piece="bb"] {background-position:60% 100%} .pc-sprite[data-piece="bn"] {background-position:80% 100%} .pc-sprite[data-piece="bp"] {background-position:100% 100%}
+/* Official project artwork: Stockfish, Lc0, and Maia */
+.eng-active-label::before { content:""; display:inline-block; width:28px; height:28px; flex:0 0 28px; border-radius:8px; background-color:var(--card-2); background-repeat:no-repeat; background-position:center; background-size:cover; border:1px solid var(--bd); }
+html[data-engine="stockfish"] .eng-active-label::before { background-image:url("https://stockfishchess.org/images/logo/icon_128x128@2x.webp"); }
+html[data-engine="lc0"] .eng-active-label::before { background-image:url("https://lczero.org/images/logo.svg"); background-color:#fff; background-size:contain; }
+html[data-engine="maia"] .eng-active-label::before { background-image:url("https://www.microsoft.com/en-us/research/wp-content/uploads/2021/09/Maia_AI_header_09-2021_1920x720.png"); background-position:center; background-size:cover; }
+.move-mark { --mark:#94a3b8; display:inline-flex; align-items:center; justify-content:center; width:17px; height:17px; min-width:17px; border-radius:50%; color:#fff; background:var(--mark); font:800 10px/1 Inter,system-ui,sans-serif; font-style:normal; vertical-align:middle; box-shadow:0 1px 2px rgba(15,23,42,.18); }
+.move-mark::before { content:""; }
+.move-mark[data-move="book"] {--mark:#9b8060} .move-mark[data-move="book"]::before {content:"▤";font-size:10px}
+.move-mark[data-move="brilliant"] {--mark:#20b8ad} .move-mark[data-move="brilliant"]::before {content:"✦";font-size:13px}
+.move-mark[data-move="great"] {--mark:#3987d8} .move-mark[data-move="great"]::before {content:"★";font-size:10px}
+.move-mark[data-move="tricky"] {--mark:#9b68d8} .move-mark[data-move="tricky"]::before {content:"!?";font-size:8px}
+.move-mark[data-move="correct"] {--mark:#67a94b} .move-mark[data-move="correct"]::before {content:"★";font-size:10px}
+.move-mark[data-move="excellent"] {--mark:#81b84b} .move-mark[data-move="excellent"]::before {content:"✓";font-size:11px}
+.move-mark[data-move="good"] {--mark:#9aaf68} .move-mark[data-move="good"]::before {content:"✓";font-size:11px}
+.move-mark[data-move="inaccuracy"] {--mark:#e2b437} .move-mark[data-move="inaccuracy"]::before {content:"?!";font-size:8px}
+.move-mark[data-move="bad"] {--mark:#e58a35} .move-mark[data-move="bad"]::before {content:"?";font-size:11px}
+.move-mark[data-move="miss"] {--mark:#d46a9a} .move-mark[data-move="miss"]::before {content:"×";font-size:13px}
+.move-mark[data-move="blunder"] {--mark:#d9534f} .move-mark[data-move="blunder"]::before {content:"??";font-size:8px}
+.move-mark[data-move="checkmate"] {--mark:#159b74} .move-mark[data-move="checkmate"]::before {content:"#";font-size:11px}
+.bdg.move-mark { position:absolute; top:2px; right:2px; width:25%; height:25%; min-width:14px; min-height:14px; font-size:9px; border:1px solid rgba(255,255,255,.7); }
+.mv .move-mark { margin-left:3px; width:16px; height:16px; min-width:16px; }
+.move-class-grid { display:flex; flex-direction:column; gap:2px; margin-top:8px; }
+.mc-head,.mc-row { display:grid; grid-template-columns:minmax(0,1fr) 42px 42px; align-items:center; gap:8px; }
+.mc-head { padding:0 9px 6px; color:var(--mut); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.045em; }
+.mc-head span:not(:first-child) { text-align:center; }
+.mc-row { min-height:36px; padding:5px 9px; border-radius:8px; background:var(--card-2); border:1px solid transparent; font-size:13px; }
+.mc-row:nth-child(even) { background:color-mix(in srgb,var(--card-2) 78%,var(--bd)); }
+.mc-label { display:flex; align-items:center; gap:9px; min-width:0; font-weight:600; }
+.mc-label .move-mark { width:20px; height:20px; min-width:20px; }
+.mc-count { text-align:center; font-variant-numeric:tabular-nums; font-size:13px; }
+@media (max-width:380px) { .mc-head,.mc-row {grid-template-columns:minmax(0,1fr) 34px 34px;gap:5px;padding-left:7px;padding-right:7px} .mc-label {gap:6px;font-size:12px} }
+@media (prefers-reduced-motion:reduce) { .pc-sprite {animation:none} }
 </style>
 </head>
 <body>
@@ -994,7 +1014,7 @@ html[data-engine="lc0"] .eng-active-label::before { background-position:100% 50%
     <div class="kcl-title">Knight<span>Core</span></div>
     <div class="kcl-sub" id="kclMsg">Waking up the engines…</div>
     <div class="kcl-bar"><i id="kclFill"></i></div>
-    <div class="kcl-ver">v1.1.5 · 100% free chess analysis</div>
+    <div class="kcl-ver">v1.2.0 · 100% free chess analysis</div>
   </div>
 </div>
 <script>setTimeout(function(){var e=document.getElementById('kcLoader');if(e){e.classList.add('done');setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);},700);}},9000);</script>
@@ -1035,6 +1055,8 @@ html[data-engine="lc0"] .eng-active-label::before { background-position:100% 50%
       </div>
       <div class="log-ver">v1.2.0 <span class="log-tag">NEW</span><span class="log-date">Dec 26, 2026 · 2D Studio</span></div>
       <ul class="log-list"><li>New flat 2D chess pieces, engine emblems, and move-classification pictograms. Classic SVG pieces remain selectable in Settings.</li></ul>
+      <div class="log-ver">v1.2.0 <span class="log-tag">NEW</span><span class="log-date">Dec 26, 2026 · Visual refresh</span></div>
+      <ul class="log-list"><li>Two new 2D chess piece sets, real engine artwork, and a redesigned move-classification summary.</li></ul>
       <div class="log-ver">v1.1.5 <span class="log-tag">NEW</span><span class="log-date">Dec 26, 2026 · Steady Board</span></div>
       <ul class="log-list">
         <li>📌 The page should no longer jump when you play a move.</li>
@@ -1162,7 +1184,7 @@ html[data-engine="lc0"] .eng-active-label::before { background-position:100% 50%
         </div>
         <div class="set-row">
           <span style="font-size:14px">♟ Piece artwork</span>
-          <select id="sPieceStyle"><option value="2d" selected>2D Studio (New)</option><option value="classic">Classic SVG</option></select>
+          <select id="sPieceStyle"><option value="modern" selected>Modern 2D</option><option value="staunton">Classic Staunton</option><option value="original">Original SVG</option></select>
         </div>
         <div class="set-row">
           <span style="font-size:14px">🌓 Theme</span>
@@ -1315,12 +1337,12 @@ html[data-engine="lc0"] .eng-active-label::before { background-position:100% 50%
 
   <!-- Accuracy & Move Ratings Summary -->
   <div class="card">
-    <b>🏅 Move ratings &amp; accuracy</b>
+    <b>Move classification</b>
     <div class="acc-row">
       <div class="acc-box"><span>⚪ White Accuracy</span><span class="acc-val" id="accW">—</span></div>
       <div class="acc-box"><span>⚫ Black Accuracy</span><span class="acc-val" id="accB">—</span></div>
     </div>
-    <table id="sum"></table>
+    <div id="sum" class="move-class-grid"></div>
   </div>
 
   <footer class="dev-footer">
@@ -1346,7 +1368,7 @@ html[data-engine="lc0"] .eng-active-label::before { background-position:100% 50%
   const NAME = { p: 'Pawn', n: 'Knight', b: 'Bishop', r: 'Rook', k: 'King', q: 'Queen' };
   const PVAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
   const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
-  const KC_VERSION = '1.1.5';
+  const KC_VERSION = '1.2.0';
   const SF_URL = 'engine/stockfish-19-lite-single.js';
 
   const LEVELS = {
@@ -1367,18 +1389,18 @@ html[data-engine="lc0"] .eng-active-label::before { background-position:100% 50%
   };
 
   const CL = {
-    book: ['Book', '📖', '#a88a64'],
-    brilliant: ['Brilliant', '!!', '#14b8a6'],
-    great: ['Great', '!', '#3b82f6'],
-    tricky: ['Tricky', '!?', '#a855f7'],
-    correct: ['Best', '★', '#22c55e'],
-    excellent: ['Excellent', '👍', '#84cc16'],
-    good: ['Good', '✓', '#8aa17a'],
-    inaccuracy: ['Inaccuracy', '?!', '#eab308'],
-    bad: ['Mistake', '?', '#f97316'],
-    blunder: ['Blunder', '??', '#ef4444'],
-    miss: ['Miss', '✗', '#ec4899'],
-    checkmate: ['Checkmate / Win', '#', '#10b981']
+    book: ['Book', '▤', '#9b8060'],
+    brilliant: ['Brilliant', '✦', '#20b8ad'],
+    great: ['Great', '★', '#3987d8'],
+    tricky: ['Tricky', '!?', '#9b68d8'],
+    correct: ['Best', '★', '#67a94b'],
+    excellent: ['Excellent', '✓', '#81b84b'],
+    good: ['Good', '✓', '#9aaf68'],
+    inaccuracy: ['Inaccuracy', '?!', '#e2b437'],
+    bad: ['Mistake', '?', '#e58a35'],
+    blunder: ['Blunder', '??', '#d9534f'],
+    miss: ['Miss', '×', '#d46a9a'],
+    checkmate: ['Checkmate / Win', '#', '#159b74']
   };
 
   const PIECE_SVG = {
@@ -1395,7 +1417,7 @@ html[data-engine="lc0"] .eng-active-label::before { background-position:100% 50%
     wk: '<svg class="pc-svg" viewBox="0 0 45 45"><g fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#fff"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#fff"/><path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0"/></g></svg>',
     bk: '<svg class="pc-svg" viewBox="0 0 45 45"><g fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#111"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#111"/><path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" stroke="#fff" stroke-width="1.4"/></g></svg>'
   };
-  const pcSvg = (c, t) => { const key = (c || '') + (t || ''); return document.documentElement.getAttribute('data-piece-style') !== 'classic' ? `<span class="pc-art" data-piece="${key}" aria-hidden="true"></span>` : (PIECE_SVG[key] || ''); };
+  const pcSvg = (c, t) => { const key = (c || '') + (t || ''); return document.documentElement.getAttribute('data-piece-style') !== 'original' ? `<span class="pc-sprite" data-piece="${key}" aria-hidden="true"></span>` : (PIECE_SVG[key] || ''); };
 
   /* Self-contained fallback chess engine with castling, en passant, promotion, check, mate, stalemate */
   class FallbackChess {
@@ -2775,7 +2797,7 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
         if (sq === sel) c += ' sel';
         if (lt[sq]) c += p ? ' cap' : ' dot';
         if (kc && p && p.type === 'k' && p.color === kc) c += ' chk';
-        const badge = (last && last.cls && sq === last.m.to && CL[last.cls]) ? `<span class="bdg move-art" data-move="${last.cls}" title="${CL[last.cls][0]}"></span>` : '';
+        const badge = (last && last.cls && sq === last.m.to && CL[last.cls]) ? `<span class="bdg move-mark" data-move="${last.cls}" title="${CL[last.cls][0]}" aria-label="${CL[last.cls][0]}"></span>` : '';
         const rankCoord = col === 0 ? `<span class="co" style="left:3px;top:2px">${8 - rr}</span>` : '';
         const fileCoord = row === 7 ? `<span class="co" style="right:3px;bottom:2px">${'abcdefgh'[ff]}</span>` : '';
         h += `<div class="${c}" data-sq="${sq}">${p ? pcSvg(p.color, p.type) : ''}${badge}${rankCoord}${fileCoord}</div>`;
@@ -2996,7 +3018,7 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
         const moveNum = baseMoveNum + Math.floor(plyOffset / 2);
         const numLabel = x.color === 'w' ? `<span class="mut">${moveNum}.</span>` : (i === 0 ? `<span class="mut">${moveNum}...</span>` : '');
         const curCls = i === viewIdx ? ' cur' : '';
-        const badgeHtml = (x.cls && CL[x.cls]) ? `<i class="move-art" data-move="${x.cls}" title="${CL[x.cls][0]}"></i>` : '<i class="move-pending">…</i>';
+        const badgeHtml = (x.cls && CL[x.cls]) ? `<i class="move-mark" data-move="${x.cls}" title="${CL[x.cls][0]}" aria-label="${CL[x.cls][0]}"></i>` : '';
         mh += `<span class="mv${curCls}" data-idx="${i}">${numLabel}${x.m.san}${tag}${badgeHtml}</span>`;
       });
 
@@ -3008,8 +3030,7 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
         mvsEl.innerHTML = hist.length ? mh : 'Make a move or paste a FEN/PGN to start.';
       }
       if (sumEl) {
-        sumEl.innerHTML = '<tr><th></th><th>⚪ White</th><th>⚫ Black</th></tr>' +
-          Object.keys(CL).map((k) => `<tr><td><i style="background:${CL[k][2]};color:#fff;font-style:normal;font-size:10px;font-weight:700;border-radius:9px;padding:1px 6px">${CL[k][1]}</i> ${CL[k][0]}</td><td>${cnt.w[k] || 0}</td><td>${cnt.b[k] || 0}</td></tr>`).join('');
+        sumEl.innerHTML = `<div class="mc-head"><span>Classification</span><span>White</span><span>Black</span></div>` + Object.keys(CL).map((k) => `<div class="mc-row" data-class="${k}"><span class="mc-label"><i class="move-mark" data-move="${k}" aria-hidden="true"></i><span>${CL[k][0]}</span></span><b class="mc-count">${cnt.w[k] || 0}</b><b class="mc-count">${cnt.b[k] || 0}</b></div>`).join('');
       }
     } catch (_) {}
   }
@@ -3360,7 +3381,8 @@ const pr = e.target.closest('[data-pr]');
 
       const sPieceStyle = $('#sPieceStyle');
       if (sPieceStyle) {
-        try { sPieceStyle.value = localStorage.getItem('kc_piece_style') || '2d'; } catch (_) {}
+        try { sPieceStyle.value = localStorage.getItem('kc_piece_style') || 'modern'; } catch (_) {}
+        if (sPieceStyle.value === '2d' || !['modern', 'staunton', 'original'].includes(sPieceStyle.value)) sPieceStyle.value = 'modern';
         document.documentElement.setAttribute('data-piece-style', sPieceStyle.value);
         sPieceStyle.onchange = (e) => {
           document.documentElement.setAttribute('data-piece-style', e.target.value);
