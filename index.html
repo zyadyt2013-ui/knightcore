@@ -1941,7 +1941,6 @@ function paintLive(fen, line, depth) {
   let eng = { kind: 'fb', w: null, customUrl: '', customLabel: '' };
   let q = Promise.resolve();
   let clockBase = 0;
-  let clockIncrement = 0;
   let clockTime = { w: 0, b: 0 };
   let clockTimer = null;
   let clockFlagged = null;
@@ -2465,7 +2464,6 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
     hintUci = null;
     const att = chess.moves({ verbose: true }).some((x) => x.to === m.to && x.captured);
     const sac = ['n', 'b', 'r', 'q'].includes(m.piece) && att && ((PVAL[m.piece] || 0) - (m.captured ? (PVAL[m.captured] || 0) : 0)) >= 2;
-    if (clockBase > 0 && clockIncrement > 0) clockTime[m.color] += clockIncrement;
     hist.push({
       m,
       fb,
@@ -3560,37 +3558,19 @@ const pr = e.target.closest('[data-pr]');
 
     const home = document.createElement('nav');
     home.id = 'kcHome';
-    home.innerHTML = `<section class="kc-dash"><header><h1>KnightCore</h1><span>♞ Play. Improve. Compete.</span></header>
-      <button class="kc-play-main" data-action="choose">♟ Play</button>
-      <div class="kc-quick"><button data-action="random">Play online</button><button data-action="friend">Play a friend</button></div>
-      <h2>Play &amp; improve</h2><div class="kc-tiles"><button data-action="analysis">Analysis board</button><button data-action="openings">Opening explorer</button></div>
-      <h2>Recent games</h2><div class="kc-recent">Your recent games will appear here.</div>
-      <footer><button data-action="home">⌂ Home</button><button data-action="play">♟ Play</button><button data-action="more">☷ More</button></footer></section>`;
+    home.innerHTML = '<div><h1>KnightCore</h1>' + [
+      ['analysis', 'Analysis'], ['openings', 'Opening explorer'],
+      ['random', 'Online game without a friend'], ['friend', 'Online game with a friend']
+    ].map(([m, t]) => '<button type="button" data-m="' + m + '"><img src="assets/home-' + m + '.webp" alt=""><span>' + t + '</span></button>').join('') + '</div>';
     document.body.appendChild(home);
-    const timePanel = document.createElement('section');
-    timePanel.id = 'kcTimePanel'; timePanel.innerHTML = `<header><button data-back>‹ Back</button><h2>Choose time</h2></header>
-      <div class="kc-time-group"><h3>🚀 Bullet</h3><div><button data-base="60" data-inc="0">1 min</button><button data-base="60" data-inc="1">1 + 1</button><button data-base="120" data-inc="1">2 + 1</button></div></div>
-      <div class="kc-time-group"><h3>⚡ Blitz</h3><div><button data-base="180" data-inc="0">3 min</button><button data-base="180" data-inc="2">3 + 2</button><button data-base="300" data-inc="0">5 min</button></div></div>
-      <div class="kc-time-group"><h3>⏱ Rapid</h3><div><button data-base="600" data-inc="0">10 min</button><button data-base="600" data-inc="5">10 + 5</button><button data-base="900" data-inc="10">15 + 10</button></div></div>
-      <div class="kc-time-group"><h3>♜ Classical</h3><div><button data-base="1800" data-inc="0">30 min</button><button data-base="1800" data-inc="20">30 + 20</button><button data-base="3600" data-inc="0">60 min</button></div></div>`;
-    document.body.appendChild(timePanel);
-    const morePanel = document.createElement('section'); morePanel.id='kcMorePanel';
-    morePanel.innerHTML='<header><button data-back>‹ Back</button><h2>More</h2></header><h3>Tools</h3><button data-action="analysis">♞ Analysis board</button><button data-action="openings">◉ Opening explorer</button><button data-action="keys">Key moments</button><h3>Community</h3><button data-action="friend">Friends · Play a friend</button><button data-action="random">Players · Find an opponent</button>';
-    document.body.appendChild(morePanel);
-    const liveBar = document.createElement('nav'); liveBar.id='kcLiveBar';
-    liveBar.innerHTML='<button data-live="options">☷<small>Options</small></button><button data-live="chat">▢<small>Chat</small></button><button data-live="analyze">◎<small>Analyze</small></button><button data-live="back">‹<small>Back</small></button><button data-live="forward">›<small>Forward</small></button>';
-    document.body.appendChild(liveBar);
-    const gameActions=document.createElement('div'); gameActions.id='kcGameActions'; gameActions.innerHTML='<button data-game="draw">Ask for draw</button><button data-game="resign">Resign</button>'; document.body.appendChild(gameActions);
-    const css=document.createElement('style'); css.textContent=`#kcHome,#kcTimePanel,#kcMorePanel{position:fixed;inset:0;z-index:9998;overflow:auto;background:var(--bg,#111);color:var(--fg,#eee);padding:20px 16px 90px}#kcHome{display:block}#kcTimePanel,#kcMorePanel{display:none}#kcHome button,#kcTimePanel button,#kcMorePanel button,#kcLiveBar button,#kcGameActions button{border:1px solid var(--bd,#444);border-radius:12px;background:var(--card,#222);color:inherit;padding:14px;font:inherit}#kcHome .kc-dash{max-width:720px;margin:auto}#kcHome header h1{font-size:32px;margin:12px 0 2px}#kcHome header span{color:var(--mut,#aaa)}#kcHome .kc-play-main{width:100%;margin:24px 0 12px;padding:24px;background:#8b570b;color:white;font-size:24px;font-weight:800}#kcHome .kc-quick,#kcHome .kc-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}#kcHome h2{font-size:18px;margin:24px 0 10px}#kcHome .kc-recent{padding:20px;border-radius:12px;background:var(--card,#222);color:var(--mut,#aaa)}#kcHome footer{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;padding:8px;background:var(--card,#222)}#kcTimePanel header,#kcMorePanel header{display:flex;align-items:center;gap:16px}#kcTimePanel h2,#kcMorePanel h2{margin:auto}#kcTimePanel .kc-time-group{margin:22px 0}#kcTimePanel .kc-time-group h3{margin:8px 0}#kcTimePanel .kc-time-group>div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#kcMorePanel>button{display:block;width:100%;margin:8px 0;text-align:left}#kcLiveBar{display:none;position:fixed;z-index:1000;bottom:0;left:0;right:0;justify-content:space-around;background:var(--card,#222);padding:7px}#kcLiveBar button{border:0;background:transparent;padding:8px;display:flex;flex-direction:column;align-items:center}#kcLiveBar small{font-size:11px}#kcGameActions{display:none;gap:8px;padding:8px;position:fixed;z-index:1000;left:0;right:0;bottom:56px;background:var(--bg,#111)}#kcGameActions button{flex:1}body.kc-online #kcLiveBar,body.kc-online #kcGameActions{display:flex}body.kc-online #kcMenu{display:none}body.kc-online .p-strip{padding:12px 14px;border-radius:7px;min-height:72px}body.kc-online .p-name{font-size:16px}body.kc-online .clk{font-size:22px;font-weight:800;padding:12px 18px;background:var(--card-2);border-radius:8px}body.kc-online .bw{margin:10px -10px}body.kc-online .board{border-radius:0}body.kc-online .mut[style*="margin-top:4px"]{display:none}body.kc-online #botStrip{margin-bottom:116px}body.kc-online .card:has(#bNew){display:none!important}body.kc-online #kcNetBox{margin-top:8px}body.kc-online #kcNetTitle{font-size:15px}body.kc-online #winBan{display:block}`;
-    document.head.appendChild(css);
+
     let db = null, ch = null, lobby = null, mine = null, online = false, netFinished = false, opponentSeen = false, queue = Promise.resolve(), seen = '';
-    let selectedTime={base:600,inc:0}, onlineRoomMode='random';
     const sans = () => hist.map((h) => h.m.san);
     const getDb = () => db || (db = window.supabase.createClient('https://nkimirilrkskldqhwfgg.supabase.co', 'sb_publishable_y0nvmmJrBBbB4hPrToVCJA_uFenfxZM'));
     const status = (t) => { $id('kcNet').textContent = t; };
     const hidden = (on) => {
       document.body.classList.toggle('kc-online', on);
-      ['bNew', 'bUndo', 'bHint', 'bImp', 'bFlip'].forEach((x) => { if ($id(x)) $id(x).style.display = on ? 'none' : ''; });
+      ['bNew', 'bUndo', 'bHint', 'bImp'].forEach((x) => { if ($id(x)) $id(x).style.display = on ? 'none' : ''; });
       ['lines', 'sum'].forEach((x) => { const c = $id(x) && $id(x).closest('.card'); if (c) c.style.display = on ? 'none' : ''; });
     };
 
@@ -3680,11 +3660,9 @@ const pr = e.target.closest('[data-pr]');
     function join(room, color) {
       mine = color;
       netFinished = false; opponentSeen = false;
-      const clk=$id('sClock'); if(clk) clk.value=String(selectedTime.base); clockIncrement=selectedTime.inc;
       resetGame();
       flip = color === 'b';
       const me = color === 'w' ? 'White' : 'Black';
-      $id('topName').textContent = color === 'w' ? 'Opponent' : 'You'; $id('botName').textContent = color === 'w' ? 'You' : 'Opponent';
       ch = getDb().channel('kc-' + room, { config: { presence: { key: color } } });
       ch.on('presence', { event: 'sync' }, () => {
           if (!ch || !online || netFinished) return;
@@ -3697,8 +3675,6 @@ const pr = e.target.closest('[data-pr]');
         })
         .on('broadcast', { event: 'state' }, (m) => { status('Opponent connected. You are ' + me + '.'); receive(m.payload.sans); })
         .on('broadcast', { event: 'hello' }, () => { send(); status('Opponent connected. You are ' + me + '.'); })
-        .on('broadcast',{event:'draw-offer'},()=>{status('Opponent offers a draw.');toast('Opponent offers a draw.');})
-        .on('broadcast',{event:'resign'},()=>{netFinished=true;status('Opponent resigned — you win.');$id('winBan').textContent='You win — opponent resigned';})
         .subscribe((s) => {
           if (s !== 'SUBSCRIBED') return;
           ch.track({ color, joinedAt: Date.now() });
@@ -3712,7 +3688,7 @@ const pr = e.target.closest('[data-pr]');
       const id = Math.random().toString(36).slice(2, 10), since = Date.now();
       status('Looking for an opponent…');
       lobby = getDb().channel('kc-lobby', { config: { presence: { key: id } } });
-      const start = (room, color, cfg) => { const l = lobby; lobby = null; db.removeChannel(l); if(cfg){selectedTime=cfg;const sc=$id('sClock');if(sc)sc.value=String(cfg.base);clockIncrement=cfg.inc;} join(room, color); };
+      const start = (room, color) => { const l = lobby; lobby = null; db.removeChannel(l); join(room, color); };
       lobby.on('presence', { event: 'sync' }, () => {
         if (!lobby) return;
         const state = lobby.presenceState();
@@ -3720,9 +3696,9 @@ const pr = e.target.closest('[data-pr]');
         const i = wait.indexOf(id);
         if (i < 0 || i % 2 || !wait[i + 1]) return; // the earlier player of each pair invites
         const l = lobby;
-        l.send({ type: 'broadcast', event: 'match', payload: { to: wait[i + 1], room: id, cfg:selectedTime } })
+        l.send({ type: 'broadcast', event: 'match', payload: { to: wait[i + 1], room: id } })
           .then(() => { if (lobby === l) start(id, 'w'); });
-      }).on('broadcast', { event: 'match' }, (m) => { if (lobby && m.payload.to === id) start(m.payload.room, 'b',m.payload.cfg); })
+      }).on('broadcast', { event: 'match' }, (m) => { if (lobby && m.payload.to === id) start(m.payload.room, 'b'); })
         .subscribe((s) => { if (s === 'SUBSCRIBED' && lobby) lobby.track({ since }); });
     }
 
@@ -3747,20 +3723,11 @@ const pr = e.target.closest('[data-pr]');
       else status('Create a link and send it to your friend.');
     }
 
-    function showTime(mode){ onlineRoomMode=mode; home.style.display='none'; morePanel.style.display='none'; timePanel.style.display='block'; }
-    function startOnline(mode){ const sel=$id('sClock'); if(sel) sel.value=String(selectedTime.base); clockIncrement=selectedTime.inc; open(mode); }
-    home.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{const a=b.dataset.action;if(a==='choose')showTime('random');else if(a==='more'){home.style.display='none';morePanel.style.display='block';}else if(a==='home'){timePanel.style.display='none';morePanel.style.display='none';home.style.display='block';}else if(a==='play')showTime('random');else if(a==='random'||a==='friend')showTime(a);else{home.style.display='none';open(a);}});
-    morePanel.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{morePanel.style.display='none';if(['random','friend'].includes(b.dataset.action))showTime(b.dataset.action);else open(b.dataset.action);});
-    timePanel.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{timePanel.style.display='none';home.style.display='block';});
-    timePanel.querySelectorAll('[data-base]').forEach(b=>b.onclick=()=>{selectedTime={base:+b.dataset.base,inc:+b.dataset.inc};timePanel.style.display='none';startOnline(onlineRoomMode);});
-    morePanel.querySelector('[data-back]').onclick=()=>{morePanel.style.display='none';home.style.display='block';};
-    liveBar.querySelectorAll('[data-live]').forEach(b=>b.onclick=()=>{const a=b.dataset.live;if(a==='back')jumpTo(Math.max(-1,viewIdx-1));else if(a==='forward')jumpTo(Math.min(hist.length-1,viewIdx+1));else if(a==='analyze')toast('Analysis is hidden during live play.');else if(a==='chat')toast('Chat is not available in this version.');else toast('Use Ask for draw or Resign below the board.');});
-    gameActions.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>{if(!online||!ch||netFinished)return;const action=b.dataset.game;if(action==='draw'){ch.send({type:'broadcast',event:'draw-offer',payload:{from:mine}});status('Draw offer sent.');}else{ch.send({type:'broadcast',event:'resign',payload:{from:mine}});netFinished=true;status('You resigned.');$id('winBan').textContent='You resigned';}});
-    const oldOpen=open;
-    menu.onclick = () => { if(online)return; leave(); home.style.display = 'block'; morePanel.style.display='none'; timePanel.style.display='none'; };
+    home.querySelectorAll('button').forEach((b) => { b.onclick = () => open(b.dataset.m); });
+    menu.onclick = () => { leave(); home.style.display = ''; };
     $id('kcInvite').onclick = () => {
       const code = Math.random().toString(36).slice(2, 10);
-      const url = location.origin + location.pathname + '?room=' + code + '&base=' + selectedTime.base + '&inc=' + selectedTime.inc;
+      const url = location.origin + location.pathname + '?room=' + code;
       join(code, 'w');
       $id('kcInvite').style.display = 'none';
       copyText(url, 'Invite link');
@@ -3769,10 +3736,10 @@ const pr = e.target.closest('[data-pr]');
       $id('kcNet').after(t);
       menu.addEventListener('click', () => t.remove(), { once: true });
     };
-    const params=new URLSearchParams(location.search); const room=params.get('room'); if(params.get('base'))selectedTime={base:Math.max(60,parseInt(params.get('base'),10)||600),inc:Math.max(0,parseInt(params.get('inc')||'0',10)||0)};
+    const room = new URLSearchParams(location.search).get('room');
     if (room) {
-      home.style.display = 'none'; timePanel.style.display='none';
-      window.addEventListener('load', () => setTimeout(() => { const sc=$id('sClock');if(sc)sc.value=String(selectedTime.base);clockIncrement=selectedTime.inc;open('friend', room); }, 1500));
+      home.style.display = 'none';
+      window.addEventListener('load', () => setTimeout(() => open('friend', room), 1500));
     }
   })();
 
