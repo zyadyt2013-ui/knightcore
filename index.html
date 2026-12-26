@@ -437,7 +437,7 @@ html, body {
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
-  touch-action: manipulation;
+  touch-action: none;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
   background: var(--dk);
   border: 1px solid var(--bd);
@@ -3029,43 +3029,61 @@ td:first-child {
     try {
       const boardEl = $('#board');
       if (boardEl) {
-        boardEl.addEventListener('pointerdown', (e) => {
-          try {
-            if (promo || busy || clockFlagged) return;
-            const sqEl = e.target.closest('[data-sq]');
-            if (!sqEl || !sqEl.dataset.sq) return;
-            const sq = sqEl.dataset.sq;
-            const ac = activeChess();
-            if (ac.game_over()) return;
-            const engSide = getSideMode();
-            if (engSide !== 'off' && ac.turn() === engSide) return;
-            const p = ac.get(sq);
-            if (p && p.color === ac.turn()) {
-              dragFrom = sq;
-              sel = sq;
-              render();
-            }
-          } catch (_) {}
-        });
+        let drag = null, noClick = false;
+const srcPc = () => drag && boardEl.querySelector(`[data-sq="${drag.from}"] .pc-svg`);
+const endDrag = () => {
+  if (drag && drag.ghost) drag.ghost.remove();
+  const s = srcPc(); if (s) s.style.opacity = '';
+  drag = null; dragFrom = null;
+};
+boardEl.addEventListener('pointerdown', (e) => {
+  if (drag) return;
+  noClick = false;
+  if (promo || busy || clockFlagged || e.button > 0) return;
+  const sqEl = e.target.closest('[data-sq]');
+  if (!sqEl) return;
+  const sq = sqEl.dataset.sq, ac = activeChess(), engSide = getSideMode();
+  if (ac.game_over() || (engSide !== 'off' && ac.turn() === engSide)) return;
+  const p = ac.get(sq);
+  if (!p || p.color !== ac.turn()) return;
+  e.preventDefault();
+  noClick = true;
+  drag = { from: sq, id: e.pointerId, x: e.clientX, y: e.clientY, size: sqEl.offsetWidth, ghost: null };
+  boardEl.setPointerCapture(e.pointerId);
+  dragFrom = sel = sq;
+  render();
+});
+boardEl.addEventListener('pointermove', (e) => {
+  if (!drag || e.pointerId !== drag.id) return;
+  if (!drag.ghost) {
+    if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
+    const s = srcPc(); if (!s) return;
+    drag.ghost = s.cloneNode(true);
+    drag.ghost.style.cssText = `position:fixed;z-index:9999;pointer-events:none;opacity:1;width:${drag.size * 1.2}px;height:${drag.size * 1.2}px;transform:translate(-50%,-50%)`;
+    document.body.appendChild(drag.ghost);
+  }
+  drag.ghost.style.left = e.clientX + 'px';
+  drag.ghost.style.top = e.clientY + 'px';
+  const s = srcPc(); if (s) s.style.opacity = '0.3';
+});
+boardEl.addEventListener('pointerup', (e) => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const from = drag.from, moved = !!drag.ghost;
+  endDrag();
+  if (!moved) return;
+  const t = document.elementFromPoint(e.clientX, e.clientY);
+  const s = t && t.closest('[data-sq]');
+  const to = s && s.dataset.sq;
+  if (to && activeChess().moves({ square: from, verbose: true }).some((m) => m.to === to)) attemptMoveOrSelect(from, to);
+  else render();
+});
+boardEl.addEventListener('pointercancel', endDrag);
+boardEl.addEventListener('lostpointercapture', (e) => { if (e.target === boardEl) endDrag(); });
 
-        boardEl.addEventListener('pointerup', (e) => {
+boardEl.addEventListener('click', (e) => {
           try {
-            if (!dragFrom) return;
-            const fromSq = dragFrom;
-            dragFrom = null;
-            const target = document.elementFromPoint(e.clientX, e.clientY);
-            const sqEl = target && target.closest ? target.closest('[data-sq]') : null;
-            if (sqEl && sqEl.dataset.sq && sqEl.dataset.sq !== fromSq) {
-              attemptMoveOrSelect(fromSq, sqEl.dataset.sq);
-            }
-          } catch (_) {
-            dragFrom = null;
-          }
-        });
-
-        boardEl.addEventListener('click', (e) => {
-          try {
-            const pr = e.target.closest('[data-pr]');
+            if (noClick) { noClick = false; return; }
+const pr = e.target.closest('[data-pr]');
             if (pr && promo) {
               return play({ from: promo.from, to: promo.to, promotion: pr.dataset.pr });
             }
