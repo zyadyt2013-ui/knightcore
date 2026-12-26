@@ -964,7 +964,7 @@ td:first-child {
     <div class="kcl-title">Knight<span>Core</span></div>
     <div class="kcl-sub" id="kclMsg">Waking up the engines…</div>
     <div class="kcl-bar"><i id="kclFill"></i></div>
-    <div class="kcl-ver">v1.1.2 · 100% free chess analysis</div>
+    <div class="kcl-ver">v1.1.3 · 100% free chess analysis</div>
   </div>
 </div>
 <script>setTimeout(function(){var e=document.getElementById('kcLoader');if(e){e.classList.add('done');setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);},700);}},9000);</script>
@@ -1003,7 +1003,13 @@ td:first-child {
         <b id="logTitle" style="font-size:16px">📜 Update Log</b>
         <button id="bCloseLog" type="button" style="padding:4px 10px">✕</button>
       </div>
-      <div class="log-ver">v1.1.2 <span class="log-tag">NEW</span><span class="log-date">Dec 26, 2026 · Stockfish 19</span></div>
+      <div class="log-ver">v1.1.3 <span class="log-tag">NEW</span><span class="log-date">Dec 26, 2026 · Better Eval</span></div>
+      <ul class="log-list">
+        <li>⚡ The eval updates live while Stockfish thinks.</li>
+        <li>📊 It no longer drops back to zero after a move.</li>
+        <li>🎯 Longer search after each move.</li>
+      </ul>
+      <div class="log-ver">v1.1.2 <span class="log-date">Dec 26, 2026 · Stockfish 19</span></div>
       <ul class="log-list">
         <li>🧠 <b>Stockfish 19 Lite</b> replaces Stockfish 10.</li>
       </ul>
@@ -1296,7 +1302,7 @@ td:first-child {
   const NAME = { p: 'Pawn', n: 'Knight', b: 'Bishop', r: 'Rook', k: 'King', q: 'Queen' };
   const PVAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
   const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
-  const KC_VERSION = '1.1.2';
+  const KC_VERSION = '1.1.3';
   const SF_URL = 'engine/stockfish-19-lite-single.js';
 
   const LEVELS = {
@@ -1833,6 +1839,17 @@ td:first-child {
   let gen = 0;
   let tt = null;
   let A = {};
+let lastEv = { wpw: 50, sc: 0, txt: '+0.00' };
+function paintLive(fen, line, depth) {
+  const ac = activeChess();
+  if (!line || depth < 8 || ac.fen() !== fen || ac.game_over() || clockFlagged || (viewIdx === hist.length - 1 && pgnResult)) return;
+  const sc = fen.split(' ')[1] === 'w' ? line.sc : -line.sc;
+  lastEv = { wpw: wp(sc), sc, txt: fmt(sc) };
+  const f = $('#fill'), b = $('#bl'), e = $('#evn');
+  if (f) f.style.height = Math.max(0, Math.min(100, lastEv.wpw)) + '%';
+  if (b) b.textContent = lastEv.txt;
+  if (e) e.textContent = lastEv.txt;
+}
   let T = {};
   let eng = { kind: 'fb', w: null, customUrl: '', customLabel: '' };
   let q = Promise.resolve();
@@ -2043,6 +2060,7 @@ td:first-child {
                 sc: sc[1] === 'cp' ? v : (v > 0 ? 100000 - v * 100 : -100000 - v * 100),
                 pv: p[1].trim().split(/\s+/)
               };
+if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, L[1], +(/ depth (\d+)/.exec(s) || [0, 0])[1]);
             }
           } else if (s.startsWith('bestmove')) {
             const bm = (s.split(/\s+/)[1] || '').trim();
@@ -2373,7 +2391,7 @@ td:first-child {
     else if (chess.in_stalemate()) toast('🤝 Stalemate! Draw');
     else if (chess.in_draw()) toast('🤝 Game drawn');
     render();
-    await ensure(chess.fen());
+    await ensure(chess.fen(), 900);
     if (my !== gen) return;
     classify(hist.length - 1);
     busy = false;
@@ -2793,7 +2811,7 @@ td:first-child {
       }
 
       /* Evaluation, WDL & Status */
-      let wpw = 50, scWhite = 0, txt = '+0.00', st = '', winMsg = '';
+      let wpw = lastEv.wpw, scWhite = lastEv.sc, txt = lastEv.txt, st = '', winMsg = '';
       if (clockFlagged) {
         const whiteWon = clockFlagged === 'b';
         wpw = whiteWon ? 100 : 0;
@@ -2809,21 +2827,21 @@ td:first-child {
         st = `🏁 Checkmate! ${whiteWon ? '⚪ White' : '⚫ Black'} wins`;
         winMsg = `🏆 ${whiteWon ? 'White' : 'Black'} wins by checkmate! (${txt})`;
       } else if (ac.game_over()) {
-        scWhite = 0;
+        wpw = 50; scWhite = 0;
         txt = '½-½';
         st = ac.in_stalemate() ? '🤝 Draw by stalemate' : ac.in_threefold_repetition() ? '🤝 Draw by repetition' : '🤝 Draw';
         winMsg = `🤝 Game drawn (${txt})`;
       } else if (viewIdx === hist.length - 1 && pgnResult) {
         if (pgnResult === '1-0') { wpw = 100; scWhite = 100000; txt = '1-0'; winMsg = '🏆 White wins (1-0)'; }
         else if (pgnResult === '0-1') { wpw = 0; scWhite = -100000; txt = '0-1'; winMsg = '🏆 Black wins (0-1)'; }
-        else if (pgnResult === '1/2-1/2') { scWhite = 0; txt = '½-½'; winMsg = '🤝 Game drawn (½-½)'; }
+        else if (pgnResult === '1/2-1/2') { wpw = 50; scWhite = 0; txt = '½-½'; winMsg = '🤝 Game drawn (½-½)'; }
       }
       if (!ac.game_over() && !clockFlagged) {
         if (a && a.lines[0]) {
           const sc = ac.turn() === 'w' ? a.lines[0].sc : -a.lines[0].sc;
           scWhite = sc;
           wpw = wp(sc);
-          txt = fmt(sc);
+          txt = fmt(sc); lastEv = { wpw, sc: scWhite, txt };
           st = (ac.turn() === 'w' ? '⚪ White' : '⚫ Black') + ' to move' + (ac.in_check() ? ' · ♚ check!' : '');
         } else {
           st = busy ? '🤔 Analysing…' : ((ac.turn() === 'w' ? '⚪ White' : '⚫ Black') + ' to move');
@@ -2956,6 +2974,7 @@ td:first-child {
   }
 
   function resetGame() {
+lastEv = { wpw: 50, sc: 0, txt: '+0.00' };
     try {
       gen++;
       startFen = START_FEN;
