@@ -1133,7 +1133,7 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
           <div class="engine-setting-picker"><span class="engine-choice-icon" aria-hidden="true"></span><select id="sEngineSet">
             <option value="stockfish" selected>Stockfish</option>
             <option value="maia3">Maia 3 (Human Rating)</option>
-            <option value="lc0">Lc0 (Neural Policy / WDL)</option>
+            <option value="lc0" disabled>Lc0 — unavailable (real engine not connected)</option>
           </select></div>
         </div>
         <div class="set-row">
@@ -1243,7 +1243,7 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
     <div class="engine-picker"><span class="engine-choice-icon" aria-hidden="true"></span><select id="sEngine" aria-label="Engine selector">
       <option value="stockfish" selected>⚡ Stockfish</option>
       <option value="maia3">👤 Maia 3</option>
-      <option value="lc0">Lc0</option>
+      <option value="lc0" disabled>Lc0 — unavailable (real engine not connected)</option>
     </select></div>
     <select id="sSide" aria-label="Side selector">
       <option value="off" selected>👥 Pass &amp; Play / Analysis</option>
@@ -1999,7 +1999,7 @@ function paintLive(fen, line, depth) {
 
   function getEngineType() {
     const el = $('#sEngine');
-    return el ? el.value : 'stockfish';
+    return el && el.value !== 'lc0' ? el.value : 'stockfish';
   }
 
   function getMaiaProfile() {
@@ -3099,6 +3099,10 @@ lastEv = { wpw: 50, sc: 0, txt: '+0.00' };
 
   function syncEngine(val) {
     try {
+      if (val === 'lc0') {
+        val = 'stockfish';
+        toast('Lc0 is temporarily unavailable: this site does not yet have a real Lc0 runtime.');
+      }
       const e1 = $('#sEngine'), e2 = $('#sEngineSet');
       if (e1) e1.value = val;
       if (e2) e2.value = val;
