@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" defer></script>
 <style>
 :root {
   box-sizing: border-box;
@@ -3517,6 +3518,123 @@ const pr = e.target.closest('[data-pr]');
       kcHideLoader();
     }
   }
+
+
+  /* ===== Online play, opening explorer, key moments ===== */
+  (function () {
+    OPENINGS.push(
+      ["C53 · Italian: Classical", ['e4','e5','Nf3','Nc6','Bc4','Bc5','c3']],
+      ["C65 · Ruy Lopez: Berlin", ['e4','e5','Nf3','Nc6','Bb5','Nf6']],
+      ["C68 · Ruy Lopez: Morphy", ['e4','e5','Nf3','Nc6','Bb5','a6']],
+      ["C25 · Vienna Game", ['e4','e5','Nc3']],
+      ["B07 · Pirc Defense", ['e4','d6','d4','Nf6']],
+      ["A45 · Indian Game", ['d4','Nf6']],
+      ["A80 · Dutch Defense", ['d4','f5']]
+    );
+    const css = document.createElement('style');
+    css.textContent = '.kcx{margin:10px 0;padding:10px;border:1px solid rgba(128,128,128,.35);border-radius:12px}.kcx button{margin:4px 4px 0 0;font-size:12px}';
+    document.head.appendChild(css);
+    const box = document.createElement('div');
+    box.innerHTML = '<div class="kcx"><b>🌐 Play a friend</b><div id="kcNet">Send a link and play live.</div><button type="button" id="kcInvite">Create invite link</button></div>' +
+      '<div class="kcx"><b>📖 Opening explorer</b><div id="kcBook"></div></div>' +
+      '<div class="kcx"><b>🔍 Key moments</b><div id="kcKey"></div></div>';
+    document.getElementById('board').parentElement.parentElement.appendChild(box);
+    const $id = (x) => document.getElementById(x);
+    let ch = null, mine = null, queue = Promise.resolve(), seen = '';
+    const sans = () => hist.map((h) => h.m.san);
+
+    function paint() {
+      const line = sans().slice(0, viewIdx + 1);
+      const key = line.join(' ') + '|' + hist.map((h) => h.cls).join() + '|' + startFen + mine;
+      if (key === seen) return;
+      seen = key;
+      const path = line.join(' ');
+      const next = startFen !== START_FEN ? [] : Object.keys(BOOK_TRIE).filter((k) => {
+        const t = k.split(' ');
+        return t.length === line.length + 1 && t.slice(0, -1).join(' ') === path;
+      });
+      const book = $id('kcBook');
+      book.textContent = next.length ? '' : 'No more book moves here.';
+      next.forEach((k) => {
+        const san = k.split(' ').pop();
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = san + ' · ' + BOOK_TRIE[k];
+        b.onclick = () => {
+          const ac = activeChess(), m = ac.move(san);
+          if (m && !busy) attemptMoveOrSelect(m.from, m.to);
+        };
+        book.appendChild(b);
+      });
+      const key_ = $id('kcKey');
+      key_.textContent = '';
+      const icons = { brilliant: '‼️', great: '❗', tricky: '⁉️', miss: '❌', bad: '❓', blunder: '⁇' };
+      hist.forEach((h, i) => {
+        if (mine || !icons[h.cls]) return;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = icons[h.cls] + ' ' + (Math.floor(i / 2) + 1) + (i % 2 ? '… ' : '. ') + h.m.san;
+        b.onclick = () => jumpTo(i);
+        key_.appendChild(b);
+      });
+      if (!key_.childNodes.length) key_.textContent = mine ? 'Available after the friend game.' : 'Play or paste a game to see them.';
+    }
+
+    const baseRender = render;
+    render = function () { baseRender.apply(this, arguments); paint(); };
+    const notMyTurn = () => mine && activeChess().turn() !== mine;
+    const baseSq = onSq, baseTry = attemptMoveOrSelect, basePlay = play;
+    onSq = function (sq) { if (!notMyTurn()) return baseSq(sq); };
+    attemptMoveOrSelect = function (a, b) { return notMyTurn() ? false : baseTry(a, b); };
+    const send = () => ch && ch.send({ type: 'broadcast', event: 'state', payload: { sans: sans() } });
+    play = function (o) {
+      if (mine && viewIdx !== hist.length - 1) { jumpTo(hist.length - 1); return; }
+      const before = hist.length, p = basePlay(o);
+      if (mine && hist.length > before) send();
+      return p;
+    };
+
+    function receive(list) {
+      queue = queue.then(async () => {
+        if (!Array.isArray(list) || sans().some((s, i) => s !== list[i])) return;
+        for (const san of list.slice(hist.length)) {
+          viewIdx = hist.length - 1;
+          await basePlay(san);
+        }
+      }).catch(() => {});
+    }
+
+    function join(room, color) {
+      if (!window.supabase) { toast('⚠️ Online play could not load'); return; }
+      mine = color;
+      syncSide('off');
+      resetGame();
+      flip = color === 'b';
+      ['bNew', 'bUndo', 'bHint', 'bImp'].forEach((x) => { if ($id(x)) $id(x).style.display = 'none'; });
+      const db = window.supabase.createClient('https://nkimirilrkskldqhwfgg.supabase.co', 'sb_publishable_y0nvmmJrBBbB4hPrToVCJA_uFenfxZM');
+      ch = db.channel('kc-' + room);
+      ch.on('broadcast', { event: 'state' }, (m) => receive(m.payload.sans))
+        .on('broadcast', { event: 'hello' }, () => { send(); $id('kcNet').textContent = 'Friend connected ✅ You are ' + (mine === 'w' ? 'White' : 'Black'); })
+        .subscribe((s) => {
+          if (s !== 'SUBSCRIBED') return;
+          ch.send({ type: 'broadcast', event: 'hello', payload: {} });
+          if (color === 'b') $id('kcNet').textContent = 'Joined ✅ You are Black';
+        });
+      render();
+    }
+
+    $id('kcInvite').onclick = () => {
+      const room = Math.random().toString(36).slice(2, 10);
+      const url = location.origin + location.pathname + '?room=' + room;
+      join(room, 'w');
+      $id('kcInvite').style.display = 'none';
+      $id('kcNet').textContent = 'Send this to your friend: ' + url;
+      copyText(url, 'Invite link');
+    };
+    const room = new URLSearchParams(location.search).get('room');
+    if (room) window.addEventListener('load', () => setTimeout(() => { $id('kcInvite').style.display = 'none'; join(room, 'b'); }, 1500));
+    paint();
+  })();
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initApp);
