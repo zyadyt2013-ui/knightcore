@@ -425,6 +425,9 @@ html, body {
 }
 
 .board {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -1074,6 +1077,8 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
         <b id="logTitle" style="font-size:16px">📜 Update Log</b>
         <button id="bCloseLog" type="button" style="padding:4px 10px">✕</button>
       </div>
+      <div class="log-ver">v1.2.1 <span class="log-tag">NEW</span><span class="log-date">Dec 26, 2026 · Controls</span></div>
+      <ul class="log-list"><li>Touch-friendly drag-and-drop board interaction and a selectable Arcade Pulse sound pack.</li></ul>
       <div class="log-ver">v1.2.0 <span class="log-tag">NEW</span><span class="log-date">Dec 26, 2026 · 2D Studio</span></div>
       <ul class="log-list"><li>New flat 2D chess pieces, engine emblems, and move-classification pictograms. Classic SVG pieces remain selectable in Settings.</li></ul>
       <div class="log-ver">v1.2.0 <span class="log-tag">NEW</span><span class="log-date">Dec 26, 2026 · Visual refresh</span></div>
@@ -1194,6 +1199,7 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
         <label class="chk-row"><span>🟢 Show best-move arrows</span><input type="checkbox" id="cArr" checked></label>
         <label class="chk-row"><span>🔴 Show opponent threats</span><input type="checkbox" id="cThr" checked></label>
         <label class="chk-row"><span>🔊 Sound effects</span><input type="checkbox" id="cSfx" checked></label>
+        <div class="set-row"><span style="font-size:14px">🎵 Sound pack</span><select id="sSoundPack"><option value="classic">KnightCore Classic</option><option value="arcade">Arcade Pulse · NEW</option></select></div>
         <label class="chk-row"><span>📊 Evaluation bar</span><input type="checkbox" id="cBar" checked></label>
         <div class="set-row">
           <span style="font-size:14px">🎨 Board colors</span>
@@ -1887,6 +1893,8 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
         const c = ac();
         if (!c) return;
         const t = c.currentTime;
+        const packEl = $('#sSoundPack');
+        const pack = packEl ? packEl.value : (() => { try { return localStorage.getItem('kc_sound_pack') || 'classic'; } catch (_) { return 'classic'; } })();
         const tone = (freq, endFreq, dur, wave, gain, delay = 0) => {
           const o = c.createOscillator(), g = c.createGain();
           o.type = wave;
@@ -1898,6 +1906,17 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
           o.connect(g); g.connect(c.destination);
           o.start(t + delay); o.stop(t + delay + dur + 0.02);
         };
+        if (pack === 'arcade') {
+          if (type === 'move') { tone(420, 250, 0.065, 'square', 0.12, 0); tone(620, 440, 0.045, 'triangle', 0.10, 0.025); }
+          else if (type === 'capture') { tone(260, 95, 0.11, 'sawtooth', 0.16, 0); tone(720, 360, 0.07, 'square', 0.09, 0.035); }
+          else if (type === 'castle') { tone(330, 520, 0.08, 'triangle', 0.13, 0); tone(520, 760, 0.1, 'triangle', 0.13, 0.075); }
+          else if (type === 'check') { tone(740, 740, 0.09, 'square', 0.11, 0); tone(990, 990, 0.13, 'triangle', 0.13, 0.07); }
+          else if (type === 'promote') { tone(440, 660, 0.1, 'triangle', 0.12, 0); tone(660, 990, 0.14, 'sine', 0.14, 0.08); }
+          else if (type === 'start') { tone(392, 523, 0.12, 'triangle', 0.12, 0); tone(523, 784, 0.16, 'sine', 0.13, 0.09); }
+          else if (type === 'win') { tone(523, 784, 0.22, 'triangle', 0.14, 0); tone(784, 1047, 0.28, 'sine', 0.15, 0.11); }
+          else if (type === 'draw') { tone(494, 392, 0.16, 'triangle', 0.11, 0); tone(392, 330, 0.2, 'sine', 0.11, 0.13); }
+          return;
+        }
         if (type === 'move') tone(195, 78, 0.075, 'triangle', 0.32, 0);
         else if (type === 'capture') { tone(150, 55, 0.095, 'sawtooth', 0.24, 0); tone(340, 120, 0.05, 'triangle', 0.2, 0.01); }
         else if (type === 'castle') { tone(190, 75, 0.07, 'triangle', 0.3, 0); tone(225, 88, 0.07, 'triangle', 0.3, 0.085); }
@@ -3203,7 +3222,7 @@ boardEl.addEventListener('pointerup', (e) => {
   if (to && activeChess().moves({ square: from, verbose: true }).some((m) => m.to === to)) attemptMoveOrSelect(from, to);
   else render();
 });
-boardEl.addEventListener('pointercancel', endDrag);
+boardEl.addEventListener('pointercancel', () => { endDrag(); noClick = false; });
 boardEl.addEventListener('lostpointercapture', (e) => { if (e.target === boardEl) endDrag(); });
 
 boardEl.addEventListener('click', (e) => {
@@ -3382,6 +3401,16 @@ const pr = e.target.closest('[data-pr]');
         sClock.onchange = () => {
           resetClock();
           toast(sClock.value === '0' ? '⏱️ Clock turned off' : '⏱️ Clock ready');
+        };
+      }
+
+      const sSoundPack = $('#sSoundPack');
+      if (sSoundPack) {
+        try { sSoundPack.value = localStorage.getItem('kc_sound_pack') || 'classic'; } catch (_) { sSoundPack.value = 'classic'; }
+        sSoundPack.onchange = (e) => {
+          try { localStorage.setItem('kc_sound_pack', e.target.value); } catch (_) {}
+          SFX.play('move');
+          toast(e.target.value === 'arcade' ? '🎵 Arcade Pulse sound pack enabled' : '🎵 KnightCore Classic sound pack enabled');
         };
       }
 
