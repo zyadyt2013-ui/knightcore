@@ -27,6 +27,13 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Add Stockfish 19
+        run: |
+          npm pack stockfish@19.0.2
+          tar -xzf stockfish-19.0.2.tgz
+          mkdir -p engine
+          cp package/bin/stockfish-19-lite-single.js package/bin/stockfish-19-lite-single.wasm package/Copying.txt engine/
+          rm -rf package stockfish-19.0.2.tgz
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
