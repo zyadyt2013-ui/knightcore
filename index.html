@@ -1196,8 +1196,6 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
             <option value="600">10 min Rapid</option>
           </select>
         </div>
-        <label class="chk-row"><span>🟢 Show best-move arrows</span><input type="checkbox" id="cArr" checked></label>
-        <label class="chk-row"><span>🔴 Show opponent threats</span><input type="checkbox" id="cThr" checked></label>
         <label class="chk-row"><span>🔊 Sound effects</span><input type="checkbox" id="cSfx" checked></label>
         <div class="set-row"><span style="font-size:14px">🎵 Sound pack</span><select id="sSoundPack"><option value="classic">KnightCore Classic</option><option value="arcade">Arcade Pulse · NEW</option></select></div>
         <label class="chk-row"><span>📊 Evaluation bar</span><input type="checkbox" id="cBar" checked></label>
@@ -1362,16 +1360,6 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
     <div id="mvs" style="margin-top:6px" class="mut">Make a move or paste a FEN/PGN to start.</div>
   </div>
 
-  <!-- Accuracy & Move Ratings Summary -->
-  <div class="card">
-    <b>Move classification</b>
-    <div class="acc-row">
-      <div class="acc-box"><span>⚪ White Accuracy</span><span class="acc-val" id="accW">—</span></div>
-      <div class="acc-box"><span>⚫ Black Accuracy</span><span class="acc-val" id="accB">—</span></div>
-    </div>
-    <div id="sum" class="move-class-grid"></div>
-  </div>
-
   <footer class="dev-footer">
     <span>Made by <a class="dev-link" href="https://www.tiktok.com/@obsidryn9" target="_blank" rel="noopener noreferrer">obsidryn9 on TikTok</a></span>
     <span class="mut">100% Free Chess Analysis</span>
@@ -1395,7 +1383,7 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
   const NAME = { p: 'Pawn', n: 'Knight', b: 'Bishop', r: 'Rook', k: 'King', q: 'Queen' };
   const PVAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
   const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
-  const KC_VERSION = '1.2.1';
+  const KC_VERSION = '1.2.2';
   const SF_URL = 'engine/stockfish-19-lite-single.js';
 
   const LEVELS = {
@@ -2352,23 +2340,7 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
         else if (engineType === 'lc0') A[fen] = { lines: await runLc0(fen, 3, getLevelCfg()) };
         else A[fen] = { lines: await run(fen, ms, 3, 20, 0, 2, 0) };
       }
-      const thrCb = $('#cThr');
-      if (wantThr && (!thrCb || thrCb.checked) && T[fen] === undefined) {
-        T[fen] = null;
-        const c = createChess(fen);
-        if (!c.in_check() && !c.game_over()) {
-          const p = fen.split(/\s+/);
-          p[1] = p[1] === 'w' ? 'b' : 'w';
-          p[3] = '-';
-          const f2 = p.join(' ');
-          if (createChess(START_FEN).validate_fen(f2).valid) {
-            const l = engineType === 'lc0'
-              ? await runLc0(f2, 1, LEVELS[3])
-              : await run(f2, Math.min(300, ms), 1, 20, 0, 2, 0);
-            T[fen] = l[0] || null;
-          }
-        }
-      }
+
     } catch (_) {}
   }
 
@@ -2831,7 +2803,6 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
       const lt = {};
       legal.forEach((m) => { lt[m.to] = 1; });
       const kc = ac.in_check() ? ac.turn() : null;
-      const hintSq = (hintUci && hintUci.length >= 4) ? [hintUci.slice(0, 2), hintUci.slice(2, 4)] : [];
 
       let h = '';
       for (let i = 0; i < 64; i++) {
@@ -2842,30 +2813,14 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
         const p = b[rr] && b[rr][ff] ? b[rr][ff] : null;
         let c = 'sq ' + (((ff + rr) % 2 === 0) ? 'l' : 'd');
         if (lm.includes(sq)) c += ' lm';
-        if (hintSq.includes(sq)) c += ' hint';
         if (sq === sel) c += ' sel';
         if (lt[sq]) c += p ? ' cap' : ' dot';
         if (kc && p && p.type === 'k' && p.color === kc) c += ' chk';
-        const badge = (last && last.cls && sq === last.m.to && CL[last.cls]) ? `<span class="bdg move-mark" data-move="${last.cls}" title="${CL[last.cls][0]}" aria-label="${CL[last.cls][0]}"></span>` : '';
         const rankCoord = col === 0 ? `<span class="co" style="left:3px;top:2px">${8 - rr}</span>` : '';
         const fileCoord = row === 7 ? `<span class="co" style="right:3px;bottom:2px">${'abcdefgh'[ff]}</span>` : '';
-        h += `<div class="${c}" data-sq="${sq}">${p ? pcSvg(p.color, p.type) : ''}${badge}${rankCoord}${fileCoord}</div>`;
+        h += `<div class="${c}" data-sq="${sq}">${p ? pcSvg(p.color, p.type) : ''}${rankCoord}${fileCoord}</div>`;
       }
 
-      let ar = '';
-      const a = A[fen];
-      const arrCb = $('#cArr');
-      if ((!arrCb || arrCb.checked) && a && !busy) {
-        a.lines.forEach((l, i) => {
-          if (l && l.pv && l.pv[0]) ar += arrow(l.pv[0], '#22c55e', [0.9, 0.55, 0.35][i] || 0.35, 0);
-        });
-      }
-      if (hintUci && !busy) ar += arrow(hintUci, '#a855f7', 0.95, 0);
-      const thrCb = $('#cThr');
-      if ((!thrCb || thrCb.checked) && T[fen] && T[fen].pv && T[fen].pv[0] && !busy && !ac.game_over()) {
-        ar += arrow(T[fen].pv[0], '#ef4444', 0.8, 0);
-      }
-      h += `<svg class="ar" viewBox="0 0 800 800">${ar}</svg>`;
       if (promo) {
         h += '<div id="pr" style="display:flex">' + ['q', 'r', 'b', 'n'].map((t) => `<button type="button" data-pr="${t}">${pcSvg(ac.turn(), t)}</button>`).join('') + '</div>';
       }
@@ -3051,35 +3006,24 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
       }
 
       /* Moves & Accuracy */
-      let mh = '', cnt = { w: {}, b: {} }, accPts = { w: [], b: [] };
+      let mh = '';
       const startParts = startFen.split(/\s+/);
       const baseMoveNum = parseInt(startParts[5], 10) || 1;
       const startsBlack = startParts[1] === 'b';
-      const scoreMap = { book: 100, brilliant: 100, great: 100, tricky: 90, correct: 100, checkmate: 100, excellent: 95, good: 84, inaccuracy: 62, miss: 45, bad: 35, blunder: 10 };
 
       hist.forEach((x, i) => {
-        if (x.cls && cnt[x.color]) {
-          cnt[x.color][x.cls] = (cnt[x.color][x.cls] || 0) + 1;
-          accPts[x.color].push(scoreMap[x.cls] ?? 80);
-        }
         const tag = (x.m.flags && x.m.flags.includes('e')) ? ' e.p.' : x.m.promotion ? `=${x.m.promotion.toUpperCase()}` : '';
         const plyOffset = startsBlack ? i + 1 : i;
         const moveNum = baseMoveNum + Math.floor(plyOffset / 2);
         const numLabel = x.color === 'w' ? `<span class="mut">${moveNum}.</span>` : (i === 0 ? `<span class="mut">${moveNum}...</span>` : '');
         const curCls = i === viewIdx ? ' cur' : '';
         const badgeHtml = (x.cls && CL[x.cls]) ? `<i class="move-mark" data-move="${x.cls}" title="${CL[x.cls][0]}" aria-label="${CL[x.cls][0]}"></i>` : '';
-        mh += `<span class="mv${curCls}" data-idx="${i}">${numLabel}${x.m.san}${tag}${badgeHtml}</span>`;
+        mh += `<span class="mv${curCls}" data-idx="${i}">${numLabel}${x.m.san}${tag}</span>`;
       });
 
-      const avgAcc = (arr) => (arr.length ? (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1) + '%' : '—');
-      const accWEl = $('#accW'), accBEl = $('#accB'), mvsEl = $('#mvs'), sumEl = $('#sum');
-      if (accWEl) accWEl.textContent = avgAcc(accPts.w);
-      if (accBEl) accBEl.textContent = avgAcc(accPts.b);
+      const mvsEl = $('#mvs');
       if (mvsEl) {
         mvsEl.innerHTML = hist.length ? mh : 'Make a move or paste a FEN/PGN to start.';
-      }
-      if (sumEl) {
-        sumEl.innerHTML = `<div class="mc-head"><span>Classification</span><span>White</span><span>Black</span></div>` + Object.keys(CL).map((k) => `<div class="mc-row" data-class="${k}"><span class="mc-label"><i class="move-mark" data-move="${k}" aria-hidden="true"></i><span>${CL[k][0]}</span></span><b class="mc-count">${cnt.w[k] || 0}</b><b class="mc-count">${cnt.b[k] || 0}</b></div>`).join('');
       }
     } catch (_) {}
   }
@@ -3414,18 +3358,6 @@ const pr = e.target.closest('[data-pr]');
         };
       }
 
-      const cArr = $('#cArr');
-      if (cArr) cArr.onchange = render;
-
-      const cThr = $('#cThr');
-      if (cThr) {
-        cThr.onchange = async () => {
-          busy = true;
-          await ensure(activeChess().fen());
-          busy = false;
-          render();
-        };
-      }
 
       const cBar = $('#cBar');
       if (cBar) {
@@ -3564,6 +3496,22 @@ const pr = e.target.closest('[data-pr]');
     css.textContent = [
       '.kcx{margin:10px 0;padding:10px;border:1px solid var(--bd);border-radius:12px;overflow-wrap:anywhere}',
       '.kcx button{margin:6px 6px 0 0;font-size:12px}',
+      '#kcBookBox{padding:0!important;border:1px solid #26364d!important;background:linear-gradient(145deg,#101d31,#0b1423)!important;color:#e8eef8;overflow:hidden}',
+      '.kx-explorer-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 18px 14px;border-bottom:1px solid #26364d}',
+      '.kx-eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:800;color:#c7a76a}',
+      '.kx-explorer-head h2{font-size:23px;margin:5px 0;color:#f7f3e9}.kx-explorer-head p{font-size:12px;color:#9baac0;margin:0;line-height:1.5}',
+      '.kx-count{min-width:58px;text-align:center;font-size:22px;font-weight:800;color:#e6c27c}.kx-count small{display:block;font-size:8px;letter-spacing:1px;color:#9baac0}',
+      '.kx-search{display:flex;align-items:center;gap:10px;margin:14px 18px 10px;padding:10px 12px;border:1px solid #33445d;border-radius:9px;background:#0a1423;color:#d9e3f2}.kx-search span{font-size:20px}.kx-search input{width:100%;border:0;outline:0;background:transparent;color:#f8fafc;font-size:13px}',
+      '.kx-families{display:flex;gap:6px;overflow-x:auto;padding:2px 18px 12px}.kx-families button{white-space:nowrap;border:1px solid #34465f;background:#17263a;color:#aebbd0;border-radius:20px;padding:6px 10px;font-size:10px}.kx-families button.active{background:#d3b477;color:#172033;border-color:#d3b477}',
+      '.kx-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(220px,.9fr);border-top:1px solid #26364d;min-height:240px}',
+      '.kx-results{max-height:390px;overflow:auto;padding:8px;border-right:1px solid #26364d}',
+      '.kx-opening{display:grid;grid-template-columns:48px 1fr 18px;grid-template-rows:auto auto;align-items:center;width:100%;gap:2px 9px;text-align:left;margin:0!important;padding:10px 9px;border:1px solid transparent!important;border-radius:8px;background:transparent;color:#e7edf6;font-size:12px!important}',
+      '.kx-opening.selected{background:#1b2b42;border-color:#c7a76a!important}.kx-eco{grid-row:1/3;color:#d9b976;font-weight:800;font-size:10px}.kx-opening-name{font-weight:700}.kx-family{font-size:9px;color:#91a1b8}.kx-chevron{grid-column:3;grid-row:1/3;color:#c7a76a;font-size:20px}',
+      '.kx-empty{padding:14px;color:#9baac0;font-size:12px}.kx-detail{padding:18px 16px;background:rgba(255,255,255,.018)}.kx-detail h3{font-size:19px;line-height:1.25;margin:8px 0;color:#f5f0e5}.kx-detail-eco{font-size:10px;color:#d9b976}.kx-line-label{margin:24px 0 8px;color:#91a1b8;font-size:9px;letter-spacing:1.4px;font-weight:800}.kx-moves{font-size:12px;line-height:2;color:#e9edf4;min-height:54px}.kx-load{display:flex;justify-content:space-between;align-items:center;width:100%;margin:16px 0 8px!important;padding:11px 12px!important;background:#d3b477!important;color:#172033!important;border:0!important;border-radius:8px;font-weight:800}.kx-load:disabled{opacity:.5}.kx-note{font-size:10px;line-height:1.5;color:#8f9fb6;margin:8px 0 0}',
+      '@media(max-width:620px){.kx-layout{grid-template-columns:1fr}.kx-results{max-height:230px;border-right:0;border-bottom:1px solid #26364d}.kx-detail{padding:14px}.kx-explorer-head{padding:16px 14px}.kx-search{margin-left:14px;margin-right:14px}.kx-families{padding-left:14px;padding-right:14px}}',
+      'body.kc-explorer #advGraphCard,body.kc-explorer #lines,body.kc-explorer #spec,body.kc-explorer #bar{display:none!important}',
+      'body.kc-explorer #kcBookBox{margin:12px 0 18px!important}',
+      '.ar{display:none!important}.bdg,.move-mark{display:none!important}',
       '#kcHome{position:fixed;inset:0;z-index:50;overflow:auto;background:#0b1526;color:#f8fafc;padding:max(24px,env(safe-area-inset-top)) 14px 24px}',
       '#kcHome div{max-width:600px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}',
       '#kcHome h1{grid-column:1/-1;margin:0 0 6px;font:700 28px Georgia,serif}',
@@ -3577,9 +3525,8 @@ const pr = e.target.closest('[data-pr]');
     const $id = (x) => document.getElementById(x);
 
     const box = document.createElement('div');
-    box.innerHTML = '<div class="kcx" id="kcNetBox"><b id="kcNetTitle"></b><div id="kcNet"></div><button type="button" id="kcInvite">Create invite link</button></div>' +
-      '<div class="kcx" id="kcBookBox"><b>Opening explorer</b><div id="kcBook"></div></div>' +
-      '<div class="kcx" id="kcKeyBox"><b>Key moments</b><div id="kcKey"></div></div>';
+    box.innerHTML = '<div class=\"kcx\" id=\"kcNetBox\"><b id=\"kcNetTitle\"></b><div id=\"kcNet\"></div><button type=\"button\" id=\"kcInvite\">Create invite link</button></div>' +
+      '<div class=\"kcx\" id=\"kcBookBox\"><div id=\"kcBook\"></div></div>';
     $id('botStrip').after(box); // outside the board row, so the board keeps its full width
     const menu = document.createElement('button');
     menu.type = 'button'; menu.id = 'kcMenu'; menu.textContent = 'Menu';
@@ -3603,38 +3550,53 @@ const pr = e.target.closest('[data-pr]');
       ['lines', 'sum'].forEach((x) => { const c = $id(x) && $id(x).closest('.card'); if (c) c.style.display = on ? 'none' : ''; });
     };
 
+    let selectedOpening = 0, activeFamily = 'All', explorerQuery = '';
+    const familyOf = (name) => {
+      const code = (name.match(/^([A-E])/) || [,''])[1];
+      return ({A:'Flank & irregular',B:'Semi-open',C:'Open games',D:'Closed games',E:'Indian defenses'})[code] || 'Other';
+    };
+    const familyNames = ['All','Open games','Semi-open','Closed games','Indian defenses','Flank & irregular'];
+    const loadOpening = (entry) => {
+      if (!entry || busy) return;
+      try {
+        gen++; hintUci=null; promo=null; sel=null; dragFrom=null; clockFlagged=null;
+        startFen=START_FEN; chess=createChess(START_FEN); hist=[]; viewIdx=-1; pgnResult=null;
+        for (const san of entry[1]) {
+          const fb=chess.fen(), m=chess.move(san);
+          if (!m) break;
+          hist.push({m,fb,fa:chess.fen(),uci:m.from+m.to+(m.promotion||''),sac:false,color:m.color,cls:null});
+          viewIdx=hist.length-1;
+        }
+        syncSide('off'); resetClock(); busy=false; render();
+        ensure(chess.fen(),900).then(()=>render());
+      } catch (_) { busy=false; toast('Could not load this opening line'); }
+    };
     function paint() {
       const line = sans().slice(0, viewIdx + 1);
-      const sig = line.join(' ') + '|' + hist.map((h) => h.cls).join() + '|' + startFen;
-      if (sig === seen) return;
-      seen = sig;
       const path = line.join(' ');
       const next = startFen !== START_FEN ? [] : Object.keys(BOOK_TRIE).filter((k) => {
-        const t = k.split(' ');
-        return t.length === line.length + 1 && t.slice(0, -1).join(' ') === path;
+        const t=k.split(' '); return t.length===line.length+1 && t.slice(0,-1).join(' ')===path;
       });
-      const book = $id('kcBook');
-      book.textContent = next.length ? '' : 'No more book moves here.';
-      next.forEach((k) => {
-        const san = k.split(' ').pop();
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.textContent = san + ' · ' + BOOK_TRIE[k];
-        b.onclick = () => { const m = createChess(activeChess().fen()).move(san); if (m && !busy) attemptMoveOrSelect(m.from, m.to); };
-        book.appendChild(b);
+      const book=$id('kcBook');
+      if (!book) return;
+      const query=explorerQuery.trim().toLowerCase();
+      const matches=OPENINGS.map((entry,index)=>({entry,index})).filter(({entry})=>{
+        const name=entry[0], family=familyOf(name);
+        return (!query || name.toLowerCase().includes(query) || entry[1].join(' ').toLowerCase().includes(query)) && (activeFamily==='All' || family===activeFamily);
       });
-      const list = $id('kcKey');
-      list.textContent = '';
-      const marks = { brilliant: '!!', great: '!', tricky: '!?', miss: '×', bad: '?', blunder: '??' };
-      hist.forEach((h, i) => {
-        if (!marks[h.cls]) return;
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.textContent = (Math.floor(i / 2) + 1) + (i % 2 ? '… ' : '. ') + h.m.san + ' ' + marks[h.cls];
-        b.onclick = () => jumpTo(i);
-        list.appendChild(b);
-      });
-      if (!list.childNodes.length) list.textContent = 'Play or paste a game to see them.';
+      if (selectedOpening>=OPENINGS.length || !OPENINGS[selectedOpening]) selectedOpening=0;
+      const chosen=OPENINGS[selectedOpening];
+      const moveText=chosen ? chosen[1].map((m,i)=>`${i%2===0?Math.floor(i/2)+1+'.':'…'} ${m}`).join('  ') : '';
+      book.innerHTML=`<section class="kx-explorer-head"><div><span class="kx-eyebrow">KNIGHTCORE · OPENING LIBRARY</span><h2>Opening Explorer</h2><p>Explore established chess openings, compare move orders and load a line onto the board.</p></div><div class="kx-count">${matches.length}<small>OPENINGS</small></div></section>
+        <label class="kx-search"><span>⌕</span><input id="kxSearch" type="search" placeholder="Search opening, ECO code or move…" value="${explorerQuery.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\"/g,'&quot;')}"></label>
+        <div class="kx-families">${familyNames.map(f=>`<button type="button" data-family="${f}" class="${activeFamily===f?'active':''}">${f}</button>`).join('')}</div>
+        <div class="kx-layout"><div class="kx-results">${matches.map(({entry,index})=>`<button type="button" data-opening="${index}" class="kx-opening ${selectedOpening===index?'selected':''}"><span class="kx-eco">${(entry[0].match(/^[A-E][0-9]+/)||['ECO'])[0]}</span><span class="kx-opening-name">${entry[0].replace(/^[A-E][0-9]+\s*·\s*/,'')}</span><span class="kx-family">${familyOf(entry[0])}</span><span class="kx-chevron">›</span></button>`).join('') || '<p class="kx-empty">No openings match that search.</p>'}</div>
+        <article class="kx-detail"><span class="kx-eyebrow">SELECTED OPENING</span><h3>${chosen?chosen[0].replace(/^[A-E][0-9]+\s*·\s*/,''):'Choose an opening'}</h3><span class="kx-detail-eco">${chosen?chosen[0].split(' · ')[0]:'Opening library'}</span><p class="kx-line-label">MAIN LINE</p><div class="kx-moves">${moveText||'Select an opening to inspect its main line.'}</div><button type="button" id="kxLoad" class="kx-load" ${chosen?'':'disabled'}>Load line onto board <span>→</span></button><p class="kx-note">Loading a line sets the board to that position. Continue playing or analyse it with your selected engine.</p></article></div>`;
+      const search=$id('kxSearch'); if(search){search.oninput=(e)=>{explorerQuery=e.target.value; const pos=e.target.selectionStart; paint(); const n=$id('kxSearch'); n.focus(); n.setSelectionRange(pos,pos);};}
+      book.querySelectorAll('[data-family]').forEach(btn=>btn.onclick=()=>{activeFamily=btn.dataset.family;paint();});
+      book.querySelectorAll('[data-opening]').forEach(btn=>btn.onclick=()=>{selectedOpening=Number(btn.dataset.opening);paint();});
+      const load=$id('kxLoad'); if(load) load.onclick=()=>loadOpening(chosen);
+      book.querySelectorAll('[data-next]').forEach(btn=>btn.onclick=()=>{if(!busy) play(btn.dataset.next);});
     }
 
     const baseRender = render;
@@ -3738,7 +3700,8 @@ const pr = e.target.closest('[data-pr]');
       home.style.display = 'none';
       $id('kcNetBox').style.display = net ? '' : 'none';
       $id('kcBookBox').style.display = m === 'openings' ? '' : 'none';
-      $id('kcKeyBox').style.display = m === 'analysis' ? '' : 'none';
+      if (m === 'openings') { activeFamily='All'; explorerQuery=''; selectedOpening=0; paint(); }
+      document.body.classList.toggle('kc-explorer', m === 'openings');
       syncSide('off');
       if (!net) { render(); return; }
       online = true;
