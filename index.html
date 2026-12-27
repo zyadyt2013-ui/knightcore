@@ -4076,6 +4076,7 @@ window.addEventListener('load', function () {
 #kcP label{display:grid;grid-template-columns:110px 1fr;align-items:center}
 #kcP .av{width:96px;height:96px;border-radius:8px;object-fit:cover;background:#444}
 #kcP .bd{display:grid;grid-template-columns:repeat(8,1fr);font-size:min(9vw,40px);text-align:center;line-height:1.2}
+#kcP .bd>div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}#kcP .bd svg{width:84%;height:84%}
 </style>
 <div id="kcP"><div></div></div>
 <script>
@@ -4104,9 +4105,8 @@ window.addEventListener('load', function () {
   };
   function watch(g,uid){
     var r=page(),moves=g.moves.split(' '),i=0,bd=el('div');bd.className='bd';
-    var G={p:'♟',n:'♞',b:'♝',r:'♜',q:'♛',k:'♚'};
     function draw(){var c=new Chess();moves.slice(0,i).forEach(function(m){c.move(m)});bd.textContent='';
-      c.board().forEach(function(row,y){row.forEach(function(p,x){var s=el('div',p?G[p.type]+'\uFE0E':'\u00a0');s.style.background=(x+y)%2?'#779556':'#ebecd0';if(p){s.style.color=p.color==='w'?'#fff':'#000';s.style.textShadow=p.color==='w'?'0 0 3px #000':'none'}bd.append(s)})})}
+      c.board().forEach(function(row,y){row.forEach(function(p,x){var s=el('div');s.style.background=(x+y)%2?'#779556':'#ebecd0';if(p)s.innerHTML=typeof pcSvg==='function'?pcSvg(p.color,p.type):'<span class="pc-sprite" data-piece="'+p.color+p.type+'"></span>';bd.append(s)})})}
     r.append(bd,el('button','‹ Previous',function(){if(i>0){i--;draw()}}),el('button','Next ›',function(){if(i<moves.length){i++;draw()}}),el('button','Back to profile',function(){show(uid)}));draw();
   }
   async function show(uid){
