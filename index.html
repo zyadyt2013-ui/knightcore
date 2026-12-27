@@ -3753,8 +3753,15 @@ const pr = e.target.closest('[data-pr]');
     }
 
     function join(room, color) {
+      // Always enter the same live-game UI for both the room creator and invitee.
+      // Do not rely on the preceding menu path to have enabled online mode.
+      online = true;
+      home.style.display = 'none';
+      hidden(true);
+      $id('kcNetBox').style.display = 'none';
+      $id('kcBookBox').style.display = 'none';
       mine = color; gameRoom = room; window.kcOpp = null;
-      document.body.classList.add('kc-match-active');
+      document.body.classList.add('kc-online', 'kc-match-active');
       if (savedClockSetting === null) { const clockSelect = $id('sClock'); savedClockSetting = clockSelect ? clockSelect.value : '0'; if (clockSelect && clockSelect.value === '0') clockSelect.value = '300'; }
       $id('topClk').classList.remove('hide'); $id('botClk').classList.remove('hide');
       $id('kcLiveActions').hidden = false;
