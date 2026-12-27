@@ -1326,6 +1326,10 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
     </div>
     <span class="clk hide" id="botClk">05:00</span>
   </div>
+  <div id="kcLiveActions" class="kc-live-actions" aria-label="Live game actions">
+    <button type="button" id="kcDraw">Offer draw</button>
+    <button type="button" id="kcResign">Resign</button>
+  </div>
 
   <div class="mut" style="margin-top:4px">🟢 best moves &nbsp; 🔴 threat &nbsp; 🟣 hint &nbsp; 🟡 last move &nbsp; tap or drag a piece to move</div>
 
@@ -1360,12 +1364,6 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
     <div id="spec" style="margin-top:6px"></div>
   </div>
 
-  <!-- Game Review: classification summary at the bottom of analysis -->
-  <section class="card game-review" id="moveInsights" aria-live="polite" aria-label="Game Review classification summary">
-    <div class="move-insights-top"><div><b>Game Review</b><div class="mut">Move classifications appear as analysis becomes available.</div></div></div>
-  </section>
-
-
   <!-- Advantage Graph -->
   <div class="card" id="advGraphCard">
     <b>📈 Advantage graph</b> <span class="mut">(white win probability)</span>
@@ -1377,6 +1375,11 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
     <b>📝 Moves</b> <span class="mut" id="revProg"></span>
     <div id="mvs" style="margin-top:6px" class="mut">Make a move or paste a FEN/PGN to start.</div>
   </div>
+
+  <!-- Game Review: classification summary at the bottom of analysis -->
+  <section class="card game-review" id="moveInsights" aria-live="polite" aria-label="Game Review classification summary">
+    <div class="move-insights-top"><div><b>Game Review</b><div class="mut">Move classifications appear as analysis becomes available.</div></div></div>
+  </section>
 
   <footer class="dev-footer">
     <span>Made by <a class="dev-link" href="https://www.tiktok.com/@obsidryn9" target="_blank" rel="noopener noreferrer">obsidryn9 on TikTok</a></span>
@@ -3059,9 +3062,6 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
   function renderMoveInsights() {
     const el = $('#moveInsights');
     if (!el) return;
-    const analysisMode = !document.body.classList.contains('kc-online') && getSideMode() === 'off';
-    el.style.display = analysisMode ? '' : 'none';
-    if (!analysisMode) return;
     const total = hist.length;
     const classified = hist.filter((x) => x.cls && CL[x.cls]);
     const pending = Math.max(0, total - classified.length);
@@ -3572,7 +3572,20 @@ const pr = e.target.closest('[data-pr]');
       '#kcHome img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}',
       '#kcHome span{padding:10px;font-weight:700;font-size:14px}',
       '#kcMenu{margin-bottom:8px}',
-      'body.kc-online .eval-card,body.kc-online #advGraphCard,body.kc-online #bar,body.kc-online #topLines,body.kc-online .ar,body.kc-online #topAdv,body.kc-online #botAdv,body.kc-online #bCopyFen,body.kc-online #bCopyPgn,body.kc-online .move-mark{display:none!important}'
+      '.kc-live-actions{display:none}',
+      'body.kc-online.kc-match-active{overflow:hidden;background:var(--bg)}',
+      'body.kc-online.kc-match-active .app-shell{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;min-height:100dvh;overflow:hidden;display:flex;flex-direction:column;gap:0;padding:max(5px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));box-sizing:border-box}',
+      'body.kc-online.kc-match-active .hdr,body.kc-online.kc-match-active .quick-bar,body.kc-online.kc-match-active .eval-card,body.kc-online.kc-match-active #kcMenu,body.kc-online.kc-match-active #kcNetBox,body.kc-online.kc-match-active #kcBookBox,body.kc-online.kc-match-active .mut,body.kc-online.kc-match-active .bw .bar,body.kc-online.kc-match-active .app-shell>.card,body.kc-online.kc-match-active #moveInsights,body.kc-online.kc-match-active #kcLiveActions[hidden]{display:none!important}',
+      'body.kc-online.kc-match-active .p-strip{flex:0 0 auto;margin:3px 0;padding:8px 10px;border-radius:9px;min-height:48px}',
+      'body.kc-online.kc-match-active .p-name{font-size:15px;font-weight:750}',
+      'body.kc-online.kc-match-active .clk{display:block!important;font-size:19px;padding:6px 12px;min-width:76px;text-align:center}',
+      'body.kc-online.kc-match-active .bw{flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;margin:2px 0;overflow:hidden}',
+      'body.kc-online.kc-match-active .board-wrap{width:min(100vw,calc(100dvh - 180px));max-width:100%;max-height:100%;aspect-ratio:1/1;flex:0 1 auto;margin:auto}',
+      'body.kc-online.kc-match-active .board{width:100%;height:100%;min-height:0;max-height:100%;aspect-ratio:1/1;border-radius:4px}',
+      'body.kc-online.kc-match-active #kcLiveActions{display:flex;flex:0 0 auto;gap:10px;padding:7px 0 max(4px,env(safe-area-inset-bottom));}',
+      'body.kc-online.kc-match-active #kcLiveActions button{flex:1;min-height:44px;border-radius:9px;font-weight:750;font-size:14px}',
+      'body.kc-online.kc-match-active #kcDraw{background:var(--card-2)}',
+      'body.kc-online.kc-match-active #kcResign{background:#9f3030;color:#fff;border-color:#9f3030}'
     ].join('');
     document.head.appendChild(css);
     const $id = (x) => document.getElementById(x);
@@ -3594,6 +3607,7 @@ const pr = e.target.closest('[data-pr]');
     document.body.appendChild(home);
 
     let db = null, ch = null, lobby = null, mine = null, online = false, netFinished = false, opponentSeen = false, queue = Promise.resolve(), seen = '';
+    let savedClockSetting = null;
     const sans = () => hist.map((h) => h.m.san);
     let gameRoom = '';
     setInterval(() => { if (online && mine && hist.length && window.kcSaveGame) window.kcSaveGame(gameRoom, mine, sans(), window.kcOpp); }, 3000);
@@ -3601,6 +3615,7 @@ const pr = e.target.closest('[data-pr]');
     const status = (t) => { $id('kcNet').textContent = t; };
     const hidden = (on) => {
       document.body.classList.toggle('kc-online', on);
+      if (!on) document.body.classList.remove('kc-match-active');
       ['bNew', 'bUndo', 'bHint', 'bImp'].forEach((x) => { if ($id(x)) $id(x).style.display = on ? 'none' : ''; });
       ['lines', 'sum'].forEach((x) => { const c = $id(x) && $id(x).closest('.card'); if (c) c.style.display = on ? 'none' : ''; });
     };
@@ -3684,7 +3699,8 @@ const pr = e.target.closest('[data-pr]');
       ch = lobby = mine = null;
       netFinished = false; opponentSeen = false;
       hidden(false);
-      if (wasOnline) resetGame();
+      if (savedClockSetting !== null) { const clockSelect = $id('sClock'); if (clockSelect) clockSelect.value = savedClockSetting; savedClockSetting = null; }
+      if (wasOnline) { resetGame(); resetClock(); }
     }
 
     function finishOpponentLeft(leftColor) {
@@ -3705,8 +3721,15 @@ const pr = e.target.closest('[data-pr]');
 
     function join(room, color) {
       mine = color; gameRoom = room; window.kcOpp = null;
+      document.body.classList.add('kc-match-active');
+      if (savedClockSetting === null) { const clockSelect = $id('sClock'); savedClockSetting = clockSelect ? clockSelect.value : '0'; if (clockSelect && clockSelect.value === '0') clockSelect.value = '300'; }
+      $id('topClk').classList.remove('hide'); $id('botClk').classList.remove('hide');
+      $id('kcLiveActions').hidden = false;
       netFinished = false; opponentSeen = false;
+      const drawButton = $id('kcDraw'); drawButton.textContent = 'Offer draw'; drawButton.disabled = false; delete drawButton.dataset.offered;
+      const resignButton = $id('kcResign'); resignButton.disabled = false;
       resetGame();
+      resetClock();
       flip = color === 'b';
       const me = color === 'w' ? 'White' : 'Black';
       ch = getDb().channel('kc-' + room, { config: { presence: { key: color } } });
@@ -3721,6 +3744,19 @@ const pr = e.target.closest('[data-pr]');
         })
         .on('broadcast', { event: 'state' }, (m) => { status('Opponent connected. You are ' + me + '.'); receive(m.payload.sans); })
         .on('broadcast', { event: 'hello' }, () => { send(); status('Opponent connected. You are ' + me + '.'); })
+        .on('broadcast', { event: 'action' }, (m) => {
+          if (!online || netFinished || !m.payload) return;
+          if (m.payload.type === 'draw-offer') {
+            const b = $id('kcDraw'); b.textContent = 'Accept draw'; b.dataset.offered = '1';
+            toast('Opponent offered a draw');
+          } else if (m.payload.type === 'draw-accept') {
+            netFinished = true; toast('Draw agreed');
+            const banner = $id('winBan'); if (banner) banner.textContent = 'Draw agreed';
+          } else if (m.payload.type === 'resign') {
+            netFinished = true; toast('Opponent resigned — you win');
+            const banner = $id('winBan'); if (banner) banner.textContent = 'You win — opponent resigned';
+          }
+        })
         .subscribe((s) => {
           if (s !== 'SUBSCRIBED') return;
           ch.track({ color, joinedAt: Date.now(), uid: window.kcUid || null });
@@ -3772,6 +3808,26 @@ const pr = e.target.closest('[data-pr]');
 
     home.querySelectorAll('button').forEach((b) => { b.onclick = () => open(b.dataset.m); });
     menu.onclick = () => { leave(); home.style.display = ''; };
+    $id('kcDraw').onclick = () => {
+      if (!online || netFinished || !ch) return;
+      const b = $id('kcDraw');
+      if (b.dataset.offered === '1') {
+        ch.send({ type: 'broadcast', event: 'action', payload: { type: 'draw-accept' } });
+        netFinished = true; b.textContent = 'Draw agreed';
+        const banner = $id('winBan'); if (banner) banner.textContent = 'Draw agreed';
+      } else {
+        ch.send({ type: 'broadcast', event: 'action', payload: { type: 'draw-offer' } });
+        b.textContent = 'Offer sent'; b.disabled = true;
+      }
+    };
+    $id('kcResign').onclick = () => {
+      if (!online || netFinished || !ch) return;
+      if (!confirm('Resign this game?')) return;
+      ch.send({ type: 'broadcast', event: 'action', payload: { type: 'resign' } });
+      netFinished = true;
+      const banner = $id('winBan'); if (banner) banner.textContent = 'You resigned';
+      toast('You resigned');
+    };
     $id('kcInvite').onclick = () => {
       const code = Math.random().toString(36).slice(2, 10);
       const url = location.origin + location.pathname + '?room=' + code;
