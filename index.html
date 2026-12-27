@@ -2340,6 +2340,11 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
         else if (engineType === 'lc0') A[fen] = { lines: await runLc0(fen, 3, getLevelCfg()) };
         else A[fen] = { lines: await run(fen, ms, 3, 20, 0, 2, 0) };
       }
+      if (wantThr && !T[fen] && !createChess(fen).in_check()) {
+        const flipped = fen.split(' ').map((x, i) => (i === 1 ? (x === 'w' ? 'b' : 'w') : i === 3 ? '-' : x)).join(' ');
+        const r = await run(flipped, 250, 1, 20, 0, 1, 0);
+        if (r && r[0]) T[fen] = r[0];
+      }
 
     } catch (_) {}
   }
@@ -2879,6 +2884,10 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
         opEl.textContent = curOp;
       }
 
+      const a = A[fen];
+      boardEl.querySelectorAll('svg.ar').forEach((x) => x.remove());
+      boardEl.insertAdjacentHTML('beforeend', '<svg class="ar" viewBox="0 0 800 800">' + (a && a.lines[0] ? arrow(a.lines[0].pv[0], '#22c55e', 0.8) : '') + (T[fen] && T[fen].pv ? arrow(T[fen].pv[0], '#ef4444', 0.7) : '') + '</svg>');
+      if (last && last.cls) { const to = boardEl.querySelector('[data-sq="' + last.m.to + '"]'); if (to) to.insertAdjacentHTML('beforeend', '<i class="bdg move-mark" data-move="' + last.cls + '"></i>'); }
       /* Evaluation, WDL & Status */
       let wpw = lastEv.wpw, scWhite = lastEv.sc, txt = lastEv.txt, st = '', winMsg = '';
       if (clockFlagged) {
@@ -3018,7 +3027,7 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
         const numLabel = x.color === 'w' ? `<span class="mut">${moveNum}.</span>` : (i === 0 ? `<span class="mut">${moveNum}...</span>` : '');
         const curCls = i === viewIdx ? ' cur' : '';
         const badgeHtml = (x.cls && CL[x.cls]) ? `<i class="move-mark" data-move="${x.cls}" title="${CL[x.cls][0]}" aria-label="${CL[x.cls][0]}"></i>` : '';
-        mh += `<span class="mv${curCls}" data-idx="${i}">${numLabel}${x.m.san}${tag}</span>`;
+        mh += `<span class="mv${curCls}" data-idx="${i}">${numLabel}${x.m.san}${tag}${badgeHtml}</span>`;
       });
 
       const mvsEl = $('#mvs');
@@ -3511,7 +3520,7 @@ const pr = e.target.closest('[data-pr]');
       '@media(max-width:620px){.kx-layout{grid-template-columns:1fr}.kx-results{max-height:230px;border-right:0;border-bottom:1px solid #26364d}.kx-detail{padding:14px}.kx-explorer-head{padding:16px 14px}.kx-search{margin-left:14px;margin-right:14px}.kx-families{padding-left:14px;padding-right:14px}}',
       'body.kc-explorer #advGraphCard,body.kc-explorer #lines,body.kc-explorer #spec,body.kc-explorer #bar{display:none!important}',
       'body.kc-explorer #kcBookBox{margin:12px 0 18px!important}',
-      '.ar{display:none!important}.bdg,.move-mark{display:none!important}',
+      
       '#kcHome{position:fixed;inset:0;z-index:50;overflow:auto;background:#0b1526;color:#f8fafc;padding:max(24px,env(safe-area-inset-top)) 14px 24px}',
       '#kcHome div{max-width:600px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}',
       '#kcHome h1{grid-column:1/-1;margin:0 0 6px;font:700 28px Georgia,serif}',
