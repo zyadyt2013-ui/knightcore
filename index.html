@@ -3047,7 +3047,7 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
         const moveNum = baseMoveNum + Math.floor(plyOffset / 2);
         const numLabel = x.color === 'w' ? `<span class="mut">${moveNum}.</span>` : (i === 0 ? `<span class="mut">${moveNum}...</span>` : '');
         const curCls = i === viewIdx ? ' cur' : '';
-        const badgeHtml = (x.cls && CL[x.cls]) ? `<i class="move-mark" data-move="${x.cls}" title="${CL[x.cls][0]}" aria-label="${CL[x.cls][0]}"></i>` : '';
+        const badgeHtml = !document.body.classList.contains('kc-online') && x.cls && CL[x.cls] ? `<i class=\"move-mark\" data-move=\"${x.cls}\" title=\"${CL[x.cls][0]}\" aria-label=\"${CL[x.cls][0]}\"></i>` : '';
         mh += `<span class="mv${curCls}" data-idx="${i}">${numLabel}${x.m.san}${tag}${badgeHtml}</span>`;
       });
 
@@ -3572,6 +3572,7 @@ const pr = e.target.closest('[data-pr]');
       '#kcHome img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}',
       '#kcHome span{padding:10px;font-weight:700;font-size:14px}',
       '#kcMenu{margin-bottom:8px}',
+      'body.kc-online #moveInsights,body.kc-online .move-mark,body.kc-online .mv i,body.kc-online .mv .badge{display:none!important}',
       '.kc-live-actions{display:none}',
       'body.kc-online.kc-match-active{overflow:hidden;background:var(--bg)}',
       'body.kc-online.kc-match-active .app-shell{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;min-height:100dvh;overflow:hidden;display:flex;flex-direction:column;gap:0;padding:max(5px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));box-sizing:border-box}',
@@ -3671,10 +3672,27 @@ const pr = e.target.closest('[data-pr]');
 
     const baseRender = render;
     render = function () { baseRender.apply(this, arguments); paint(); };
-    const blocked = () => (online && (!mine || activeChess().turn() !== mine)) || netFinished;
+    const blocked = () => {
+      if (netFinished) return true;
+      if (!online) return false;
+      if (!mine) { status('Connecting to your opponent…'); return true; }
+      const turn = activeChess().turn();
+      if (turn !== mine) { status('Waiting for ' + (turn === 'w' ? 'White' : 'Black') + ' to move.'); return true; }
+      return false;
+    };
     const baseSq = onSq, baseTry = attemptMoveOrSelect, basePlay = play;
     onSq = function (sq) { if (!blocked()) return baseSq(sq); };
-    attemptMoveOrSelect = function (a, b) { return blocked() ? false : baseTry(a, b); };
+    attemptMoveOrSelect = function (a, b) {
+      if (blocked()) return false;
+      // Online games are always human-vs-human; never let a stale engine-side
+      // selector disable the player's legal move.
+      if (online) {
+        const ac = activeChess();
+        if (ac.turn() !== mine || ac.game_over() || busy || clockFlagged) return false;
+        return baseTry(a, b);
+      }
+      return baseTry(a, b);
+    };
     const send = () => ch && ch.send({ type: 'broadcast', event: 'state', payload: { sans: sans() } });
     play = function (o) {
       if (netFinished) return false;
@@ -3685,9 +3703,24 @@ const pr = e.target.closest('[data-pr]');
     };
     function receive(list) {
       queue = queue.then(async () => {
-        if (!Array.isArray(list) || sans().some((s, i) => s !== list[i])) return;
-        for (const san of list.slice(hist.length)) { viewIdx = hist.length - 1; await basePlay(san); }
-      }).catch(() => {});
+        if (!Array.isArray(list) || !online || netFinished) return;
+        const local = sans();
+        const common = Math.min(local.length, list.length);
+        const samePrefix = local.slice(0, common).every((san, i) => san === list[i]);
+        if (!samePrefix) {
+          // Histories diverged: ask the peer to resend its complete move list
+          // after our next state update instead of silently freezing input.
+          status('Synchronizing game moves…');
+          ch && ch.send({ type: 'broadcast', event: 'sync-request', payload: { plies: local.length } });
+          return;
+        }
+        if (list.length < local.length) { send(); return; }
+        for (const san of list.slice(local.length)) {
+          viewIdx = hist.length - 1;
+          await basePlay(san);
+        }
+        status('Your move' === (activeChess().turn() === mine ? 'Your move' : '') ? 'Your move' : 'Waiting for opponent…');
+      }).catch((err) => { console.warn('KnightCore online sync:', err); status('Move sync failed. Reconnecting…'); });
     }
 
     function leave() {
@@ -3730,7 +3763,11 @@ const pr = e.target.closest('[data-pr]');
       const resignButton = $id('kcResign'); resignButton.disabled = false;
       resetGame();
       resetClock();
+      // Online play is human-vs-human; do not wait for background engine analysis.
+      busy = false;
+      sel = null; dragFrom = null; promo = null;
       flip = color === 'b';
+      render();
       const me = color === 'w' ? 'White' : 'Black';
       ch = getDb().channel('kc-' + room, { config: { presence: { key: color } } });
       ch.on('presence', { event: 'sync' }, () => {
@@ -3742,7 +3779,8 @@ const pr = e.target.closest('[data-pr]');
         .on('presence', { event: 'leave' }, ({ key }) => {
           if (online && opponentSeen && key !== color) finishOpponentLeft(key);
         })
-        .on('broadcast', { event: 'state' }, (m) => { status('Opponent connected. You are ' + me + '.'); receive(m.payload.sans); })
+        .on('broadcast', { event: 'state' }, (m) => { receive(m.payload.sans); })
+        .on('broadcast', { event: 'sync-request' }, () => { send(); })
         .on('broadcast', { event: 'hello' }, () => { send(); status('Opponent connected. You are ' + me + '.'); })
         .on('broadcast', { event: 'action' }, (m) => {
           if (!online || netFinished || !m.payload) return;
