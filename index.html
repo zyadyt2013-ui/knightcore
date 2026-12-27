@@ -2505,6 +2505,8 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
   }
 
   async function engineMove() {
+    // Live games are human-vs-human: suppress Stockfish/Maia/LC0 entirely.
+    if (online || document.body.classList.contains('kc-match-active')) return;
     const engSide = getSideMode();
     if (engSide === 'off' || busy || clockFlagged || viewIdx !== hist.length - 1 || chess.turn() !== engSide || chess.game_over()) return;
     const my = gen;
@@ -3106,7 +3108,8 @@ lastEv = { wpw: 50, sc: 0, txt: '+0.00' };
       ensure(chess.fen()).then(() => {
         busy = false;
         render();
-        engineMove();
+        // Analysis engine must never start during a live human-vs-human game.
+        if (!online) engineMove();
       });
     } catch (_) {
       busy = false;
@@ -3576,7 +3579,7 @@ const pr = e.target.closest('[data-pr]');
       '.kc-live-actions{display:none}',
       'body.kc-online.kc-match-active{overflow:hidden;background:var(--bg)}',
       'body.kc-online.kc-match-active .app-shell{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;min-height:100dvh;overflow:hidden;display:flex;flex-direction:column;gap:0;padding:max(5px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));box-sizing:border-box}',
-      'body.kc-online.kc-match-active .hdr,body.kc-online.kc-match-active .quick-bar,body.kc-online.kc-match-active .eval-card,body.kc-online.kc-match-active #kcMenu,body.kc-online.kc-match-active #kcNetBox,body.kc-online.kc-match-active #kcBookBox,body.kc-online.kc-match-active .mut,body.kc-online.kc-match-active .bw .bar,body.kc-online.kc-match-active .app-shell>.card,body.kc-online.kc-match-active #moveInsights,body.kc-online.kc-match-active #kcLiveActions[hidden]{display:none!important}',
+      'body.kc-online.kc-match-active .hdr,body.kc-online.kc-match-active .eng-status-bar,body.kc-online.kc-match-active .quick-bar,body.kc-online.kc-match-active .eval-card,body.kc-online.kc-match-active #kcMenu,body.kc-online.kc-match-active #kcNetBox,body.kc-online.kc-match-active #kcBookBox,body.kc-online.kc-match-active .mut,body.kc-online.kc-match-active .bw .bar,body.kc-online.kc-match-active .app-shell>.card,body.kc-online.kc-match-active #moveInsights,body.kc-online.kc-match-active #kcLiveActions[hidden],body.kc-online.kc-match-active #kcBottomNav{display:none!important}',
       'body.kc-online.kc-match-active .p-strip{flex:0 0 auto;margin:3px 0;padding:8px 10px;border-radius:9px;min-height:48px}',
       '.kc-player-avatar{width:34px;height:34px;flex:0 0 34px;border-radius:50%;object-fit:cover;background:var(--card-2);border:1px solid var(--border);display:none}',
       'body.kc-online.kc-match-active .kc-player-avatar{display:block}',
@@ -3586,6 +3589,7 @@ const pr = e.target.closest('[data-pr]');
 
       'body.kc-online.kc-match-active .p-name{font-size:15px;font-weight:750}',
       'body.kc-online.kc-match-active .clk{display:block!important;font-size:19px;padding:6px 12px;min-width:76px;text-align:center}',
+      'body.kc-online.kc-match-active #topStrip,body.kc-online.kc-match-active #botStrip{display:flex!important;visibility:visible!important;opacity:1!important}',
       'body.kc-online.kc-match-active .bw{flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;margin:2px 0;overflow:hidden}',
       'body.kc-online.kc-match-active .board-wrap{width:min(100vw,calc(100dvh - 180px));max-width:100%;max-height:100%;aspect-ratio:1/1;flex:0 1 auto;margin:auto}',
       'body.kc-online.kc-match-active .board{width:100%;height:100%;min-height:0;max-height:100%;aspect-ratio:1/1;border-radius:4px}',
@@ -3769,6 +3773,9 @@ const pr = e.target.closest('[data-pr]');
       $id('kcBookBox').style.display = 'none';
       mine = color; gameRoom = room; window.kcOpp = null;
       document.body.classList.add('kc-online', 'kc-match-active');
+      // Force the player-vs-player mode; engine-side selection is for local games only.
+      const sideSelect = $id('sSide'); if (sideSelect) sideSelect.value = 'off';
+      const sideSelectSet = $id('sSideSet'); if (sideSelectSet) sideSelectSet.value = 'off';
       if (savedClockSetting === null) { const clockSelect = $id('sClock'); savedClockSetting = clockSelect ? clockSelect.value : '0'; if (clockSelect && clockSelect.value === '0') clockSelect.value = '300'; }
       $id('topClk').classList.remove('hide'); $id('botClk').classList.remove('hide');
       $id('kcLiveActions').hidden = false;
