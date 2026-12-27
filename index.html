@@ -1302,7 +1302,7 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
   <!-- Top Player Strip -->
   <div class="p-strip" id="topStrip">
     <div class="p-info">
-      <span class="p-name" id="topName">⚫ Black</span>
+      <img class="kc-player-avatar" id="topAvatar" alt="Opponent profile picture" src=""/><span class="p-name" id="topName">⚫ Black</span>
       <span class="cap-tray" id="topCap"></span>
       <span class="mat-adv" id="topAdv" style="display:none"></span>
     </div>
@@ -1320,7 +1320,7 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
   <!-- Bottom Player Strip -->
   <div class="p-strip" id="botStrip">
     <div class="p-info">
-      <span class="p-name" id="botName">⚪ White</span>
+      <img class="kc-player-avatar" id="botAvatar" alt="Your profile picture" src=""/><span class="p-name" id="botName">⚪ White</span>
       <span class="cap-tray" id="botCap"></span>
       <span class="mat-adv" id="botAdv" style="display:none"></span>
     </div>
@@ -3578,6 +3578,12 @@ const pr = e.target.closest('[data-pr]');
       'body.kc-online.kc-match-active .app-shell{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;min-height:100dvh;overflow:hidden;display:flex;flex-direction:column;gap:0;padding:max(5px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));box-sizing:border-box}',
       'body.kc-online.kc-match-active .hdr,body.kc-online.kc-match-active .quick-bar,body.kc-online.kc-match-active .eval-card,body.kc-online.kc-match-active #kcMenu,body.kc-online.kc-match-active #kcNetBox,body.kc-online.kc-match-active #kcBookBox,body.kc-online.kc-match-active .mut,body.kc-online.kc-match-active .bw .bar,body.kc-online.kc-match-active .app-shell>.card,body.kc-online.kc-match-active #moveInsights,body.kc-online.kc-match-active #kcLiveActions[hidden]{display:none!important}',
       'body.kc-online.kc-match-active .p-strip{flex:0 0 auto;margin:3px 0;padding:8px 10px;border-radius:9px;min-height:48px}',
+      '.kc-player-avatar{width:34px;height:34px;flex:0 0 34px;border-radius:50%;object-fit:cover;background:var(--card-2);border:1px solid var(--border);display:none}',
+      'body.kc-online.kc-match-active .kc-player-avatar{display:block}',
+      'body.kc-online.kc-match-active #botStrip{flex-direction:row-reverse}',
+      'body.kc-online.kc-match-active #botStrip .p-info{flex-direction:row-reverse;text-align:right}',
+      'body.kc-online.kc-match-active #topStrip .p-info{flex-direction:row;text-align:left}',
+
       'body.kc-online.kc-match-active .p-name{font-size:15px;font-weight:750}',
       'body.kc-online.kc-match-active .clk{display:block!important;font-size:19px;padding:6px 12px;min-width:76px;text-align:center}',
       'body.kc-online.kc-match-active .bw{flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;margin:2px 0;overflow:hidden}',
@@ -3776,6 +3782,12 @@ const pr = e.target.closest('[data-pr]');
       flip = color === 'b';
       render();
       const me = color === 'w' ? 'White' : 'Black';
+      const localAvatar = $id('botAvatar');
+      const authUser = window.kcUser || window.supabaseUser || null;
+      const localAvatarUrl = authUser && authUser.user_metadata && (authUser.user_metadata.avatar_url || authUser.user_metadata.picture);
+      if (localAvatar && localAvatarUrl) { localAvatar.src = localAvatarUrl; localAvatar.style.display = 'block'; }
+      const remoteAvatar = $id('topAvatar');
+      if (remoteAvatar) remoteAvatar.style.display = 'none';
       ch = getDb().channel('kc-' + room, { config: { presence: { key: color } } });
       ch.on('presence', { event: 'sync' }, () => {
           if (!ch || !online || netFinished) return;
