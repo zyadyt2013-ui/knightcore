@@ -4076,6 +4076,7 @@ window.addEventListener('load', function () {
 #kcP label{display:grid;grid-template-columns:110px 1fr;align-items:center}
 #kcP .av{width:96px;height:96px;border-radius:8px;object-fit:cover;background:#444}
 #kcP .bd{display:grid;grid-template-columns:repeat(8,1fr);font-size:min(9vw,40px);text-align:center;line-height:1.2}
+#kcP .bd>div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}#kcP .bd svg{width:84%;height:84%}
 </style>
 <div id="kcP"><div></div></div>
 <script>
@@ -4104,9 +4105,8 @@ window.addEventListener('load', function () {
   };
   function watch(g,uid){
     var r=page(),moves=g.moves.split(' '),i=0,bd=el('div');bd.className='bd';
-    var G={p:'♟',n:'♞',b:'♝',r:'♜',q:'♛',k:'♚'};
     function draw(){var c=new Chess();moves.slice(0,i).forEach(function(m){c.move(m)});bd.textContent='';
-      c.board().forEach(function(row,y){row.forEach(function(p,x){var s=el('div',p?G[p.type]+'\uFE0E':'\u00a0');s.style.background=(x+y)%2?'#779556':'#ebecd0';if(p){s.style.color=p.color==='w'?'#fff':'#000';s.style.textShadow=p.color==='w'?'0 0 3px #000':'none'}bd.append(s)})})}
+      c.board().forEach(function(row,y){row.forEach(function(p,x){var s=el('div');s.style.background=(x+y)%2?'#779556':'#ebecd0';if(p)s.innerHTML=typeof pcSvg==='function'?pcSvg(p.color,p.type):'<span class="pc-sprite" data-piece="'+p.color+p.type+'"></span>';bd.append(s)})})}
     r.append(bd,el('button','‹ Previous',function(){if(i>0){i--;draw()}}),el('button','Next ›',function(){if(i<moves.length){i++;draw()}}),el('button','Back to profile',function(){show(uid)}));draw();
   }
   async function show(uid){
@@ -4118,6 +4118,7 @@ window.addEventListener('load', function () {
     r.append(img,el('h2',(p.username||'Player')+' '+(p.flair||'')),el('div',[p.first_name,p.last_name].filter(Boolean).join(' ')),el('div',[p.location,p.country].filter(Boolean).join(', ')),el('div',p.bio||''));
     var ratingCard=el('div');ratingCard.style.cssText='display:flex;gap:12px;flex-wrap:wrap;padding:12px;border:1px solid #48443b;border-radius:10px;background:#292720';ratingCard.append(el('strong',(p.elo_rating||1200)+' Elo'),el('span',(p.rated_wins||0)+' W'),el('span',(p.rated_draws||0)+' D'),el('span',(p.rated_losses||0)+' L'));r.append(ratingCard);
     if(p.created_at)r.append(el('div','Joined '+new Date(p.created_at).toLocaleDateString()));
+    r.append(window.kcFriend(uid),window.kcAch(p,gs));
     if(uid===window.kcUid)r.append(el('button','Edit profile',function(){edit(p)}));
     r.append(el('h3','Game history ('+gs.length+')'));
     gs.forEach(function(g){var mark=g.result==='*'?'…':g.result==='1/2-1/2'?'=':(g.result==='1-0')===(g.color==='w')?'+':'−';
@@ -4135,7 +4136,7 @@ window.addEventListener('load', function () {
   }
   async function leaderboard(){
     var r=page();
-    r.append(el('h2','♜ Leaderboard'),el('div','KnightCore rated players · Top 100'));
+    r.append(el('h2','Leaderboard'),el('div','KnightCore rated players · Top 100'));
     if(!window.kcUid){r.append(el('p','Sign in to view the leaderboard and your ranking.'));return}
     var box=el('div','Loading rankings…');box.style.cssText='padding:18px;text-align:center;color:#aab4c5';r.append(box);
     var res=await window.kcDb.from('profiles').select('id,username,avatar_url,elo_rating,rated_wins,rated_draws,rated_losses').order('elo_rating',{ascending:false}).order('rated_wins',{ascending:false}).limit(100);
@@ -4144,7 +4145,7 @@ window.addEventListener('load', function () {
     if(!rows.length){r.append(el('p','No rated players yet.'));return}
     var mine=rows.findIndex(function(x){return x.id===window.kcUid});
     if(mine>=0){var me=rows[mine],card=el('div');card.style.cssText='padding:14px;border:1px solid #b89452;border-radius:12px;background:#28251f;margin:8px 0 16px';card.append(el('div','YOUR RANK · #'+(mine+1)),el('strong',(me.elo_rating||1200)+' Elo'));r.append(card)}
-    var list=el('div');list.style.cssText='display:grid;gap:8px';
+    var list=el('div');list.className='kc-lb';list.style.cssText='display:grid;gap:8px';
     rows.forEach(function(x,i){var row=el('button');row.type='button';row.style.cssText='display:grid;grid-template-columns:32px 38px minmax(0,1fr) auto;align-items:center;gap:10px;text-align:left;padding:10px;border:1px solid #383b43;border-radius:10px;background:'+(x.id===window.kcUid?'#29271f':'#25272d')+';color:#eee';
       var rank=el('strong',String(i+1));rank.style.color=i<3?'#d6b36a':'#9aa4b2';
       var av=el('img');av.alt='';av.style.cssText='width:36px;height:36px;border-radius:50%;object-fit:cover;background:#414653';if(x.avatar_url)av.src=x.avatar_url;
@@ -4178,5 +4179,67 @@ body.kc-match-active #kcBottomNav{display:none}
 <script>
 (function(){var nav=document.getElementById('kcBottomNav');if(!nav)return;nav.addEventListener('click',function(e){var b=e.target.closest('button[data-kc-tab]');if(!b)return;nav.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});if(b.dataset.kcTab==='leaderboard'){if(window.kcOpenLeaderboard)window.kcOpenLeaderboard();}else if(b.dataset.kcTab==='profile'){if(window.kcUid&&window.kcProfile)window.kcProfile(window.kcUid);else{var a=document.getElementById('kcAcc');if(a)a.style.display='flex';}}else{var p=document.getElementById('kcP');if(p)p.style.display='none';window.scrollTo({top:0,behavior:'smooth'});}});})();
 </script>
+<style id="kc-mockup">
+#kcHome{background:#161512;color:#f3f3f3;padding-bottom:110px;font-family:Inter,system-ui,sans-serif}
+#kcHome div{max-width:430px;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#kcHome h1{display:flex;align-items:center;gap:10px;font:800 22px Inter,system-ui,sans-serif;padding-bottom:12px;border-bottom:1px solid #34322d}
+#kcHome h1::before{content:"";width:36px;height:36px;background:url(favicon.svg) center/contain no-repeat}
+#kcHome button{background:#21201d;border-color:#34322d;border-radius:16px;color:#f3f3f3}
+#kcHome img{aspect-ratio:1}
+#kcHome span{font-size:12px;text-align:center;padding:8px 6px}
+#kcHome button[data-m="random"]{order:1;grid-column:1/-1;flex-direction:row;align-items:center;justify-content:center;gap:14px;margin-top:14px;padding:12px;background:linear-gradient(180deg,#2b2b2b,#191919);border:1px solid #3f3f3f;border-bottom:5px solid #050505;box-shadow:0 6px 16px #0008}
+#kcHome button[data-m="random"]:active{transform:translateY(3px);border-bottom-width:2px}
+#kcHome button[data-m="random"] img{width:56px;height:56px;border-radius:10px}
+#kcHome button[data-m="random"] span{font-size:0}
+#kcHome button[data-m="random"] span::after{content:"Play online";font-size:18px;font-weight:800}
+#kcBottomNav{background:#1a1916;border-top:1px solid #34322d}
+#kcBottomNav button.active{color:#81b64c;background:#2a2925}
+</style>
+<style id="kc-v2">
+#kcHome h1::before{display:none!important}#kcHome h1 .kc-crest{width:38px;height:38px}
+#kcHome button[data-m="random"] img{display:none}#kcHome button[data-m="random"]{min-height:66px}
+body.kc-online.kc-match-active .app-shell>*:not(#topStrip,.bw,#botStrip,#kcLiveActions,:has(#topStrip,#botStrip,.bw,#kcLiveActions)),body.kc-match-active #advGraphCard{display:none!important}
+#topStrip,#botStrip{cursor:pointer}.p-name[data-elo]::after{content:" (" attr(data-elo) ")";opacity:.65;font-weight:500}
+#kcP{z-index:10001!important;background:#161512!important;color:#f3f3f3}
+#kcP .av{width:104px;height:104px;border-radius:28px;border:3px solid #81b64c;object-fit:cover}
+#kcP button{border-radius:12px;border:1px solid #34322d;background:#21201d;color:#f3f3f3;padding:11px 14px;margin:4px 2px}
+.kc-ach{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kc-ach div{padding:12px;border-radius:14px;background:#21201d;border:1px solid #34322d;opacity:.4}.kc-ach div.on{opacity:1;border-color:#d9bd7a;background:#2c271a}.kc-ach small{display:block;color:#9e9c96}
+.kc-lb button:nth-child(-n+3){padding:18px 10px!important}.kc-lb button:nth-child(1){background:linear-gradient(120deg,#5a4518,#26221a)!important;border-color:#e6c27c!important}.kc-lb button:nth-child(2){background:linear-gradient(120deg,#454b54,#222327)!important;border-color:#c5ccd6!important}.kc-lb button:nth-child(3){background:linear-gradient(120deg,#54321d,#25201d)!important;border-color:#c98a5e!important}
+#kcBottomNav{grid-template-columns:repeat(4,1fr)!important}#kcBottomNav button span{display:none}#kcBottomNav button{font-size:13px;padding:13px 4px}
+#bGear,#bLog{display:none!important}.modal-bg{z-index:10003!important}.modal{border-radius:22px!important}.set-row{padding:12px;margin:6px 0;border:1px solid var(--bd);border-radius:14px}
+.kc-card{grid-column:1/-1;order:2;padding:14px;border-radius:16px;background:#21201d;border:1px solid #34322d}#kcHome .kc-card button{display:block;width:100%;padding:11px;margin-top:8px;border-radius:10px}
+.kc-ov{position:fixed;inset:0;z-index:10003;background:#161512f2;color:#f3f3f3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}.kc-ov>button{width:min(100%,400px);padding:14px;border-radius:14px;border:1px solid #34322d;background:#21201d;color:#fff;font-weight:700}
+#kcPz{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,400px);aspect-ratio:1}#kcPz i{display:flex;align-items:center;justify-content:center;background:#ebecd0;min-width:0;min-height:0}#kcPz i.d{background:#779556}#kcPz i.s{background:#f5f682}
+html[data-piece-style="original"] #kcPz .pc-sprite{background-image:url(assets/pieces-modern.webp)}
+</style>
+<script>(function(){
+var $=function(i){return document.getElementById(i)};
+function el(t,x,f,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(f)e.onclick=f;if(c)e.className=c;return e}
+function say(m){window.toast?window.toast(m):alert(m)}
+window.kcAch=function(p,gs){var w=p.rated_wins||0,r=p.elo_rating||1200,box=el('div');box.append(el('h3','Achievements'));var g=el('div',null,null,'kc-ach');
+[['First game','Play 1 game',gs.length>0],['First win','Win a rated game',w>0],['Winner','10 rated wins',w>=10],['Regular','25 games',gs.length>=25],['Rising','Reach 1300',r>=1300],['Expert','Reach 1500',r>=1500]].forEach(function(a){var d=el('div',null,null,a[2]?'on':'');d.append(el('strong',a[0]),el('small',a[1]));g.append(d)});box.append(g);return box};
+window.kcFriend=function(uid){var box=el('div');async function load(){var me=window.kcUid,db=window.kcDb;if(!me)return;var q=await db.from('kc_friends').select('*').or('sender.eq.'+me+',receiver.eq.'+me);box.textContent='';if(q.error)return;var rows=q.data;
+if(uid===me){for(const f of rows.filter(function(f){return f.receiver===me&&!f.accepted})){var p=(await db.from('profiles').select('username').eq('id',f.sender).maybeSingle()).data;box.append(el('button','Accept friend request from '+((p&&p.username)||'Player'),async function(){await db.from('kc_friends').update({accepted:true}).match({sender:f.sender,receiver:me});load()}))}
+box.append(el('div','Friends: '+rows.filter(function(f){return f.accepted}).length));return}
+var f=rows.find(function(f){return f.sender===uid||f.receiver===uid});
+if(!f)box.append(el('button','Add friend',async function(){var r=await db.from('kc_friends').insert({sender:me,receiver:uid});if(r.error)say('Could not send request');load()}));
+else if(f.accepted)box.append(el('div','You are friends'));else if(f.sender===me)box.append(el('div','Friend request sent'));
+else box.append(el('button','Accept friend request',async function(){await db.from('kc_friends').update({accepted:true}).match({sender:uid,receiver:me});load()}))}load();return box};
+['topStrip','botStrip'].forEach(function(id){$(id).addEventListener('click',function(){if(!document.body.classList.contains('kc-match-active'))return;var u=id==='topStrip'?window.kcOpp:window.kcUid;u?window.kcProfile(u):say('This player is not signed in')})});
+var seen={};setInterval(function(){if(!window.kcUid||!document.body.classList.contains('kc-match-active'))return;[['topName',window.kcOpp],['botName',window.kcUid]].forEach(async function(x){var n=$(x[0]),u=x[1];if(!n||!u)return;if(!seen[u]||Date.now()-seen[u].t>15000){seen[u]={t:Date.now(),e:seen[u]&&seen[u].e};var r=await window.kcDb.from('profiles').select('elo_rating').eq('id',u).maybeSingle();seen[u].e=(r.data&&r.data.elo_rating)||1200}if(seen[u].e)n.dataset.elo=seen[u].e})},2000);
+['kcTimeControl','sClock'].forEach(function(id){var s=$(id);if(s&&!s.querySelector('[value="60"]'))s.insertBefore(new Option('Bullet · 1 min','60'),s.querySelector('[value="180"],[value="300"]'))});
+function clean(root){var w=document.createTreeWalker(root,4),n;while(n=w.nextNode())n.nodeValue=n.nodeValue.replace(/[\p{Extended_Pictographic}\uFE0F]\s*/gu,'')}
+document.querySelectorAll('.modal-bg').forEach(clean);
+function overlay(){var o=el('div',null,null,'kc-ov');document.body.append(o);return o}
+$('kcBottomNav').append(el('button','More',function(){var o=overlay();function go(t,f){o.append(el('button',t,function(){o.remove();f&&f()}))}go('Settings',function(){$('bGear').click()});go('Update log',function(){$('bLog').click()});go('Close')}));
+var PZ=['6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1','r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4','6rk/6pp/7N/8/8/8/8/6K1 w - - 0 1','rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2','7k/6pp/8/8/8/8/5PPP/4Q1K1 w - - 0 1'];
+function puzzle(){var fen=PZ[Math.floor(Date.now()/864e5)%PZ.length],c=new Chess(fen),o=overlay(),msg=el('strong',(c.turn()==='w'?'White':'Black')+' to move: mate in 1'),b=el('div'),sel=null;b.id='kcPz';
+function draw(){b.textContent='';c.board().forEach(function(row,y){row.forEach(function(p,x){var sq='abcdefgh'[x]+(8-y),s=el('i',null,function(){if(c.in_checkmate())return;if(p&&p.color===c.turn())sel=sq;else if(sel){var m=c.move({from:sel,to:sq,promotion:'q'});if(m){if(c.in_checkmate())msg.textContent='Checkmate! Puzzle solved';else{c.undo();msg.textContent='Not mate, try again'}}sel=null}draw()},((x+y)%2?'d':'')+(sel===sq?' s':''));if(p){var k=el('span',null,null,'pc-sprite');k.dataset.piece=p.color+p.type;s.append(k)}b.append(s)})})}
+draw();o.append(msg,b,el('button','Close',function(){o.remove()}))}
+var grid=document.querySelector('#kcHome div'),h=grid.querySelector('h1'),crest=document.querySelector('.hdr .kc-crest');if(crest)h.prepend(crest.cloneNode(true));
+function card(t,btn,f){var c=el('section',null,null,'kc-card');c.append(el('strong',t),el('button',btn,f));grid.append(c);return c}
+card('Daily puzzle',"Solve today's puzzle",puzzle);
+card('Daily game','Play a friend, 1 day clock',function(){var s=$('kcTimeControl');if(s)s.value='86400';grid.querySelector('[data-m="friend"]').click()});
+})();</script>
 </body>
 </html>
