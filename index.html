@@ -1205,7 +1205,7 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
             <option value="0" selected>Off</option>
             <option value="180">3 min Blitz</option>
             <option value="300">5 min Blitz</option>
-            <option value="600">10 min Rapid</option>
+            <option value="600">10 min Rapid</option><option value="1800">30 min Classical</option><option value="86400">1 day Daily</option>
           </select>
         </div>
         <label class="chk-row"><span>🔊 Sound effects</span><input type="checkbox" id="cSfx" checked></label>
@@ -1302,7 +1302,7 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
   <!-- Top Player Strip -->
   <div class="p-strip" id="topStrip">
     <div class="p-info">
-      <img class="kc-player-avatar" id="topAvatar" alt="Opponent profile picture" src=""/><span class="p-name" id="topName">⚫ Black</span>
+      <img class="kc-player-avatar" id="topAvatar" alt="Opponent profile picture" src=""/><span class="p-name" id="topName">Opponent</span>
       <span class="cap-tray" id="topCap"></span>
       <span class="mat-adv" id="topAdv" style="display:none"></span>
     </div>
@@ -1320,7 +1320,7 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
   <!-- Bottom Player Strip -->
   <div class="p-strip" id="botStrip">
     <div class="p-info">
-      <img class="kc-player-avatar" id="botAvatar" alt="Your profile picture" src=""/><span class="p-name" id="botName">⚪ White</span>
+      <img class="kc-player-avatar" id="botAvatar" alt="Your profile picture" src=""/><span class="p-name" id="botName">You</span>
       <span class="cap-tray" id="botCap"></span>
       <span class="mat-adv" id="botAdv" style="display:none"></span>
     </div>
@@ -2908,10 +2908,12 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
       }
 
       const a = A[fen];
-      boardEl.querySelectorAll('svg.ar').forEach((x) => x.remove());
-      boardEl.insertAdjacentHTML('beforeend', '<svg class="ar" viewBox="0 0 800 800">' + (a && a.lines[0] ? arrow(a.lines[0].pv[0], '#22c55e', 0.8) : '') + (T[fen] && T[fen].pv ? arrow(T[fen].pv[0], '#ef4444', 0.7) : '') + '</svg>');
-      if (last && last.cls) { const to = boardEl.querySelector('[data-sq="' + last.m.to + '"]'); if (to) to.insertAdjacentHTML('beforeend', '<i class="bdg move-mark" data-move="' + last.cls + '"></i>'); }
-      /* Evaluation, WDL & Status */
+      boardEl.querySelectorAll('svg.ar,.move-mark,.bdg').forEach((x) => x.remove());
+      if (!online && !document.body.classList.contains('kc-match-active')) {
+        boardEl.insertAdjacentHTML('beforeend', '<svg class="ar" viewBox="0 0 800 800">' + (a && a.lines[0] ? arrow(a.lines[0].pv[0], '#22c55e', 0.8) : '') + (T[fen] && T[fen].pv ? arrow(T[fen].pv[0], '#ef4444', 0.7) : '') + '</svg>');
+        if (last && last.cls) { const to = boardEl.querySelector('[data-sq="' + last.m.to + '"]'); if (to) to.insertAdjacentHTML('beforeend', '<i class="bdg move-mark" data-move="' + last.cls + '"></i>'); }
+      }
+            /* Evaluation, WDL & Status */
       let wpw = lastEv.wpw, scWhite = lastEv.sc, txt = lastEv.txt, st = '', winMsg = '';
       if (clockFlagged) {
         const whiteWon = clockFlagged === 'b';
@@ -3551,6 +3553,13 @@ const pr = e.target.closest('[data-pr]');
     const css = document.createElement('style');
     css.textContent = [
       '.kcx{margin:10px 0;padding:10px;border:1px solid var(--bd);border-radius:12px;overflow-wrap:anywhere}',
+      '.kc-time-picker{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;font-size:13px;font-weight:700}',
+      '.kc-time-picker select{min-width:150px;padding:9px 10px;border-radius:9px;background:var(--card-2);color:var(--fg);border:1px solid var(--bd)}',
+      'body.kc-online.kc-match-active .eng-status-bar,body.kc-online.kc-match-active .eng-active-label,body.kc-online.kc-match-active #engMeta{display:none!important}',
+      'body.kc-online.kc-match-active .bw .bar,body.kc-online.kc-match-active .mat-adv,body.kc-online.kc-match-active .cap-tray,body.kc-online.kc-match-active .move-mark,body.kc-online.kc-match-active svg.ar,body.kc-online.kc-match-active .bdg{display:none!important}',
+      'body.kc-online.kc-match-active .p-name{font-size:14px;font-weight:750;max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      'body.kc-online.kc-match-active .kc-player-avatar{display:block!important}',
+
       '.kcx button{margin:6px 6px 0 0;font-size:12px}',
       '#kcBookBox{padding:0!important;border:1px solid #26364d!important;background:linear-gradient(145deg,#101d31,#0b1423)!important;color:#e8eef8;overflow:hidden}',
       '.kx-explorer-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 18px 14px;border-bottom:1px solid #26364d}',
@@ -3604,6 +3613,10 @@ const pr = e.target.closest('[data-pr]');
     const box = document.createElement('div');
     box.innerHTML = '<div class=\"kcx\" id=\"kcNetBox\"><b id=\"kcNetTitle\"></b><div id=\"kcNet\"></div><button type=\"button\" id=\"kcInvite\">Create invite link</button></div>' +
       '<div class=\"kcx\" id=\"kcBookBox\"><div id=\"kcBook\"></div></div>';
+    const timePicker = document.createElement('label');
+    timePicker.className = 'kc-time-picker';
+    timePicker.innerHTML = 'Time control <select id="kcTimeControl"><option value="300">Blitz · 5 min</option><option value="600" selected>Rapid · 10 min</option><option value="1800">Classical · 30 min</option><option value="86400">Daily · 1 day</option></select>';
+    box.querySelector('#kcNetBox').insertBefore(timePicker, box.querySelector('#kcNet'));
     $id('botStrip').after(box); // outside the board row, so the board keeps its full width
     const menu = document.createElement('button');
     menu.type = 'button'; menu.id = 'kcMenu'; menu.textContent = 'Menu';
@@ -3763,7 +3776,7 @@ const pr = e.target.closest('[data-pr]');
       render();
     }
 
-    function join(room, color) {
+    function join(room, color, sharedTime) {
       // Always enter the same live-game UI for both the room creator and invitee.
       // Do not rely on the preceding menu path to have enabled online mode.
       online = true;
@@ -3776,7 +3789,10 @@ const pr = e.target.closest('[data-pr]');
       // Force the player-vs-player mode; engine-side selection is for local games only.
       const sideSelect = $id('sSide'); if (sideSelect) sideSelect.value = 'off';
       const sideSelectSet = $id('sSideSet'); if (sideSelectSet) sideSelectSet.value = 'off';
-      if (savedClockSetting === null) { const clockSelect = $id('sClock'); savedClockSetting = clockSelect ? clockSelect.value : '0'; if (clockSelect && clockSelect.value === '0') clockSelect.value = '300'; }
+      if (savedClockSetting === null) { const clockSelect = $id('sClock'); savedClockSetting = clockSelect ? clockSelect.value : '0'; }
+      const selectedTime = String(sharedTime || ($id('kcTimeControl') && $id('kcTimeControl').value) || '600');
+      const clockSelect = $id('sClock');
+      if (clockSelect) { if (![...clockSelect.options].some(o => o.value === selectedTime)) { const opt=document.createElement('option'); opt.value=selectedTime; opt.textContent='Online time control'; clockSelect.appendChild(opt); } clockSelect.value=selectedTime; }
       $id('topClk').classList.remove('hide'); $id('botClk').classList.remove('hide');
       $id('kcLiveActions').hidden = false;
       netFinished = false; opponentSeen = false;
@@ -3789,19 +3805,36 @@ const pr = e.target.closest('[data-pr]');
       sel = null; dragFrom = null; promo = null;
       flip = color === 'b';
       render();
-      const me = color === 'w' ? 'White' : 'Black';
-      const localAvatar = $id('botAvatar');
       const authUser = window.kcUser || window.supabaseUser || null;
-      const localAvatarUrl = authUser && authUser.user_metadata && (authUser.user_metadata.avatar_url || authUser.user_metadata.picture);
-      if (localAvatar && localAvatarUrl) { localAvatar.src = localAvatarUrl; localAvatar.style.display = 'block'; }
-      const remoteAvatar = $id('topAvatar');
-      if (remoteAvatar) remoteAvatar.style.display = 'none';
+      const fallbackName = (authUser && (authUser.user_metadata?.username || authUser.user_metadata?.preferred_username || authUser.user_metadata?.full_name || authUser.email?.split('@')[0])) || 'You';
+      const me = fallbackName;
+      const localAvatar = $id('botAvatar'), localName = $id('botName'), remoteName = $id('topName'), remoteAvatar = $id('topAvatar');
+      if (localName) localName.textContent = fallbackName;
+      if (remoteName) remoteName.textContent = 'Opponent';
+      if (remoteAvatar) { remoteAvatar.removeAttribute('src'); remoteAvatar.style.display='none'; }
+      const loadLocalIdentity = async () => {
+        let currentUser=authUser;
+        if (!currentUser && window.kcUid) { try { const result=await getDb().auth.getUser(); currentUser=result.data && result.data.user; } catch (_) {} }
+        let profile=null;
+        if (currentUser && currentUser.id) { try { const result=await getDb().from('profiles').select('username,avatar_url').eq('id',currentUser.id).maybeSingle(); profile=result.data; } catch (_) {} }
+        if (!online || mine !== color) return;
+        const actualName=profile?.username || currentUser?.user_metadata?.username || currentUser?.user_metadata?.preferred_username || currentUser?.user_metadata?.full_name || currentUser?.email?.split('@')[0] || fallbackName;
+        if (localName) localName.textContent=actualName;
+        const avatarUrl=profile?.avatar_url || currentUser?.user_metadata?.avatar_url || currentUser?.user_metadata?.picture;
+        if (localAvatar && avatarUrl) { localAvatar.src=avatarUrl; localAvatar.onerror=()=>{localAvatar.style.display='none'}; localAvatar.style.display='block'; }
+        if (ch && online) { try { await ch.track({color,joinedAt:Date.now(),uid:currentUser?.id || window.kcUid || null,username:actualName,avatar_url:avatarUrl || null}); } catch (_) {} }
+      };
+      loadLocalIdentity();
       ch = getDb().channel('kc-' + room, { config: { presence: { key: color } } });
       ch.on('presence', { event: 'sync' }, () => {
           if (!ch || !online || netFinished) return;
           const state = ch.presenceState();
           const opponentColor = color === 'w' ? 'b' : 'w';
-          if (state[opponentColor] && state[opponentColor].length) { opponentSeen = true; window.kcOpp = state[opponentColor][0].uid; }
+          if (state[opponentColor] && state[opponentColor].length) {
+            opponentSeen = true; const peer=state[opponentColor][0]; window.kcOpp=peer.uid || null;
+            const nameEl=$id('topName'); if(nameEl)nameEl.textContent=peer.username || peer.name || 'Opponent';
+            const img=$id('topAvatar'); if(img && peer.avatar_url){img.src=peer.avatar_url;img.onerror=()=>{img.style.display='none'};img.style.display='block';}
+          }
         })
         .on('presence', { event: 'leave' }, ({ key }) => {
           if (online && opponentSeen && key !== color) finishOpponentLeft(key);
@@ -3826,7 +3859,7 @@ const pr = e.target.closest('[data-pr]');
         })
         .subscribe((s) => {
           if (s !== 'SUBSCRIBED') return;
-          ch.track({ color, joinedAt: Date.now(), uid: window.kcUid || null });
+          ch.track({ color, joinedAt: Date.now(), uid: window.kcUid || null, username: $id('botName')?.textContent || 'Player', avatar_url: $id('botAvatar')?.src || null });
           ch.send({ type: 'broadcast', event: 'hello', payload: {} });
           status((color === 'b' ? 'Joined. ' : 'Waiting for your opponent. ') + 'You are ' + me + '.');
         });
@@ -3837,7 +3870,10 @@ const pr = e.target.closest('[data-pr]');
       const id = Math.random().toString(36).slice(2, 10), since = Date.now();
       status('Looking for an opponent…');
       lobby = getDb().channel('kc-lobby', { config: { presence: { key: id } } });
-      const start = (room, color) => { const l = lobby; lobby = null; db.removeChannel(l); join(room, color); };
+      const start = (room, color, tc) => { const l = lobby; lobby = null; db.removeChannel(l); join(room, color, tc || ($id('kcTimeControl') && $id('kcTimeControl').value) || '600'); };
+      const timePicker=$id('kcTimeControl');
+      if(timePicker) timePicker.onchange=()=>{ if(lobby) lobby.track({since,timeControl:timePicker.value}); };
+
       lobby.on('presence', { event: 'sync' }, () => {
         if (!lobby) return;
         const state = lobby.presenceState();
@@ -3845,13 +3881,14 @@ const pr = e.target.closest('[data-pr]');
         const i = wait.indexOf(id);
         if (i < 0 || i % 2 || !wait[i + 1]) return; // the earlier player of each pair invites
         const l = lobby;
-        l.send({ type: 'broadcast', event: 'match', payload: { to: wait[i + 1], room: id } })
-          .then(() => { if (lobby === l) start(id, 'w'); });
-      }).on('broadcast', { event: 'match' }, (m) => { if (lobby && m.payload.to === id) start(m.payload.room, 'b'); })
-        .subscribe((s) => { if (s === 'SUBSCRIBED' && lobby) lobby.track({ since }); });
+        const tc = state[wait[i]]?.[0]?.timeControl || '600';
+        l.send({ type: 'broadcast', event: 'match', payload: { to: wait[i + 1], room: id, timeControl: tc } })
+          .then(() => { if (lobby === l) start(id, 'w', tc); });
+      }).on('broadcast', { event: 'match' }, (m) => { if (lobby && m.payload.to === id) start(m.payload.room, 'b', m.payload.timeControl); })
+        .subscribe((s) => { if (s === 'SUBSCRIBED' && lobby) lobby.track({ since, timeControl: ($id('kcTimeControl') && $id('kcTimeControl').value) || '600' }); });
     }
 
-    function open(m, room) {
+    function open(m, room, sharedTime) {
       const net = m === 'random' || m === 'friend';
       if (net && !window.supabase) { toast('Online play could not load. Refresh and try again.'); return; }
       leave();
@@ -3868,7 +3905,7 @@ const pr = e.target.closest('[data-pr]');
       resetGame();
       $id('kcNetTitle').textContent = m === 'friend' ? 'Play with a friend' : 'Play without a friend';
       $id('kcInvite').style.display = m === 'friend' && !room ? '' : 'none';
-      if (room) join(room, 'b');
+      if (room) join(room, 'b', sharedTime);
       else if (m === 'random') findOpponent();
       else status('Create a link and send it to your friend.');
     }
@@ -3891,30 +3928,22 @@ const pr = e.target.closest('[data-pr]');
     $id('kcResign').onclick = async () => {
       if (!online || netFinished || !ch) return;
       if (!confirm('Resign this game?')) return;
-      const resignButton = $id('kcResign');
-      if (resignButton) { resignButton.disabled = true; resignButton.textContent = 'Resigning…'; }
-      const activeChannel = ch;
-      const room = gameRoom, color = mine, moves = sans().slice(), opponent = window.kcOpp;
-      netFinished = true;
-      const banner = $id('winBan'); if (banner) banner.textContent = 'You resigned';
-      try {
-        // Give the opponent the result before closing our presence channel.
-        await activeChannel.send({ type: 'broadcast', event: 'action', payload: { type: 'resign' } });
-        if (window.kcSettleRatedGame) {
-          await window.kcSettleRatedGame(room,color,moves,opponent,color==='w'?'0-1':'1-0');
-        }
-      } catch (err) { console.warn('KnightCore resignation:', err); }
+      const resignButton=$id('kcResign'); if(resignButton){resignButton.disabled=true;resignButton.textContent='Resigning…';}
+      const activeChannel=ch, room=gameRoom, color=mine, moves=sans().slice(), opponent=window.kcOpp;
+      netFinished=true;
+      try { await Promise.race([activeChannel.send({type:'broadcast',event:'action',payload:{type:'resign'}}),new Promise(resolve=>setTimeout(resolve,700))]); } catch(err) { console.warn('KnightCore resignation broadcast:',err); }
+      try { if(window.kcSettleRatedGame) Promise.resolve(window.kcSettleRatedGame(room,color,moves,opponent,color==='w'?'0-1':'1-0')).catch(err=>console.warn('KnightCore rating settlement:',err)); } catch(err) { console.warn('KnightCore rating settlement:',err); }
       toast('You resigned');
-      // A resignation ends the active match and returns the resigning player to Play.
       leave();
-      home.style.display = '';
+      home.style.display='';
       document.body.classList.remove('kc-online','kc-match-active');
-      if (resignButton) { resignButton.disabled = false; resignButton.textContent = 'Resign'; }
+      if(resignButton){resignButton.disabled=false;resignButton.textContent='Resign';}
     };
     $id('kcInvite').onclick = () => {
       const code = Math.random().toString(36).slice(2, 10);
-      const url = location.origin + location.pathname + '?room=' + code;
-      join(code, 'w');
+      const tc = ($id('kcTimeControl') && $id('kcTimeControl').value) || '600';
+      const url = location.origin + location.pathname + '?room=' + code + '&tc=' + encodeURIComponent(tc);
+      join(code, 'w', tc);
       $id('kcInvite').style.display = 'none';
       copyText(url, 'Invite link');
       const t = document.createElement('div');
@@ -3923,9 +3952,11 @@ const pr = e.target.closest('[data-pr]');
       menu.addEventListener('click', () => t.remove(), { once: true });
     };
     const room = new URLSearchParams(location.search).get('room');
+    const roomTimeControl = new URLSearchParams(location.search).get('tc') || '600';
     if (room) {
+      const picker=$id('kcTimeControl'); if(picker)picker.value=roomTimeControl;
       home.style.display = 'none';
-      window.addEventListener('load', () => setTimeout(() => open('friend', room), 1500));
+      window.addEventListener('load', () => setTimeout(() => open('friend', room, roomTimeControl), 1500));
     }
   })();
 
