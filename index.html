@@ -3888,14 +3888,28 @@ const pr = e.target.closest('[data-pr]');
         b.textContent = 'Offer sent'; b.disabled = true;
       }
     };
-    $id('kcResign').onclick = () => {
+    $id('kcResign').onclick = async () => {
       if (!online || netFinished || !ch) return;
       if (!confirm('Resign this game?')) return;
-      ch.send({ type: 'broadcast', event: 'action', payload: { type: 'resign' } });
+      const resignButton = $id('kcResign');
+      if (resignButton) { resignButton.disabled = true; resignButton.textContent = 'Resigning…'; }
+      const activeChannel = ch;
+      const room = gameRoom, color = mine, moves = sans().slice(), opponent = window.kcOpp;
       netFinished = true;
       const banner = $id('winBan'); if (banner) banner.textContent = 'You resigned';
-      if (window.kcSettleRatedGame) window.kcSettleRatedGame(gameRoom,mine,sans(),window.kcOpp,mine==='w'?'0-1':'1-0');
+      try {
+        // Give the opponent the result before closing our presence channel.
+        await activeChannel.send({ type: 'broadcast', event: 'action', payload: { type: 'resign' } });
+        if (window.kcSettleRatedGame) {
+          await window.kcSettleRatedGame(room,color,moves,opponent,color==='w'?'0-1':'1-0');
+        }
+      } catch (err) { console.warn('KnightCore resignation:', err); }
       toast('You resigned');
+      // A resignation ends the active match and returns the resigning player to Play.
+      leave();
+      home.style.display = '';
+      document.body.classList.remove('kc-online','kc-match-active');
+      if (resignButton) { resignButton.disabled = false; resignButton.textContent = 'Resign'; }
     };
     $id('kcInvite').onclick = () => {
       const code = Math.random().toString(36).slice(2, 10);
