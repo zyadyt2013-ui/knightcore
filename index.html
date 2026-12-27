@@ -3817,7 +3817,7 @@ window.addEventListener('load', function () {
   var gear = document.getElementById('bGear');
   if (!window.supabase || !gear) return;
   var URL_ = 'https://unjkngqrvukmgvcqsfug.supabase.co', KEY = 'sb_publishable_-upehFb4nZgs2fdHCUQ8iw_D8xUM38L';
-  var db = window.supabase.createClient(URL_, KEY); window.kcDb = db;
+  var db = window.supabase.createClient(URL_, KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }); window.kcDb = db;
   var $ = function (i) { return document.getElementById(i); };
   var msg = function (t) { $('kcAccMsg').textContent = t || ''; };
   var user = null;
