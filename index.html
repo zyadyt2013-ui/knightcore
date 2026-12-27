@@ -3742,5 +3742,106 @@ const pr = e.target.closest('[data-pr]');
   }
 })();
 </script>
+<!-- KnightCore accounts -->
+<style>
+#kcAcc{display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:16px}
+#kcAcc .box{background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:14px;padding:16px;width:100%;max-width:340px;max-height:90vh;overflow:auto;display:grid;gap:10px}
+#kcAcc input,#kcAcc button{font:inherit;padding:10px;border-radius:8px;width:100%;box-sizing:border-box}
+#kcAccPic{width:72px;height:72px;border-radius:50%;object-fit:cover;justify-self:center}
+body.kc-custom-bg{background-size:cover!important;background-position:center!important;background-attachment:fixed!important}
+</style>
+<div id="kcAcc" role="dialog" aria-modal="true" aria-label="Account"><div class="box">
+ <button type="button" id="kcAccClose">Close</button>
+ <div id="kcAccOut" style="display:grid;gap:10px">
+  <button type="button" data-p="google">Continue with Google</button>
+  <button type="button" data-p="facebook">Continue with Facebook</button>
+  <input id="kcEmail" type="email" placeholder="Email" autocomplete="email">
+  <input id="kcPass" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
+  <button type="button" id="kcIn">Log in</button><button type="button" id="kcUp">Create account</button>
+ </div>
+ <div id="kcAccIn" style="display:none;gap:10px">
+  <img id="kcAccPic" alt="Profile picture" hidden>
+  <div id="kcWho"></div>
+  <label>Profile picture (max 2 MB)<input type="file" id="kcAvFile" accept="image/png,image/jpeg,image/webp"></label>
+  <label>Background (max 5 MB)<input type="file" id="kcBgFile" accept="image/png,image/jpeg,image/webp"></label>
+  <button type="button" id="kcBgReset">Remove background</button><button type="button" id="kcOut">Log out</button>
+ </div>
+ <div id="kcAccMsg" role="status"></div>
+</div></div>
+<script>
+window.addEventListener('load', function () {
+  var gear = document.getElementById('bGear');
+  if (!window.supabase || !gear) return;
+  var URL_ = 'https://unjkngqrvukmgvcqsfug.supabase.co', KEY = 'sb_publishable_-upehFb4nZgs2fdHCUQ8iw_D8xUM38L';
+  var db = window.supabase.createClient(URL_, KEY);
+  var $ = function (i) { return document.getElementById(i); };
+  var msg = function (t) { $('kcAccMsg').textContent = t || ''; };
+  var user = null;
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'gear-btn'; btn.textContent = '👤'; btn.title = 'Account'; btn.setAttribute('aria-label', 'Account');
+  gear.parentNode.insertBefore(btn, gear);
+  btn.onclick = function () { $('kcAcc').style.display = 'flex'; };
+  $('kcAccClose').onclick = function () { $('kcAcc').style.display = 'none'; msg(); };
+  $('kcAcc').addEventListener('keydown', function (e) { e.stopPropagation(); });
+
+  function paint(p) {
+    var pic = p && p.avatar_url, bg = p && p.background_url;
+    $('kcAccPic').hidden = !pic; if (pic) $('kcAccPic').src = pic;
+    document.body.classList.toggle('kc-custom-bg', !!bg);
+    document.body.style.backgroundImage = bg ? 'url(' + JSON.stringify(bg) + ')' : '';
+  }
+  async function show(session) {
+    user = session ? session.user : null;
+    $('kcAccOut').style.display = user ? 'none' : 'grid';
+    $('kcAccIn').style.display = user ? 'grid' : 'none';
+    $('kcWho').textContent = user ? (user.email || 'Signed in') : '';
+    if (!user) { paint(null); return; }
+    var r = await db.from('profiles').select('avatar_url,background_url').eq('id', user.id).maybeSingle();
+    if (r.error) msg(r.error.message); else paint(r.data);
+  }
+  db.auth.onAuthStateChange(function (_e, s) { setTimeout(function () { show(s); }, 0); });
+
+  var back = location.origin + location.pathname;
+  document.querySelectorAll('#kcAcc [data-p]').forEach(function (b) {
+    b.onclick = async function () {
+      var name = b.dataset.p;
+      try {
+        var s = await (await fetch(URL_ + '/auth/v1/settings', { headers: { apikey: KEY } })).json();
+        if (!s.external || !s.external[name]) return msg('This login is not set up yet.');
+      } catch (_) { return msg('Could not reach the server.'); }
+      var r = await db.auth.signInWithOAuth({ provider: name, options: { redirectTo: back } });
+      if (r.error) msg(r.error.message);
+    };
+  });
+  var creds = function () { return { email: $('kcEmail').value.trim(), password: $('kcPass').value }; };
+  $('kcIn').onclick = async function () { var r = await db.auth.signInWithPassword(creds()); msg(r.error ? r.error.message : ''); };
+  $('kcUp').onclick = async function () {
+    var c = creds(); c.options = { emailRedirectTo: back };
+    var r = await db.auth.signUp(c);
+    msg(r.error ? r.error.message : (r.data.session ? 'Account created!' : 'Check your email to confirm.'));
+  };
+  $('kcOut').onclick = function () { db.auth.signOut(); };
+
+  async function save(field, value) {
+    var row = { id: user.id, updated_at: new Date().toISOString() }; row[field] = value;
+    var r = await db.from('profiles').upsert(row).select('avatar_url,background_url').single();
+    if (r.error) return msg(r.error.message);
+    paint(r.data); msg('Saved!');
+  }
+  async function upload(input, bucket, field, max) {
+    var f = input.files[0]; input.value = '';
+    if (!f || !user) return;
+    if (f.size > max) return msg('That image is too big.');
+    msg('Uploading...');
+    var path = user.id + '/image';
+    var r = await db.storage.from(bucket).upload(path, f, { upsert: true, contentType: f.type });
+    if (r.error) return msg(r.error.message);
+    await save(field, db.storage.from(bucket).getPublicUrl(path).data.publicUrl + '?v=' + Date.now());
+  }
+  $('kcAvFile').onchange = function () { upload(this, 'avatars', 'avatar_url', 2097152); };
+  $('kcBgFile').onchange = function () { upload(this, 'backgrounds', 'background_url', 5242880); };
+  $('kcBgReset').onclick = function () { if (user) save('background_url', null); };
+});
+</script>
 </body>
 </html>
