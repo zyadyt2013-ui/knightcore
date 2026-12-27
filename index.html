@@ -1360,6 +1360,12 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
     <div id="spec" style="margin-top:6px"></div>
   </div>
 
+  <!-- Game Review: classification summary at the bottom of analysis -->
+  <section class="card game-review" id="moveInsights" aria-live="polite" aria-label="Game Review classification summary">
+    <div class="move-insights-top"><div><b>Game Review</b><div class="mut">Move classifications appear as analysis becomes available.</div></div></div>
+  </section>
+
+
   <!-- Advantage Graph -->
   <div class="card" id="advGraphCard">
     <b>📈 Advantage graph</b> <span class="mut">(white win probability)</span>
@@ -1371,11 +1377,6 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
     <b>📝 Moves</b> <span class="mut" id="revProg"></span>
     <div id="mvs" style="margin-top:6px" class="mut">Make a move or paste a FEN/PGN to start.</div>
   </div>
-
-  <!-- Game Review: classification summary at the bottom of analysis -->
-  <section class="card game-review" id="moveInsights" aria-live="polite" aria-label="Game Review classification summary">
-    <div class="move-insights-top"><div><b>Game Review</b><div class="mut">Move classifications appear as analysis becomes available.</div></div></div>
-  </section>
 
   <footer class="dev-footer">
     <span>Made by <a class="dev-link" href="https://www.tiktok.com/@obsidryn9" target="_blank" rel="noopener noreferrer">obsidryn9 on TikTok</a></span>
@@ -3058,6 +3059,9 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
   function renderMoveInsights() {
     const el = $('#moveInsights');
     if (!el) return;
+    const analysisMode = !document.body.classList.contains('kc-online') && getSideMode() === 'off';
+    el.style.display = analysisMode ? '' : 'none';
+    if (!analysisMode) return;
     const total = hist.length;
     const classified = hist.filter((x) => x.cls && CL[x.cls]);
     const pending = Math.max(0, total - classified.length);
