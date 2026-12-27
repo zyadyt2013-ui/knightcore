@@ -3528,7 +3528,7 @@ const pr = e.target.closest('[data-pr]');
       '#kcHome img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}',
       '#kcHome span{padding:10px;font-weight:700;font-size:14px}',
       '#kcMenu{margin-bottom:8px}',
-      'body.kc-online .eval-card,body.kc-online #advGraphCard,body.kc-online #bar,body.kc-online #topLines,body.kc-online .ar,body.kc-online #topAdv,body.kc-online #botAdv,body.kc-online #bCopyFen,body.kc-online #bCopyPgn{display:none!important}'
+      'body.kc-online .eval-card,body.kc-online #advGraphCard,body.kc-online #bar,body.kc-online #topLines,body.kc-online .ar,body.kc-online #topAdv,body.kc-online #botAdv,body.kc-online #bCopyFen,body.kc-online #bCopyPgn,body.kc-online .move-mark{display:none!important}'
     ].join('');
     document.head.appendChild(css);
     const $id = (x) => document.getElementById(x);
@@ -3551,6 +3551,8 @@ const pr = e.target.closest('[data-pr]');
 
     let db = null, ch = null, lobby = null, mine = null, online = false, netFinished = false, opponentSeen = false, queue = Promise.resolve(), seen = '';
     const sans = () => hist.map((h) => h.m.san);
+    let gameRoom = '';
+    setInterval(() => { if (online && mine && hist.length && window.kcSaveGame) window.kcSaveGame(gameRoom, mine, sans(), window.kcOpp); }, 3000);
     const getDb = () => db || (db = window.supabase.createClient('https://nkimirilrkskldqhwfgg.supabase.co', 'sb_publishable_y0nvmmJrBBbB4hPrToVCJA_uFenfxZM'));
     const status = (t) => { $id('kcNet').textContent = t; };
     const hidden = (on) => {
@@ -3658,7 +3660,7 @@ const pr = e.target.closest('[data-pr]');
     }
 
     function join(room, color) {
-      mine = color;
+      mine = color; gameRoom = room; window.kcOpp = null;
       netFinished = false; opponentSeen = false;
       resetGame();
       flip = color === 'b';
@@ -3668,7 +3670,7 @@ const pr = e.target.closest('[data-pr]');
           if (!ch || !online || netFinished) return;
           const state = ch.presenceState();
           const opponentColor = color === 'w' ? 'b' : 'w';
-          if (state[opponentColor] && state[opponentColor].length) opponentSeen = true;
+          if (state[opponentColor] && state[opponentColor].length) { opponentSeen = true; window.kcOpp = state[opponentColor][0].uid; }
         })
         .on('presence', { event: 'leave' }, ({ key }) => {
           if (online && opponentSeen && key !== color) finishOpponentLeft(key);
@@ -3677,7 +3679,7 @@ const pr = e.target.closest('[data-pr]');
         .on('broadcast', { event: 'hello' }, () => { send(); status('Opponent connected. You are ' + me + '.'); })
         .subscribe((s) => {
           if (s !== 'SUBSCRIBED') return;
-          ch.track({ color, joinedAt: Date.now() });
+          ch.track({ color, joinedAt: Date.now(), uid: window.kcUid || null });
           ch.send({ type: 'broadcast', event: 'hello', payload: {} });
           status((color === 'b' ? 'Joined. ' : 'Waiting for your opponent. ') + 'You are ' + me + '.');
         });
@@ -3773,7 +3775,7 @@ body.kc-custom-bg{background-size:cover!important;background-position:center!imp
   <div id="kcWho"></div>
   <label>Profile picture (max 2 MB)<input type="file" id="kcAvFile" accept="image/png,image/jpeg,image/webp"></label>
   <label>Background (max 5 MB)<input type="file" id="kcBgFile" accept="image/png,image/jpeg,image/webp"></label>
-  <button type="button" id="kcBgReset">Remove background</button><button type="button" id="kcOut">Log out</button>
+  <button type="button" id="kcMine">My profile</button><button type="button" id="kcBgReset">Remove background</button><button type="button" id="kcOut">Log out</button>
  </div>
  <div id="kcAccMsg" role="status"></div>
 </div></div>
@@ -3782,7 +3784,7 @@ window.addEventListener('load', function () {
   var gear = document.getElementById('bGear');
   if (!window.supabase || !gear) return;
   var URL_ = 'https://unjkngqrvukmgvcqsfug.supabase.co', KEY = 'sb_publishable_-upehFb4nZgs2fdHCUQ8iw_D8xUM38L';
-  var db = window.supabase.createClient(URL_, KEY);
+  var db = window.supabase.createClient(URL_, KEY); window.kcDb = db;
   var $ = function (i) { return document.getElementById(i); };
   var msg = function (t) { $('kcAccMsg').textContent = t || ''; };
   var user = null;
@@ -3800,7 +3802,7 @@ window.addEventListener('load', function () {
     document.body.style.backgroundImage = bg ? 'url(' + JSON.stringify(bg) + ')' : '';
   }
   async function show(session) {
-    user = session ? session.user : null;
+    user = session ? session.user : null; window.kcUid = user && user.id;
     $('kcAccOut').style.display = user ? 'none' : 'grid';
     $('kcAccIn').style.display = user ? 'grid' : 'none';
     $('kcWho').textContent = user ? (user.email || 'Signed in') : '';
@@ -3851,6 +3853,64 @@ window.addEventListener('load', function () {
   $('kcBgFile').onchange = function () { upload(this, 'backgrounds', 'background_url', 5242880); };
   $('kcBgReset').onclick = function () { if (user) save('background_url', null); };
 });
+</script>
+<!-- KnightCore profiles -->
+<style>
+#kcP{display:none;position:fixed;inset:0;z-index:9999;overflow:auto;background:#1f1e1b;color:#eee;padding:max(12px,env(safe-area-inset-top)) 16px 24px}
+#kcP>div{max-width:480px;margin:auto;display:grid;gap:12px}
+#kcP button,#kcP input{font:inherit;color:#eee;background:#2c2b28;border:1px solid #444;border-radius:8px;padding:10px;min-width:0}
+#kcP label{display:grid;grid-template-columns:110px 1fr;align-items:center}
+#kcP .av{width:96px;height:96px;border-radius:8px;object-fit:cover;background:#444}
+#kcP .bd{display:grid;grid-template-columns:repeat(8,1fr);font-size:min(9vw,40px);text-align:center;line-height:1.2}
+</style>
+<div id="kcP"><div></div></div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)}, last='';
+  function el(tag,text,fn){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(fn)e.onclick=fn;return e}
+  function page(){var r=$('kcP').firstElementChild;r.textContent='';$('kcP').style.display='block';r.append(el('button','← Back',function(){$('kcP').style.display='none'}));return r}
+  function resultOf(moves){var c=new Chess();moves.split(' ').forEach(function(m){c.move(m)});return c.in_checkmate()?(c.turn()==='w'?'0-1':'1-0'):c.in_draw()||c.in_stalemate()?'1/2-1/2':'*'}
+  window.kcSaveGame=function(room,color,sans,opp){
+    var moves=sans.join(' '),key=room+moves;if(!window.kcUid||key===last)return;last=key;
+    window.kcDb.from('games').upsert({owner:window.kcUid,room:room,color:color,moves:moves,opponent:opp||null,result:resultOf(moves)},{onConflict:'owner,room'}).then(function(r){if(r.error)last=''});
+  };
+  function watch(g,uid){
+    var r=page(),moves=g.moves.split(' '),i=0,bd=el('div');bd.className='bd';
+    var G={p:'♟',n:'♞',b:'♝',r:'♜',q:'♛',k:'♚'};
+    function draw(){var c=new Chess();moves.slice(0,i).forEach(function(m){c.move(m)});bd.textContent='';
+      c.board().forEach(function(row,y){row.forEach(function(p,x){var s=el('div',p?G[p.type]+'\uFE0E':'\u00a0');s.style.background=(x+y)%2?'#779556':'#ebecd0';if(p){s.style.color=p.color==='w'?'#fff':'#000';s.style.textShadow=p.color==='w'?'0 0 3px #000':'none'}bd.append(s)})})}
+    r.append(bd,el('button','‹ Previous',function(){if(i>0){i--;draw()}}),el('button','Next ›',function(){if(i<moves.length){i++;draw()}}),el('button','Back to profile',function(){show(uid)}));draw();
+  }
+  async function show(uid){
+    var db=window.kcDb,r=page();
+    if(!window.kcUid){r.append(el('p','Log in with the 👤 button to see profiles.'));return}
+    var p=(await db.from('profiles').select('*').eq('id',uid).maybeSingle()).data||{};
+    var gs=(await db.from('games').select('*').eq('owner',uid).order('created_at',{ascending:false}).limit(30)).data||[];
+    var img=el('img');img.className='av';img.alt='';if(p.avatar_url)img.src=p.avatar_url;
+    r.append(img,el('h2',(p.username||'Player')+' '+(p.flair||'')),el('div',[p.first_name,p.last_name].filter(Boolean).join(' ')),el('div',[p.location,p.country].filter(Boolean).join(', ')),el('div',p.bio||''));
+    if(p.created_at)r.append(el('div','Joined '+new Date(p.created_at).toLocaleDateString()));
+    if(uid===window.kcUid)r.append(el('button','Edit profile',function(){edit(p)}));
+    r.append(el('h3','Game history ('+gs.length+')'));
+    gs.forEach(function(g){var mark=g.result==='*'?'…':g.result==='1/2-1/2'?'=':(g.result==='1-0')===(g.color==='w')?'+':'−';
+      r.append(el('button',mark+'  '+(g.color==='w'?'White':'Black')+' · '+g.moves.split(' ').length+' moves · Watch',function(){watch(g,uid)}))});
+    if(!gs.length)r.append(el('p','No games yet.'));
+  }
+  function edit(p){
+    var r=page(),f={};
+    r.append(el('h2','Edit profile'),el('button','Change profile picture',function(){$('kcAvFile').click()}));
+    [['flair','Flair'],['bio','Short bio'],['username','Username'],['first_name','First name'],['last_name','Last name'],['country','Country'],['location','Location']].forEach(function(x){
+      var l=el('label',x[1]),i=el('input');i.value=p[x[0]]||'';f[x[0]]=i;l.append(i);r.append(l)});
+    var msg=el('div','Signed-in players can see these details.');
+    r.append(el('button','Save',async function(){var row={id:window.kcUid};for(var k in f)row[k]=f[k].value.trim()||null;
+      var res=await window.kcDb.from('profiles').upsert(row);if(res.error)msg.textContent=res.error.code==='23505'?'That username is taken.':'Check your details (username: 3–20 letters, numbers, _ or -).';else show(window.kcUid)}),msg);
+  }
+  window.kcProfile=show;
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('#kcMine,#topName,#botName');if(!t)return;
+    if(t.id==='kcMine'){$('kcAcc').style.display='none';show(window.kcUid)}
+    else if(document.body.classList.contains('kc-online')&&window.kcOpp&&t.id==='topName')show(window.kcOpp);
+  });
+})();
 </script>
 </body>
 </html>
