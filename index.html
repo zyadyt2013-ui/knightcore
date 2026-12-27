@@ -984,6 +984,10 @@ html[data-piece-style="staunton"] .pc-sprite { background-image:url("assets/piec
 .move-mark[data-move="checkmate"] {--mark:#159b74} .move-mark[data-move="checkmate"]::before {content:"#";font-size:11px}
 .bdg.move-mark { position:absolute; top:2px; right:2px; width:25%; height:25%; min-width:14px; min-height:14px; font-size:9px; border:1px solid rgba(255,255,255,.7); }
 .mv .move-mark { margin-left:3px; width:16px; height:16px; min-width:16px; }
+.move-insights-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.move-insights-top .mut { margin-top:3px; font-size:12px; }
+.move-insights-total { flex:0 0 auto; padding:5px 9px; border:1px solid var(--bd); border-radius:8px; background:var(--card-2); font-size:12px; font-weight:800; font-variant-numeric:tabular-nums; }
+.move-insights-empty { margin-top:10px; padding:10px; border-radius:8px; background:var(--card-2); font-size:12px; }
 .move-class-grid { display:flex; flex-direction:column; gap:2px; margin-top:8px; }
 .mc-head,.mc-row { display:grid; grid-template-columns:minmax(0,1fr) 42px 42px; align-items:center; gap:8px; }
 .mc-head { padding:0 9px 6px; color:var(--mut); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.045em; }
@@ -1038,7 +1042,7 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
     <div class="kcl-title">Knight<span>Core</span></div>
     <div class="kcl-sub" id="kclMsg">Waking up the engines…</div>
     <div class="kcl-bar"><i id="kclFill"></i></div>
-    <div class="kcl-ver">v1.2.1 · 100% free chess analysis</div>
+    <div class="kcl-ver">v1.2.3 · 100% free chess analysis</div>
   </div>
 </div>
 <script>setTimeout(function(){var e=document.getElementById('kcLoader');if(e){e.classList.add('done');setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);},700);}},9000);</script>
@@ -1077,6 +1081,8 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
         <b id="logTitle" style="font-size:16px">📜 Update Log</b>
         <button id="bCloseLog" type="button" style="padding:4px 10px">✕</button>
       </div>
+      <div class="log-ver">v1.2.3 <span class="log-tag">NEW</span><span class="log-date">Dec 27, 2026 · Move Insights</span></div>
+      <ul class="log-list"><li>Added a live move-classification breakdown with separate White and Black counts, plus analysis progress.</li></ul>
       <div class="log-ver">v1.2.1 <span class="log-tag">NEW</span><span class="log-date">Dec 26, 2026 · Controls</span></div>
       <ul class="log-list"><li>Touch-friendly drag-and-drop board interaction and a selectable Arcade Pulse sound pack.</li></ul>
       <div class="log-ver">v1.2.0 <span class="log-tag">NEW</span><span class="log-date">Dec 26, 2026 · 2D Studio</span></div>
@@ -1354,6 +1360,11 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
     <svg id="gr" viewBox="0 0 300 64" style="width:100%;height:64px;display:block;margin-top:6px"></svg>
   </div>
 
+  <!-- KnightCore Move Insights -->
+  <section class="card" id="moveInsights" aria-live="polite" aria-label="Move classification summary">
+    <div class="move-insights-top"><div><b>Move Insights</b><div class="mut">Classifications appear as analysis becomes available.</div></div></div>
+  </section>
+
   <!-- Move History -->
   <div class="card">
     <b>📝 Moves</b> <span class="mut" id="revProg"></span>
@@ -1383,7 +1394,7 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
   const NAME = { p: 'Pawn', n: 'Knight', b: 'Bishop', r: 'Rook', k: 'King', q: 'Queen' };
   const PVAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
   const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
-  const KC_VERSION = '1.2.2';
+  const KC_VERSION = '1.2.3';
   const SF_URL = 'engine/stockfish-19-lite-single.js';
 
   const LEVELS = {
@@ -3034,7 +3045,29 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
       if (mvsEl) {
         mvsEl.innerHTML = hist.length ? mh : 'Make a move or paste a FEN/PGN to start.';
       }
+      renderMoveInsights();
     } catch (_) {}
+  }
+
+  function renderMoveInsights() {
+    const el = $('#moveInsights');
+    if (!el) return;
+    const total = hist.length;
+    const classified = hist.filter((x) => x.cls && CL[x.cls]);
+    const pending = Math.max(0, total - classified.length);
+    const rows = Object.keys(CL).map((key) => {
+      const white = classified.filter((x) => x.cls === key && x.color === 'w').length;
+      const black = classified.filter((x) => x.cls === key && x.color === 'b').length;
+      return { key, white, black, count: white + black };
+    }).filter((x) => x.count > 0);
+    const status = total
+      ? `${classified.length} of ${total} moves classified${pending ? ` · ${pending} awaiting analysis` : ' · analysis complete'}`
+      : 'Play a game or import a PGN to see your move breakdown.';
+    const rowsHtml = rows.map((row) => {
+      const label = CL[row.key][0];
+      return `<div class="mc-row"><span class="mc-label"><i class="move-mark" data-move="${row.key}" aria-hidden="true"></i>${label}</span><span class="mc-count">${row.white}</span><span class="mc-count">${row.black}</span></div>`;
+    }).join('');
+    el.innerHTML = `<div class="move-insights-top"><div><b>Move Insights</b><div class="mut">${status}</div></div><span class="move-insights-total">${classified.length}/${total}</span></div>${rows.length ? `<div class="move-class-grid"><div class="mc-head"><span>Classification</span><span>White</span><span>Black</span></div>${rowsHtml}</div>` : `<div class="mut move-insights-empty">${total ? 'No move classifications are available yet. Keep the analysis running or review the imported game.' : 'Play a game or import a PGN to see your move breakdown.'}</div>`}`;
   }
 
   function resetGame() {
