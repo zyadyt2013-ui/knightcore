@@ -3754,6 +3754,7 @@ const pr = e.target.closest('[data-pr]');
       } else {
         status('Opponent resigned — you win.');
         if (banner) banner.textContent = 'You win — opponent resigned';
+        if (window.kcSettleRatedGame) window.kcSettleRatedGame(gameRoom,mine,sans(),window.kcOpp,mine==='w'?'1-0':'0-1');
       }
       render();
     }
@@ -3809,9 +3810,11 @@ const pr = e.target.closest('[data-pr]');
           } else if (m.payload.type === 'draw-accept') {
             netFinished = true; toast('Draw agreed');
             const banner = $id('winBan'); if (banner) banner.textContent = 'Draw agreed';
+            if (window.kcSettleRatedGame) window.kcSettleRatedGame(gameRoom,mine,sans(),window.kcOpp,'1/2-1/2');
           } else if (m.payload.type === 'resign') {
             netFinished = true; toast('Opponent resigned — you win');
             const banner = $id('winBan'); if (banner) banner.textContent = 'You win — opponent resigned';
+            if (window.kcSettleRatedGame) window.kcSettleRatedGame(gameRoom,mine,sans(),window.kcOpp,mine==='w'?'1-0':'0-1');
           }
         })
         .subscribe((s) => {
@@ -3872,6 +3875,7 @@ const pr = e.target.closest('[data-pr]');
         ch.send({ type: 'broadcast', event: 'action', payload: { type: 'draw-accept' } });
         netFinished = true; b.textContent = 'Draw agreed';
         const banner = $id('winBan'); if (banner) banner.textContent = 'Draw agreed';
+        if (window.kcSettleRatedGame) window.kcSettleRatedGame(gameRoom,mine,sans(),window.kcOpp,'1/2-1/2');
       } else {
         ch.send({ type: 'broadcast', event: 'action', payload: { type: 'draw-offer' } });
         b.textContent = 'Offer sent'; b.disabled = true;
@@ -3883,6 +3887,7 @@ const pr = e.target.closest('[data-pr]');
       ch.send({ type: 'broadcast', event: 'action', payload: { type: 'resign' } });
       netFinished = true;
       const banner = $id('winBan'); if (banner) banner.textContent = 'You resigned';
+      if (window.kcSettleRatedGame) window.kcSettleRatedGame(gameRoom,mine,sans(),window.kcOpp,mine==='w'?'0-1':'1-0');
       toast('You resigned');
     };
     $id('kcInvite').onclick = () => {
@@ -4027,9 +4032,23 @@ window.addEventListener('load', function () {
   function el(tag,text,fn){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(fn)e.onclick=fn;return e}
   function page(){var r=$('kcP').firstElementChild;r.textContent='';$('kcP').style.display='block';r.append(el('button','← Back',function(){$('kcP').style.display='none'}));return r}
   function resultOf(moves){var c=new Chess();moves.split(' ').forEach(function(m){c.move(m)});return c.in_checkmate()?(c.turn()==='w'?'0-1':'1-0'):c.in_draw()||c.in_stalemate()?'1/2-1/2':'*'}
+  var settledRooms={};
+  window.kcSettleRatedGame=async function(room,color,sans,opp,result){
+    if(!window.kcUid||!opp||!room||!result||settledRooms[room])return;
+    if(!sans||!sans.length)return;
+    settledRooms[room]=true;
+    var db=window.kcDb;
+    var saved=await db.from('games').upsert({owner:window.kcUid,room:room,color:color,moves:sans.join(' '),opponent:opp,result:result},{onConflict:'owner,room'});
+    if(saved.error){delete settledRooms[room];console.warn('KnightCore game save:',saved.error);return}
+    var rated=await db.rpc('kc_settle_elo',{p_room:room,p_result:result});
+    if(rated.error){delete settledRooms[room];console.warn('KnightCore Elo settlement:',rated.error.message);return}
+    if(rated.data&&rated.data.settled&&window.toast)window.toast('Rated game · Elo updated');
+    if(window.kcRefreshLeaderboard)window.kcRefreshLeaderboard();
+  };
   window.kcSaveGame=function(room,color,sans,opp){
     var moves=sans.join(' '),key=room+moves;if(!window.kcUid||key===last)return;last=key;
-    window.kcDb.from('games').upsert({owner:window.kcUid,room:room,color:color,moves:moves,opponent:opp||null,result:resultOf(moves)},{onConflict:'owner,room'}).then(function(r){if(r.error)last=''});
+    var result=resultOf(moves);
+    window.kcDb.from('games').upsert({owner:window.kcUid,room:room,color:color,moves:moves,opponent:opp||null,result:result},{onConflict:'owner,room'}).then(function(r){if(r.error)last='';else if(result!=='*')window.kcSettleRatedGame(room,color,sans,opp,result);});
   };
   function watch(g,uid){
     var r=page(),moves=g.moves.split(' '),i=0,bd=el('div');bd.className='bd';
@@ -4045,6 +4064,7 @@ window.addEventListener('load', function () {
     var gs=(await db.from('games').select('*').eq('owner',uid).order('created_at',{ascending:false}).limit(30)).data||[];
     var img=el('img');img.className='av';img.alt='';if(p.avatar_url)img.src=p.avatar_url;
     r.append(img,el('h2',(p.username||'Player')+' '+(p.flair||'')),el('div',[p.first_name,p.last_name].filter(Boolean).join(' ')),el('div',[p.location,p.country].filter(Boolean).join(', ')),el('div',p.bio||''));
+    var ratingCard=el('div');ratingCard.style.cssText='display:flex;gap:12px;flex-wrap:wrap;padding:12px;border:1px solid #48443b;border-radius:10px;background:#292720';ratingCard.append(el('strong',(p.elo_rating||1200)+' Elo'),el('span',(p.rated_wins||0)+' W'),el('span',(p.rated_draws||0)+' D'),el('span',(p.rated_losses||0)+' L'));r.append(ratingCard);
     if(p.created_at)r.append(el('div','Joined '+new Date(p.created_at).toLocaleDateString()));
     if(uid===window.kcUid)r.append(el('button','Edit profile',function(){edit(p)}));
     r.append(el('h3','Game history ('+gs.length+')'));
@@ -4061,6 +4081,27 @@ window.addEventListener('load', function () {
     r.append(el('button','Save',async function(){var row={id:window.kcUid};for(var k in f)row[k]=f[k].value.trim()||null;
       var res=await window.kcDb.from('profiles').upsert(row);if(res.error)msg.textContent=res.error.code==='23505'?'That username is taken.':'Check your details (username: 3–20 letters, numbers, _ or -).';else show(window.kcUid)}),msg);
   }
+  async function leaderboard(){
+    var r=page();
+    r.append(el('h2','♜ Leaderboard'),el('div','KnightCore rated players · Top 100'));
+    if(!window.kcUid){r.append(el('p','Sign in to view the leaderboard and your ranking.'));return}
+    var box=el('div','Loading rankings…');box.style.cssText='padding:18px;text-align:center;color:#aab4c5';r.append(box);
+    var res=await window.kcDb.from('profiles').select('id,username,avatar_url,elo_rating,rated_wins,rated_draws,rated_losses').order('elo_rating',{ascending:false}).order('rated_wins',{ascending:false}).limit(100);
+    if(res.error){box.textContent='Could not load leaderboard: '+res.error.message;return}
+    var rows=res.data||[];box.remove();
+    if(!rows.length){r.append(el('p','No rated players yet.'));return}
+    var mine=rows.findIndex(function(x){return x.id===window.kcUid});
+    if(mine>=0){var me=rows[mine],card=el('div');card.style.cssText='padding:14px;border:1px solid #b89452;border-radius:12px;background:#28251f;margin:8px 0 16px';card.append(el('div','YOUR RANK · #'+(mine+1)),el('strong',(me.elo_rating||1200)+' Elo'));r.append(card)}
+    var list=el('div');list.style.cssText='display:grid;gap:8px';
+    rows.forEach(function(x,i){var row=el('button');row.type='button';row.style.cssText='display:grid;grid-template-columns:32px 38px minmax(0,1fr) auto;align-items:center;gap:10px;text-align:left;padding:10px;border:1px solid #383b43;border-radius:10px;background:'+(x.id===window.kcUid?'#29271f':'#25272d')+';color:#eee';
+      var rank=el('strong',String(i+1));rank.style.color=i<3?'#d6b36a':'#9aa4b2';
+      var av=el('img');av.alt='';av.style.cssText='width:36px;height:36px;border-radius:50%;object-fit:cover;background:#414653';if(x.avatar_url)av.src=x.avatar_url;
+      var details=el('span');details.style.cssText='min-width:0;display:grid;gap:3px';var name=el('strong',x.username||'Player');name.style.cssText='overflow:hidden;text-overflow:ellipsis;white-space:nowrap';var record=el('small',(x.rated_wins||0)+'W · '+(x.rated_draws||0)+'D · '+(x.rated_losses||0)+'L');record.style.color='#9da6b4';details.append(name,record);
+      var rating=el('strong',String(x.elo_rating||1200));rating.style.cssText='font-size:16px;color:#d9bd7a';row.append(rank,av,details,rating);row.onclick=function(){show(x.id)};list.append(row);
+    });r.append(list,el('p','Ratings are updated from rated online results.'));
+  }
+  window.kcOpenLeaderboard=leaderboard;
+  window.kcRefreshLeaderboard=function(){if($('kcP').style.display==='block'&&$('kcP').firstElementChild.textContent.indexOf('Leaderboard')>=0)leaderboard();};
   window.kcProfile=show;
   document.addEventListener('click',function(e){
     var t=e.target.closest('#kcMine,#topName,#botName');if(!t)return;
@@ -4068,6 +4109,22 @@ window.addEventListener('load', function () {
     else if(document.body.classList.contains('kc-online')&&window.kcOpp&&t.id==='topName')show(window.kcOpp);
   });
 })();
+</script>
+<style>
+#kcBottomNav{position:fixed;z-index:10002;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:rgba(14,19,29,.96);border-top:1px solid #343b48;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#kcBottomNav button{border:0;border-radius:10px;background:transparent;color:#aab4c4;padding:7px 4px;display:grid;justify-items:center;gap:3px;font:600 11px system-ui;cursor:pointer}
+#kcBottomNav button span{font-size:19px;line-height:1.2}#kcBottomNav button.active{color:#e0c17e;background:#2a2b2c}
+body:not(.kc-match-active) .app-shell{padding-bottom:82px!important}
+body.kc-match-active #kcBottomNav{display:none}
+#kcP{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+</style>
+<div id="kcBottomNav" role="navigation" aria-label="Main navigation">
+ <button type="button" data-kc-tab="play" class="active"><span>♟</span>Play</button>
+ <button type="button" data-kc-tab="leaderboard"><span>🏆</span>Leaderboard</button>
+ <button type="button" data-kc-tab="profile"><span>◉</span>Profile</button>
+</div>
+<script>
+(function(){var nav=document.getElementById('kcBottomNav');if(!nav)return;nav.addEventListener('click',function(e){var b=e.target.closest('button[data-kc-tab]');if(!b)return;nav.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});if(b.dataset.kcTab==='leaderboard'){if(window.kcOpenLeaderboard)window.kcOpenLeaderboard();}else if(b.dataset.kcTab==='profile'){if(window.kcUid&&window.kcProfile)window.kcProfile(window.kcUid);else{var a=document.getElementById('kcAcc');if(a)a.style.display='flex';}}else{var p=document.getElementById('kcP');if(p)p.style.display='none';window.scrollTo({top:0,behavior:'smooth'});}});})();
 </script>
 </body>
 </html>
