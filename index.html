@@ -4178,5 +4178,21 @@ body.kc-match-active #kcBottomNav{display:none}
 <script>
 (function(){var nav=document.getElementById('kcBottomNav');if(!nav)return;nav.addEventListener('click',function(e){var b=e.target.closest('button[data-kc-tab]');if(!b)return;nav.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});if(b.dataset.kcTab==='leaderboard'){if(window.kcOpenLeaderboard)window.kcOpenLeaderboard();}else if(b.dataset.kcTab==='profile'){if(window.kcUid&&window.kcProfile)window.kcProfile(window.kcUid);else{var a=document.getElementById('kcAcc');if(a)a.style.display='flex';}}else{var p=document.getElementById('kcP');if(p)p.style.display='none';window.scrollTo({top:0,behavior:'smooth'});}});})();
 </script>
+<style id="kc-mockup">
+#kcHome{background:#161512;color:#f3f3f3;padding-bottom:110px;font-family:Inter,system-ui,sans-serif}
+#kcHome div{max-width:430px;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#kcHome h1{display:flex;align-items:center;gap:10px;font:800 22px Inter,system-ui,sans-serif;padding-bottom:12px;border-bottom:1px solid #34322d}
+#kcHome h1::before{content:"";width:36px;height:36px;background:url(favicon.svg) center/contain no-repeat}
+#kcHome button{background:#21201d;border-color:#34322d;border-radius:16px;color:#f3f3f3}
+#kcHome img{aspect-ratio:1}
+#kcHome span{font-size:12px;text-align:center;padding:8px 6px}
+#kcHome button[data-m="random"]{order:1;grid-column:1/-1;flex-direction:row;align-items:center;justify-content:center;gap:14px;margin-top:14px;padding:12px;background:linear-gradient(180deg,#2b2b2b,#191919);border:1px solid #3f3f3f;border-bottom:5px solid #050505;box-shadow:0 6px 16px #0008}
+#kcHome button[data-m="random"]:active{transform:translateY(3px);border-bottom-width:2px}
+#kcHome button[data-m="random"] img{width:56px;height:56px;border-radius:10px}
+#kcHome button[data-m="random"] span{font-size:0}
+#kcHome button[data-m="random"] span::after{content:"Play online";font-size:18px;font-weight:800}
+#kcBottomNav{background:#1a1916;border-top:1px solid #34322d}
+#kcBottomNav button.active{color:#81b64c;background:#2a2925}
+</style>
 </body>
 </html>
