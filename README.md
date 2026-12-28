@@ -1,9 +1,22 @@
+<div align="center">
+
 # KnightCore
+
+**Play, analyze and train chess in your browser.**
+
+### [Play now](https://zyadyt2013-ui.github.io/knightcore/)
+
+<img src="assets/home-analysis.webp" width="23%" alt="Analysis"> <img src="assets/home-openings.webp" width="23%" alt="Opening explorer"> <img src="assets/home-random.webp" width="23%" alt="Online play"> <img src="assets/home-friend.webp" width="23%" alt="Play a friend"> 
+
+</div>
 
 KnightCore is a free, browser-based chess analysis and play app with built-in engine fallbacks.
 
 ## Features
 
+- Puzzle streak: mate-in-1 puzzles with a saved best streak
+- Coordinate trainer: 30 second square-finding challenge
+- Online play, friends, profiles and daily puzzle
 - Interactive chessboard with castling, en passant, promotion, hints, and move navigation
 - Stockfish, Maia 3, and Lc0 profiles, with a built-in local engine fallback
 - Live evaluations, engine lines, opening labels, move ratings, and accuracy
