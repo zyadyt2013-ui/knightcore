@@ -1388,6 +1388,7 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
 </div>
 
 <script>
+var online = false; // shared by engine and live-game code
 (function () {
   'use strict';
 
@@ -3630,7 +3631,7 @@ const pr = e.target.closest('[data-pr]');
     ].map(([m, t]) => '<button type="button" data-m="' + m + '"><img src="assets/home-' + m + '.webp" alt=""><span>' + t + '</span></button>').join('') + '</div>';
     document.body.appendChild(home);
 
-    let db = null, ch = null, lobby = null, mine = null, online = false, netFinished = false, opponentSeen = false, queue = Promise.resolve(), seen = '';
+    let db = null, ch = null, lobby = null, mine = null, netFinished = false, opponentSeen = false, queue = Promise.resolve(), seen = '';
     let savedClockSetting = null;
     const sans = () => hist.map((h) => h.m.san);
     let gameRoom = '';
@@ -4240,6 +4241,26 @@ var grid=document.querySelector('#kcHome div'),h=grid.querySelector('h1'),crest=
 function card(t,btn,f){var c=el('section',null,null,'kc-card');c.append(el('strong',t),el('button',btn,f));grid.append(c);return c}
 card('Daily puzzle',"Solve today's puzzle",puzzle);
 card('Daily game','Play a friend, 1 day clock',function(){var s=$('kcTimeControl');if(s)s.value='86400';grid.querySelector('[data-m="friend"]').click()});
+})();</script>
+<style id="kc-v3">#kcHome{background:radial-gradient(circle at 50% 0,#2e3a24,#161512 55%)!important}#kcHome button{transition:transform .15s,box-shadow .15s}#kcHome button:hover{transform:translateY(-3px);box-shadow:0 8px 22px #0008}#kcHome .kc-card button{background:#81b64c;color:#10130c;border:0;font-weight:800}</style>
+<script>(function(){
+var grid=document.querySelector('#kcHome div');if(!grid)return;
+function el(t,x,f){var e=document.createElement(t);if(x)e.textContent=x;if(f)e.onclick=f;return e}
+function load(k){try{return +localStorage.getItem(k)||0}catch(e){return 0}}
+function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function open(){var o=el('div');o.className='kc-ov';var m=el('strong'),b=el('div');b.id='kcPz';o.append(m,b,el('button','Close',function(){o.remove()}));document.body.append(o);return{o:o,m:m,b:b}}
+function board(b,c,sel,tap){b.textContent='';for(var y=0;y<8;y++)for(var x=0;x<8;x++){(function(x,y){var sq='abcdefgh'[x]+(8-y),s=el('i',null,function(){tap(sq)}),p=c&&c.get(sq);s.dataset.sq=sq;s.className=((x+y)%2?'d':'')+(sq===sel?' s':'');if(p){var k=el('span');k.className='pc-sprite';k.dataset.piece=p.color+p.type;s.append(k)}b.append(s)})(x,y)}}
+function coords(){var v=open(),score=0,end=Date.now()+30000,t,target;
+function next(){target='abcdefgh'[Math.random()*8|0]+(1+(Math.random()*8|0))}
+function text(){v.m.textContent='Tap '+target+'  |  Score '+score+'  |  '+Math.max(0,Math.ceil((end-Date.now())/1000))+'s'}
+next();board(v.b,null,null,function(sq){if(Date.now()<end&&sq===target){score++;next();text()}});text();
+t=setInterval(function(){if(!v.o.isConnected)return clearInterval(t);if(Date.now()>=end){clearInterval(t);var best=Math.max(score,load('kcCoordBest'));save('kcCoordBest',best);v.m.textContent='Time! Score '+score+'  |  Best '+best}else text()},250)}
+var F=["6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1", "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4", "6rk/6pp/7N/8/8/8/8/6K1 w - - 0 1", "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2", "7k/6pp/8/8/8/8/5PPP/4Q1K1 w - - 0 1", "7k/5Q2/6K1/8/8/8/8/8 w - - 0 1", "k7/8/1K6/8/8/8/8/7R w - - 0 1", "r5k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1", "6k1/4Rppp/8/8/8/8/5PPP/6K1 w - - 0 1"];
+function streak(){var v=open(),n=0,i=Math.random()*F.length|0,c,sel,busy;
+function next(){i=(i+1)%F.length;c=new Chess(F[i]);sel=null;busy=false;v.m.textContent=(c.turn()==='w'?'White':'Black')+' mates in 1  |  Streak '+n+'  |  Best '+load('kcStreakBest');draw()}
+function draw(){board(v.b,c,sel,function(sq){if(busy)return;var p=c.get(sq);if(p&&p.color===c.turn())sel=sq;else if(sel){var m=c.move({from:sel,to:sq,promotion:'q'});sel=null;if(m){busy=true;if(c.in_checkmate()){n++;save('kcStreakBest',Math.max(n,load('kcStreakBest')));v.m.textContent='Checkmate!'}else{n=0;v.m.textContent='Not mate. Streak reset'}draw();setTimeout(next,900);return}}draw()})}
+next()}
+[['Puzzle streak','Start solving',streak],['Coordinate trainer','30 second challenge',coords]].forEach(function(a){var c=el('section');c.className='kc-card';c.append(el('strong',a[0]),el('button',a[1],a[2]));grid.append(c)});
 })();</script>
 </body>
 </html>
