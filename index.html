@@ -5921,5 +5921,18 @@ card('Daily game','Play a friend, 1 day clock',function(){var s=$('kcTimeControl
     #kcBottomNav button { font-size: 10px; padding: 11px 1px; }
   }
 </style>
+<style id="kc-stable">
+/* Stop layout jumps around the board */
+html{scrollbar-gutter:stable}
+html,body{overscroll-behavior-y:contain}
+.ev-score,#wdlText{font-variant-numeric:tabular-nums}
+.ev-score{display:inline-block;min-width:3.6em}
+.eng-status-bar{flex-wrap:nowrap;min-height:40px}
+.eng-active-label{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.p-info{flex:1 1 0;flex-wrap:nowrap;overflow:hidden}
+.p-name{min-width:0;max-width:45%;overflow:hidden;text-overflow:ellipsis}
+.cap-tray{min-width:0;overflow:hidden}
+.kc-player-avatar,.clk{flex:none}
+</style>
 </body>
 </html>
