@@ -36,6 +36,9 @@ jobs:
           rustc --edition=2021 --target wasm32-unknown-unknown \
             --crate-type cdylib -C opt-level=s -C panic=abort \
             src/variant_rules.rs -o assets/variant-rules.wasm
+          rustc --edition=2021 --target wasm32-unknown-unknown \
+            --crate-type cdylib -C opt-level=s -C panic=abort -C strip=symbols \
+            src/analysis.rs -o assets/analysis.wasm
       - name: Add Stockfish 19
         run: |
           npm pack stockfish@19.0.2
