@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>KnightCore — 100% Free Chess Analysis</title>
+<title>KnightCore — Play, Train &amp; Customize</title>
+<meta name="description" content="Play chess online, try local chess variants, customize your board, solve puzzles, and analyze games in KnightCore.">
+<meta name="theme-color" content="#11150f">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141d29'/%3E%3Cpolygon points='32,5 37,14 32,11 27,14' fill='%23e2e8f0'/%3E%3Cpath d='M19 26C19 17 24.8 13 32 13C39.2 13 45 17 45 26L40 24L32 17L24 24Z' fill='%23f1f5f9'/%3E%3Cpath d='M32 17L14 14L18 24L14 34L22 32L19 45L32 57Z' fill='%23cbd5e1'/%3E%3Cpath d='M32 17L50 14L46 24L50 34L42 32L45 45L32 57Z' fill='%2394a3b8'/%3E%3Cpath d='M22 30L32 34L42 30L35 36L34 48L30 48L29 36Z' fill='%230f172a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
@@ -93,7 +95,7 @@ html, body {
   padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(28px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
 }
 
-/* Header: Clean separation between brand, free badge, and settings button */
+/* Header: Clean separation between brand and settings button */
 .hdr {
   display: flex;
   align-items: center;
@@ -136,34 +138,6 @@ html, body {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-}
-
-.free-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #065f46;
-  background: #d1fae5;
-  border: 1px solid #34d399;
-  white-space: nowrap;
-}
-
-:root[data-theme="dark"] .free-badge {
-  color: #6ee7b7;
-  background: rgba(16, 185, 129, 0.16);
-  border-color: rgba(52, 211, 153, 0.45);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .free-badge {
-    color: #6ee7b7;
-    background: rgba(16, 185, 129, 0.16);
-    border-color: rgba(52, 211, 153, 0.45);
-  }
 }
 
 .gear-btn {
@@ -1006,10 +980,9 @@ html[data-piece-style="staunton"] .pc-sprite { background-image:url("assets/piec
 @media (max-width:380px) { .mc-head,.mc-row {grid-template-columns:minmax(0,1fr) 30px 24px 30px;gap:4px;padding-left:7px;padding-right:7px} .mc-label {gap:6px;font-size:12px} }
 @media (prefers-reduced-motion:reduce) { .pc-sprite {animation:none} }
 /* Official engine identities beside both engine selectors */
-.engine-picker,.engine-setting-picker{display:flex;align-items:center;gap:8px;min-width:0}
+.engine-picker{display:flex;align-items:center;gap:8px;min-width:0}
 .engine-picker{width:100%;padding:0 8px;border:1px solid var(--bd);border-radius:10px;background:var(--card)}
 .engine-picker select{border:0!important;background:transparent!important;box-shadow:none!important;min-width:0;flex:1}
-.engine-setting-picker select{min-width:0;flex:1}
 .engine-choice-icon{display:block;flex:0 0 28px;width:28px;height:28px;border-radius:8px;background-color:var(--card-2);background-repeat:no-repeat;background-position:center;background-size:contain;border:1px solid var(--bd)}
 html[data-engine="stockfish"] .engine-choice-icon,html[data-engine="stockfish"] .eng-active-label::before{background-image:url("https://stockfishchess.org/images/logo/icon_512x512@2x.webp")}
 html[data-engine="lc0"] .engine-choice-icon,html[data-engine="lc0"] .eng-active-label::before{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Leela_Chess_Zero_logo.svg");background-color:#111;background-size:contain}
@@ -1048,7 +1021,7 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
     <div class="kcl-title">Knight<span>Core</span></div>
     <div class="kcl-sub" id="kclMsg">Waking up the engines…</div>
     <div class="kcl-bar"><i id="kclFill"></i></div>
-    <div class="kcl-ver">v1.2.3 · 100% free chess analysis</div>
+    <div class="kcl-ver">v1.3.1</div>
   </div>
 </div>
 <script>setTimeout(function(){var e=document.getElementById('kcLoader');if(e){e.classList.add('done');setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);},700);}},9000);</script>
@@ -1067,7 +1040,6 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
       <h1 class="brand-title">KnightCore</h1>
     </div>
     <div class="hdr-right">
-      <span class="free-badge">✓ 100% Free Chess Analysis</span>
       <button id="bLog" class="gear-btn" type="button" title="Update log" aria-label="Update log">📜</button>
       <button id="bGear" class="gear-btn" type="button" title="Settings" aria-label="Settings">⚙️</button>
     </div>
@@ -1075,7 +1047,6 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
 
   <div class="eng-status-bar">
     <span class="eng-active-label" id="eng">Engine · Ready</span>
-    <span id="engMeta">Free browser &amp; open-source analysis</span>
   </div>
 
   <div id="toast" role="status" aria-live="polite"></div>
@@ -1087,6 +1058,12 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
         <b id="logTitle" style="font-size:16px">📜 Update Log</b>
         <button id="bCloseLog" type="button" style="padding:4px 10px">✕</button>
       </div>
+      <div class="log-ver">v1.4.0 <span class="log-tag">NEW</span><span class="log-date">Dec 31, 2026 · Variants &amp; customization</span></div>
+      <ul class="log-list"><li>Added King of the Hill and Three-check local games, quick board and piece options, and a desktop chess dashboard with profile and achievement access.</li></ul>
+      <div class="log-ver">v1.3.1 <span class="log-date">Dec 29, 2026 · Board &amp; puzzles</span></div>
+      <ul class="log-list"><li>Added a roomier analysis layout, coordinates on both boards, and legal move guides in the daily puzzle. The Maia 3 model remains available for bot games.</li></ul>
+      <div class="log-ver">v1.3.0 <span class="log-tag">NEW</span><span class="log-date">Dec 28, 2026 · Matchmaking &amp; Maia 3</span></div>
+      <ul class="log-list"><li>A redesigned play screen, multiple clock presets, animated matchmaking, and Maia 3 / Stockfish bot games when no player is available.</li></ul>
       <div class="log-ver">v1.2.3 <span class="log-tag">NEW</span><span class="log-date">Dec 27, 2026 · Move Insights</span></div>
       <ul class="log-list"><li>Added a live move-classification breakdown with separate White and Black counts, plus analysis progress.</li></ul>
       <div class="log-ver">v1.2.1 <span class="log-tag">NEW</span><span class="log-date">Dec 26, 2026 · Controls</span></div>
@@ -1147,14 +1124,6 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
       </div>
       <div class="set-list">
         <div class="set-row">
-          <span style="font-size:14px">🧠 Engine Profile</span>
-          <div class="engine-setting-picker"><span class="engine-choice-icon" aria-hidden="true"></span><select id="sEngineSet">
-            <option value="stockfish" selected>Stockfish</option>
-            <option value="maia3">Maia 3 (Human Rating)</option>
-            <option value="lc0" disabled>Lc0 — unavailable (real engine not connected)</option>
-          </select></div>
-        </div>
-        <div class="set-row">
           <span style="font-size:14px">⚡ Engine Speed</span>
           <select id="sSpeedSet">
             <option value="fast">Fast</option>
@@ -1177,7 +1146,7 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
             <input type="text" id="txtCustomUrl" placeholder="https://.../stockfish.js or custom weights" style="flex:1;min-width:0;font-size:12px">
             <button id="bApplyUrl" type="button" style="font-size:12px">Apply</button>
           </div>
-          <div class="set-note" id="customUrlStatus">Optional custom engine worker or weights URL. Free built-in and open-source analysis always works out of the box.</div>
+          <div class="set-note" id="customUrlStatus">Optional custom engine worker or weights URL. Built-in and open-source analysis works out of the box.</div>
         </div>
         <div class="set-row">
           <span style="font-size:14px">🤖 Side Mode</span>
@@ -1203,9 +1172,25 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
           <span style="font-size:14px">⏱️ Chess Clock</span>
           <select id="sClock">
             <option value="0" selected>Off</option>
+            <option value="60">1 min Bullet</option>
             <option value="180">3 min Blitz</option>
             <option value="300">5 min Blitz</option>
-            <option value="600">10 min Rapid</option><option value="1800">30 min Classical</option><option value="86400">1 day Daily</option>
+            <option value="600">10 min Rapid</option>
+            <option value="900">15 min Rapid</option>
+            <option value="1800">30 min Classical</option>
+            <option value="86400">1 day Daily</option>
+          </select>
+        </div>
+        <div class="set-row">
+          <span style="font-size:14px">⏱️ Clock Increment</span>
+          <select id="sClockInc">
+            <option value="0" selected>0 seconds</option>
+            <option value="1">1 second</option>
+            <option value="2">2 seconds</option>
+            <option value="3">3 seconds</option>
+            <option value="5">5 seconds</option>
+            <option value="10">10 seconds</option>
+            <option value="15">15 seconds</option>
           </select>
         </div>
         <label class="chk-row"><span>🔊 Sound effects</span><input type="checkbox" id="cSfx" checked></label>
@@ -1214,8 +1199,8 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
         <div class="set-row">
           <span style="font-size:14px">🎨 Board colors</span>
           <select id="sBoard">
-            <option value="wood" selected>Wood</option>
-            <option value="green">Green</option>
+            <option value="wood">Wood</option>
+            <option value="green" selected>Green</option>
             <option value="slate">Slate</option>
           </select>
         </div>
@@ -1249,7 +1234,7 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
 
         <div class="lic-box">
           <b>Creator:</b> Made by <a class="dev-link" href="https://www.tiktok.com/@obsidryn9" target="_blank" rel="noopener noreferrer">obsidryn9 on TikTok</a>.<br>
-          <b>Lichess Open-Source Attribution:</b> KnightCore is 100% free chess analysis and play. Its open web-engine workflow and analysis tools draw inspiration from Lichess and the open-source chess community (such as Lichess open-source projects, Stockfish, Lc0, and Maia).
+          <b>Lichess Open-Source Attribution:</b> KnightCore's open web-engine workflow and analysis tools draw inspiration from Lichess and the open-source chess community (such as Lichess open-source projects, Stockfish, Lc0, and Maia).
         </div>
       </div>
     </div>
@@ -1331,10 +1316,12 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
     <button type="button" id="kcResign">Resign</button>
   </div>
 
-  <div class="mut" style="margin-top:4px">🟢 best moves &nbsp; 🔴 threat &nbsp; 🟣 hint &nbsp; 🟡 last move &nbsp; tap or drag a piece to move</div>
+  <div class="mut" id="boardGuide" style="margin-top:4px">🟢 best moves &nbsp; 🔴 threat &nbsp; 🟣 hint &nbsp; 🟡 last move &nbsp; tap or drag a piece to move
+    <span class="variant-status" id="variantStatus" role="status" aria-live="polite" hidden></span>
+  </div>
 
   <!-- Controls & FEN/PGN Import/Export -->
-  <div class="card">
+  <div class="card" id="controlsCard">
     <div class="row" style="justify-content:space-between">
       <div class="row">
         <button id="bNew" type="button" class="p">New</button>
@@ -1358,7 +1345,7 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
   </div>
 
   <!-- Engine Lines -->
-  <div class="card">
+  <div class="card" id="linesCard">
     <b>🎯 Engine lines</b>
     <div id="lines" class="mut" style="margin-top:4px">…</div>
     <div id="spec" style="margin-top:6px"></div>
@@ -1371,7 +1358,7 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
   </div>
 
   <!-- Move History -->
-  <div class="card">
+  <div class="card" id="movesCard">
     <b>📝 Moves</b> <span class="mut" id="revProg"></span>
     <div id="mvs" style="margin-top:6px" class="mut">Make a move or paste a FEN/PGN to start.</div>
   </div>
@@ -1383,7 +1370,6 @@ html[data-engine="maia"] .engine-choice-icon,html[data-engine="maia"] .eng-activ
 
   <footer class="dev-footer">
     <span>Made by <a class="dev-link" href="https://www.tiktok.com/@obsidryn9" target="_blank" rel="noopener noreferrer">obsidryn9 on TikTok</a></span>
-    <span class="mut">100% Free Chess Analysis</span>
   </footer>
 </div>
 
@@ -1405,8 +1391,23 @@ var online = false; // shared by engine and live-game code
   const NAME = { p: 'Pawn', n: 'Knight', b: 'Bishop', r: 'Rook', k: 'King', q: 'Queen' };
   const PVAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
   const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
-  const KC_VERSION = '1.2.3';
+  const KC_VERSION = '1.4.0';
   const SF_URL = 'engine/stockfish-19-lite-single.js';
+  let kcVariantId = 0;
+  let kcVariantChecks = { w: 0, b: 0 };
+  let kcVariantWinner = 0;
+
+  window.kcVariantRulesReady = fetch(new URL('assets/variant-rules.wasm', document.baseURI))
+    .then((response) => {
+      if (!response.ok) throw new Error(`Variant rules request failed (${response.status})`);
+      return response.arrayBuffer();
+    })
+    .then((bytes) => WebAssembly.instantiate(bytes, {}))
+    .then(({ instance }) => (window.kcVariantRules = instance.exports))
+    .catch((error) => {
+      console.warn('Rust variant rules are not available yet:', error);
+      return null;
+    });
 
   const LEVELS = {
     1: { name: 'Lvl 1 · Beginner (~800)', skill: 0, depth: 1, ms: 120, fbDepth: 1, jitter: 220 },
@@ -1419,11 +1420,73 @@ var online = false; // shared by engine and live-game code
   };
 
   const MAIA_PROFILES = {
-    1100: { elo: 1100, label: 'Maia 3 · 1100 Elo', temp: 0.72, blundBias: 0.17 },
-    1400: { elo: 1400, label: 'Maia 3 · 1400 Elo', temp: 0.52, blundBias: 0.09 },
-    1700: { elo: 1700, label: 'Maia 3 · 1700 Elo', temp: 0.35, blundBias: 0.04 },
-    1900: { elo: 1900, label: 'Maia 3 · 1900+ Elo', temp: 0.18, blundBias: 0.01 }
+    1100: { elo: 1100, label: 'Maia 3 · 1100 Elo', temp: 0.72 },
+    1400: { elo: 1400, label: 'Maia 3 · 1400 Elo', temp: 0.52 },
+    1700: { elo: 1700, label: 'Maia 3 · 1700 Elo', temp: 0.35 },
+    1900: { elo: 1900, label: 'Maia 3 · 1900+ Elo', temp: 0.18 }
   };
+
+  let maiaWorker = null;
+  let maiaRequestId = 0;
+  const maiaPending = new Map();
+
+  function getMaiaWorker() {
+    if (maiaWorker) return maiaWorker;
+    if (typeof Worker === 'undefined') throw new Error('Web Workers are unavailable');
+    maiaWorker = new Worker(new URL('engine/maia3-worker.js', location.href));
+    maiaWorker.onmessage = (event) => {
+      const message = event.data || {};
+      const pending = maiaPending.get(message.id);
+      if (!pending) return;
+      clearTimeout(pending.timer);
+      maiaPending.delete(message.id);
+      if (message.error) pending.reject(new Error(message.error));
+      else pending.resolve(message);
+    };
+    const failed = (event) => {
+      const error = new Error(event && event.message || 'Maia 3 worker failed');
+      for (const pending of maiaPending.values()) {
+        clearTimeout(pending.timer);
+        pending.reject(error);
+      }
+      maiaPending.clear();
+      try { maiaWorker.terminate(); } catch (_) {}
+      maiaWorker = null;
+    };
+    maiaWorker.onerror = failed;
+    maiaWorker.onmessageerror = failed;
+    return maiaWorker;
+  }
+
+  function runMaia3(fen, elo, temperature, multipv = 1) {
+    const c = createChess(fen);
+    const moves = c.moves({ verbose: true }).map((move) => move.from + move.to + (move.promotion || ''));
+    if (!moves.length) return Promise.resolve({ best: null, lines: [] });
+    const worker = getMaiaWorker();
+    const id = ++maiaRequestId;
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        maiaPending.delete(id);
+        reject(new Error('Maia 3 took too long to respond'));
+      }, 60000);
+      maiaPending.set(id, { resolve, reject, timer });
+      try {
+        worker.postMessage({
+          id,
+          fen,
+          turn: c.turn(),
+          moves,
+          elo,
+          temperature,
+          multipv
+        });
+      } catch (error) {
+        clearTimeout(timer);
+        maiaPending.delete(id);
+        reject(error);
+      }
+    });
+  }
 
   const CL = {
     book: ['Book', '▤', '#9b8060'],
@@ -1835,6 +1898,77 @@ var online = false; // shared by engine and live-game code
     return new FallbackChess(fen || START_FEN);
   }
 
+  const VARIANT_NAMES = { 0: 'Standard', 1: 'King of the Hill', 2: 'Three-check' };
+
+  function kingSquareIndex(position, color) {
+    const board = position.board();
+    for (let row = 0; row < 8; row++) for (let file = 0; file < 8; file++) {
+      const piece = board[row] && board[row][file];
+      if (piece && piece.type === 'k' && piece.color === color) return (7 - row) * 8 + file;
+    }
+    return 64;
+  }
+
+  function variantWinner(position, checks, rules = window.kcVariantRules) {
+    if (!kcVariantId) return 0;
+    if (rules && typeof rules.kc_variant_winner === 'function') {
+      return rules.kc_variant_winner(
+        kcVariantId,
+        kingSquareIndex(position, 'w'),
+        kingSquareIndex(position, 'b'),
+        checks.w,
+        checks.b
+      );
+    }
+    if (kcVariantId === 1) {
+      const center = new Set([27, 28, 35, 36]);
+      if (center.has(kingSquareIndex(position, 'w'))) return 1;
+      if (center.has(kingSquareIndex(position, 'b'))) return 2;
+    }
+    if (kcVariantId === 2) {
+      if (checks.w >= 3) return 1;
+      if (checks.b >= 3) return 2;
+    }
+    return 0;
+  }
+
+  async function rebuildVariantState() {
+    kcVariantChecks = { w: 0, b: 0 };
+    kcVariantWinner = 0;
+    if (!kcVariantId || !hist.length || viewIdx < 0) return;
+    let rules = window.kcVariantRules || null;
+    try { rules = await window.kcVariantRulesReady || rules; } catch (_) {}
+    const position = createChess(startFen);
+    for (const row of hist.slice(0, viewIdx + 1)) {
+      const move = position.move({ from: row.m.from, to: row.m.to, promotion: row.m.promotion });
+      if (!move) break;
+      if (kcVariantId === 2 && position.in_check()) kcVariantChecks[move.color]++;
+      kcVariantWinner = variantWinner(position, kcVariantChecks, rules);
+      if (kcVariantWinner) break;
+    }
+  }
+
+  function setVariant(id, restart = true) {
+    kcVariantId = Number(id) || 0;
+    if (!Object.prototype.hasOwnProperty.call(VARIANT_NAMES, kcVariantId)) kcVariantId = 0;
+    kcVariantChecks = { w: 0, b: 0 };
+    kcVariantWinner = 0;
+    try { localStorage.setItem('kc_variant', String(kcVariantId)); } catch (_) {}
+    const badge = document.getElementById('variantStatus');
+    if (badge) {
+      badge.hidden = !kcVariantId;
+      badge.textContent = kcVariantId ? `${VARIANT_NAMES[kcVariantId]} · local rules` : '';
+    }
+    if (restart) resetGame();
+  }
+
+  window.kcSetVariant = setVariant;
+  window.kcGetVariant = () => ({ id: kcVariantId, name: VARIANT_NAMES[kcVariantId], checks: { ...kcVariantChecks }, winner: kcVariantWinner });
+
+  // Shared with the account and profile scripts below so offline fallback
+  // positions use the same rule API as the main board.
+  window.kcCreateChess = createChess;
+
   /* Opening Book */
   const OPENINGS = [
     ["B00 · King's Pawn Game", ['e4']],
@@ -1957,6 +2091,7 @@ var online = false; // shared by engine and live-game code
   let A = {};
 let lastEv = { wpw: 50, sc: 0, txt: '+0.00' };
 function paintLive(fen, line, depth) {
+  if (document.body.classList.contains('kc-online')) return;
   const ac = activeChess();
   if (!line || depth < 8 || ac.fen() !== fen || ac.game_over() || clockFlagged || (viewIdx === hist.length - 1 && pgnResult)) return;
   const sc = fen.split(' ')[1] === 'w' ? line.sc : -line.sc;
@@ -1973,6 +2108,11 @@ function paintLive(fen, line, depth) {
   let clockTime = { w: 0, b: 0 };
   let clockTimer = null;
   let clockFlagged = null;
+  let clockIncrement = 0;
+  let clockRunning = false;
+  let clockLastTick = 0;
+  let clockSyncPly = -1;
+  let clockSyncAt = 0;
 
   const wp = (c) => 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * c)) - 1);
   const fmt = (s) => Math.abs(s) > 90000
@@ -2162,6 +2302,20 @@ function paintLive(fen, line, depth) {
 
   function runSF(fen, ms, pv, skill = 20, depth = 0) {
     return new Promise((res) => {
+      let settled = false;
+      let timer = null;
+      const finish = (lines, timedOut = false) => {
+        if (settled) return;
+        settled = true;
+        if (timer) clearTimeout(timer);
+        if (timedOut && eng.w) {
+          try { eng.w.terminate(); } catch (_) {}
+          eng.w = null;
+          eng.kind = 'fb';
+          updateEngineStatus();
+        }
+        res(lines);
+      };
       try {
         if (!eng.w || eng.kind !== 'sf') return res([]);
         const L = {};
@@ -2186,15 +2340,17 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
               if (!arr.length) arr.push({ sc: 0, pv: [bm] });
               else arr[0] = { sc: arr[0].sc, pv: [bm, ...arr[0].pv.slice(1)] };
             }
-            res(arr);
+            finish(arr);
           }
         };
+        eng.w.onerror = () => finish([], true);
+        timer = setTimeout(() => finish([], true), Math.max(10000, ms * 4 + 5000));
         if (eng._skill !== skill) { eng.w.postMessage('setoption name Skill Level value ' + skill); eng._skill = skill; }
         if (eng._pv !== pv) { eng.w.postMessage('setoption name MultiPV value ' + pv); eng._pv = pv; }
         eng.w.postMessage('position fen ' + fen);
         eng.w.postMessage(depth > 0 ? `go depth ${depth} movetime ${ms}` : `go movetime ${ms}`);
       } catch (_) {
-        res([]);
+        finish([]);
       }
     });
   }
@@ -2251,47 +2407,6 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
         r([]);
       }
     }, 10));
-  }
-
-  function chooseMaiaMove(fen, elo, lvl) {
-    const c = createChess(fen);
-    const leg = c.moves({ verbose: true });
-    if (!leg.length) return null;
-    const prof = MAIA_PROFILES[elo] || MAIA_PROFILES['1400'];
-    const strengthScale = Math.max(0.35, Math.min(1.35, (lvl.skill + 4) / 16));
-    const scored = leg.map((m) => {
-      const centerBonus = ['d4', 'e4', 'd5', 'e5', 'c4', 'f4', 'c5', 'f5'].includes(m.to) ? 16 : 0;
-      const devBonus = ((m.piece === 'n' || m.piece === 'b') && (m.from[1] === '1' || m.from[1] === '8')) ? 18 : 0;
-      const castleBonus = (m.flags && /[kq]/.test(m.flags)) ? 26 : 0;
-      const capBonus = m.captured ? (PVAL[m.captured] || 1) * 34 : 0;
-      c.move(m);
-      const tacticalSc = -nm(c, 1, -1e9, 1e9, 1);
-      const givesCheck = c.in_check() ? 14 : 0;
-      c.undo();
-      const raw = tacticalSc * Math.max(0.2, Math.min(1.6, (elo - 400) / 1400)) + centerBonus + devBonus + castleBonus + capBonus + givesCheck;
-      return { m, raw };
-    }).sort((a, b) => b.raw - a.raw);
-
-    if (Math.random() < prof.blundBias / strengthScale && scored.length > 3) {
-      const tail = scored.slice(Math.max(1, Math.floor(scored.length * 0.45)));
-      const pick = tail[Math.floor(Math.random() * tail.length)].m;
-      return pick.from + pick.to + (pick.promotion || '');
-    }
-
-    const topK = scored.slice(0, Math.min(6, scored.length));
-    const temp = Math.max(0.12, prof.temp / strengthScale);
-    const maxSc = topK[0].raw;
-    const weights = topK.map((item) => Math.exp(Math.max(-12, (item.raw - maxSc) / (45 * temp))));
-    const sumW = weights.reduce((a, b) => a + b, 0) || 1;
-    let r = Math.random() * sumW;
-    for (let i = 0; i < topK.length; i++) {
-      r -= weights[i];
-      if (r <= 0) {
-        const chosen = topK[i].m;
-        return chosen.from + chosen.to + (chosen.promotion || '');
-      }
-    }
-    return topK[0].m.from + topK[0].m.to + (topK[0].m.promotion || '');
   }
 
   const SPEEDS = {
@@ -2448,6 +2563,7 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
     dragFrom = null;
     promo = null;
     hintUci = null;
+    await rebuildVariantState();
     const ac = activeChess();
     if (!silent && idx >= 0) playMoveSfx(ac, hist[idx].m);
     render();
@@ -2461,11 +2577,21 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
   }
 
   async function play(o) {
+    if (busy || kcVariantWinner) return false;
+    if (kcVariantId && !window.kcVariantRules && window.kcVariantRulesReady) {
+      busy = true;
+      try { await window.kcVariantRulesReady; } catch (_) {}
+      busy = false;
+      if (kcVariantWinner) return false;
+    }
+    if (clockFlagged) return;
+    if (clockRunning) advanceClock(clockNow());
     if (clockFlagged) return;
     if (viewIdx !== hist.length - 1) {
       hist = hist.slice(0, viewIdx + 1);
       chess = createChess(viewIdx >= 0 ? hist[viewIdx].fa : startFen);
       pgnResult = null;
+      await rebuildVariantState();
     }
     busy = true;
     const my = gen;
@@ -2476,6 +2602,9 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
       render();
       return;
     }
+    if (clockRunning && clockIncrement > 0) clockTime[m.color] += clockIncrement;
+    clockLastTick = clockNow();
+    updateClocksUI();
     sel = null;
     dragFrom = null;
     promo = null;
@@ -2493,10 +2622,29 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
     });
     viewIdx = hist.length - 1;
     playMoveSfx(chess, m);
-    if (chess.in_checkmate()) toast(`🏆 Checkmate! ${m.color === 'w' ? 'White' : 'Black'} wins!`);
+    if (kcVariantId === 2 && chess.in_check()) kcVariantChecks[m.color]++;
+    kcVariantWinner = variantWinner(chess, kcVariantChecks);
+    if (kcVariantWinner) {
+      pgnResult = kcVariantWinner === 1 ? '1-0' : '0-1';
+      clockRunning = false;
+      if (window.kcClock && window.kcClock.stop) window.kcClock.stop();
+      toast(`🏆 ${VARIANT_NAMES[kcVariantId]} · ${kcVariantWinner === 1 ? 'White' : 'Black'} wins!`);
+    } else if (chess.in_checkmate()) toast(`🏆 Checkmate! ${m.color === 'w' ? 'White' : 'Black'} wins!`);
     else if (chess.in_stalemate()) toast('🤝 Stalemate! Draw');
     else if (chess.in_draw()) toast('🤝 Game drawn');
     render();
+    if (kcVariantWinner) {
+      busy = false;
+      render();
+      return true;
+    }
+    // Live games do not need engine work after each move. Keeping the turn
+    // transition synchronous avoids blocking input or clocks on analysis.
+    if (document.body.classList.contains('kc-match-active')) {
+      busy = false;
+      render();
+      return true;
+    }
     await ensure(chess.fen(), 900);
     if (my !== gen) return;
     classify(hist.length - 1);
@@ -2509,14 +2657,28 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
     // Live games are human-vs-human: suppress Stockfish/Maia/LC0 entirely.
     if (online || document.body.classList.contains('kc-match-active')) return;
     const engSide = getSideMode();
-    if (engSide === 'off' || busy || clockFlagged || viewIdx !== hist.length - 1 || chess.turn() !== engSide || chess.game_over()) return;
+    if (engSide === 'off' || busy || kcVariantWinner || clockFlagged || viewIdx !== hist.length - 1 || chess.turn() !== engSide || chess.game_over()) return;
     const my = gen;
     const lvl = getLevelCfg();
     const engineType = getEngineType();
     let u = null;
 
     if (engineType === 'maia3') {
-      u = chooseMaiaMove(chess.fen(), getMaiaProfile().elo, lvl);
+      const profile = getMaiaProfile();
+      try {
+        const choice = await runMaia3(chess.fen(), profile.elo, profile.temp, 1);
+        if (my !== gen) return;
+        u = choice && choice.best;
+      } catch (error) {
+        if (my !== gen) return;
+        const engineSelect = $('#sEngine');
+        if (engineSelect) engineSelect.value = 'stockfish';
+        updateEngineStatus();
+        toast('Maia 3 could not load. Continuing with Stockfish.');
+        const res = await run(chess.fen(), lvl.ms, 1, lvl.skill, lvl.depth, lvl.fbDepth, lvl.jitter);
+        if (my !== gen) return;
+        u = (res && res[0] && res[0].pv[0]) || null;
+      }
     } else if (engineType === 'lc0') {
       const lines = await runLc0(chess.fen(), 1, lvl);
       if (my !== gen) return;
@@ -2531,7 +2693,7 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
 
     if (!u) return;
     setTimeout(() => {
-      if (my === gen && !busy && getSideMode() === engSide && getEngineType() === engineType && chess.turn() === engSide && !chess.game_over()) {
+      if (my === gen && !busy && !kcVariantWinner && getSideMode() === engSide && getEngineType() === engineType && chess.turn() === engSide && !chess.game_over()) {
         play({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
       }
     }, 240);
@@ -2539,7 +2701,7 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
 
   function attemptMoveOrSelect(fromSq, toSq) {
     const ac = activeChess();
-    if (ac.game_over() || busy || clockFlagged) return false;
+    if (ac.game_over() || kcVariantWinner || busy || clockFlagged) return false;
     const engSide = getSideMode();
     if (engSide !== 'off' && ac.turn() === engSide) return false;
     if (fromSq && toSq && fromSq !== toSq) {
@@ -2564,7 +2726,7 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
   function onSq(sq) {
     if (busy || clockFlagged) return;
     const ac = activeChess();
-    if (ac.game_over()) return;
+    if (ac.game_over() || kcVariantWinner) return;
     const engSide = getSideMode();
     if (engSide !== 'off' && ac.turn() === engSide) return;
     if (sel) {
@@ -2589,26 +2751,109 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
     return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
   }
 
+  const clockNow = () => (window.performance && typeof performance.now === 'function') ? performance.now() : Date.now();
+
+  function advanceClock(now = clockNow()) {
+    if (!clockRunning || !clockBase) return;
+    if (!clockLastTick) { clockLastTick = now; return; }
+    const elapsed = Math.max(0, (now - clockLastTick) / 1000);
+    clockLastTick = now;
+    const side = chess.turn();
+    clockTime[side] = Math.max(0, clockTime[side] - elapsed);
+    if (clockTime[side] <= 0 && !clockFlagged) {
+      clockFlagged = side;
+      clockRunning = false;
+      SFX.play('win');
+      if (document.body.classList.contains('kc-match-active') && typeof window.kcHandleClockFlag === 'function') {
+        window.kcHandleClockFlag(side);
+      } else toast(`⏰ Time out! ${side === 'w' ? 'Black' : 'White'} wins on time!`);
+    }
+    updateClocksUI();
+  }
+
+  function startClock() {
+    if (!clockBase || clockFlagged || chess.game_over()) return;
+    if (!clockRunning) {
+      clockRunning = true;
+      clockLastTick = clockNow();
+    }
+    updateClocksUI();
+  }
+
+  function stopClock() {
+    advanceClock(clockNow());
+    clockRunning = false;
+    clockLastTick = clockNow();
+    updateClocksUI();
+  }
+
+  function clockSnapshot() {
+    advanceClock(clockNow());
+    const snapshot = {
+      w: clockTime.w,
+      b: clockTime.b,
+      turn: chess.turn(),
+      increment: clockIncrement,
+      running: clockRunning && !clockFlagged,
+      flagged: clockFlagged,
+      ply: hist.length,
+      syncAt: Date.now()
+    };
+    clockSyncPly = snapshot.ply;
+    clockSyncAt = snapshot.syncAt;
+    return snapshot;
+  }
+
+  function applyClockSnapshot(snapshot) {
+    if (!snapshot || !Number.isFinite(Number(snapshot.w)) || !Number.isFinite(Number(snapshot.b))) return;
+    const ply = Number(snapshot.ply) || 0;
+    const syncAt = Number(snapshot.syncAt) || Date.now();
+    if (ply !== hist.length || (snapshot.turn && snapshot.turn !== chess.turn())) return;
+    if (ply < clockSyncPly || (ply === clockSyncPly && syncAt < clockSyncAt)) return;
+    clockSyncPly = ply;
+    clockSyncAt = syncAt;
+    clockTime = { w: Math.max(0, Number(snapshot.w)), b: Math.max(0, Number(snapshot.b)) };
+    clockIncrement = Math.max(0, Number(snapshot.increment) || 0);
+    clockFlagged = snapshot.flagged === 'w' || snapshot.flagged === 'b' ? snapshot.flagged : null;
+    clockRunning = !!snapshot.running && clockBase > 0;
+    if (clockRunning && (snapshot.turn === 'w' || snapshot.turn === 'b')) {
+      const elapsed = Math.max(0, Math.min(clockBase, (Date.now() - syncAt) / 1000));
+      clockTime[snapshot.turn] = Math.max(0, clockTime[snapshot.turn] - elapsed);
+    }
+    clockLastTick = clockNow();
+    updateClocksUI();
+    if (clockFlagged && document.body.classList.contains('kc-match-active') && typeof window.kcHandleClockFlag === 'function') {
+      window.kcHandleClockFlag(clockFlagged);
+    }
+  }
+
+  window.kcClock = { start: startClock, stop: stopClock, snapshot: clockSnapshot, apply: applyClockSnapshot };
+
   function resetClock() {
     const clkSel = $('#sClock');
     clockBase = parseInt(clkSel ? clkSel.value : '0', 10) || 0;
     clockTime = { w: clockBase, b: clockBase };
     clockFlagged = null;
+    clockIncrement = parseFloat($('#sClockInc') && $('#sClockInc').value) || 0;
+    const onlineIncrement = $('#kcIncrement');
+    if (document.body.classList.contains('kc-online') && onlineIncrement) clockIncrement = parseFloat(onlineIncrement.value) || 0;
+    clockRunning = clockBase > 0 && !document.body.classList.contains('kc-online');
+    clockLastTick = clockNow();
+    clockSyncPly = -1;
+    clockSyncAt = 0;
     clearInterval(clockTimer);
     if (clockBase > 0) {
       clockTimer = setInterval(() => {
         try {
-          if (busy || viewIdx !== hist.length - 1 || chess.game_over() || clockFlagged || !hist.length) return;
-          const t = chess.turn();
-          clockTime[t] = Math.max(0, clockTime[t] - 0.25);
-          if (clockTime[t] <= 0) {
-            clockFlagged = t;
-            SFX.play('win');
-            toast(`⏰ Time out! ${t === 'w' ? 'Black' : 'White'} wins on time!`);
+          const now = clockNow();
+          const live = document.body.classList.contains('kc-match-active');
+          if ((!live && (busy || viewIdx !== hist.length - 1)) || chess.game_over() || clockFlagged || !clockRunning) {
+            clockLastTick = now;
+            return;
           }
-          updateClocksUI();
+          advanceClock(now);
         } catch (_) {}
-      }, 250);
+      }, 100);
     }
     updateClocksUI();
   }
@@ -2626,7 +2871,7 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
     const topSide = flip ? 'w' : 'b';
     const botSide = flip ? 'b' : 'w';
     const ac = activeChess();
-    const activeTurn = (!ac.game_over() && !clockFlagged && viewIdx === hist.length - 1) ? ac.turn() : null;
+    const activeTurn = (!ac.game_over() && !clockFlagged && clockRunning && viewIdx === hist.length - 1) ? ac.turn() : null;
     topC.textContent = fmtClock(clockTime[topSide]);
     botC.textContent = fmtClock(clockTime[botSide]);
     topC.className = 'clk' + (activeTurn === topSide ? ' act' : '') + (clockTime[topSide] <= 15 ? ' low' : '');
@@ -2668,13 +2913,15 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
     const engTag = getEngineType() === 'maia3' ? getMaiaProfile().label : (getEngineType() === 'lc0' ? 'Lc0' : `Stockfish (${getLevelCfg().name})`);
     const wName = engSide === 'w' ? engTag : 'White';
     const bName = engSide === 'b' ? engTag : 'Black';
-    const res = chess.in_checkmate() ? (chess.turn() === 'b' ? '1-0' : '0-1')
+    const res = kcVariantWinner ? (kcVariantWinner === 1 ? '1-0' : '0-1')
+      : chess.in_checkmate() ? (chess.turn() === 'b' ? '1-0' : '0-1')
       : (chess.game_over() ? '1/2-1/2' : (pgnResult || '*'));
     const lines = [
-      '[Event "KnightCore Free Chess Analysis"]',
+      '[Event "KnightCore Chess"]',
       `[Date "${new Date().toISOString().slice(0, 10).replace(/-/g, '.')}"]`,
       `[White "${wName}"]`,
       `[Black "${bName}"]`,
+      ...(kcVariantId ? [`[Variant "${VARIANT_NAMES[kcVariantId]}"]`] : []),
       `[Result "${res}"]`
     ];
     if (startFen !== START_FEN) lines.push('[SetUp "1"]', `[FEN "${startFen}"]`);
@@ -2703,6 +2950,8 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
         return;
       }
       const my = ++gen;
+      kcVariantChecks = { w: 0, b: 0 };
+      kcVariantWinner = 0;
       sel = null;
       dragFrom = null;
       promo = null;
@@ -2754,6 +3003,7 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
           });
         }
         viewIdx = hist.length - 1;
+        await rebuildVariantState();
         busy = true;
         SFX.play('start');
         toast(`📊 Reviewing ${hist.length} half-moves…`);
@@ -2823,6 +3073,13 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
       updateEngineStatus();
       const boardEl = $('#board');
       if (!boardEl) return;
+      const variantBadge = $('#variantStatus');
+      if (variantBadge) {
+        variantBadge.hidden = !kcVariantId;
+        variantBadge.textContent = kcVariantId === 2
+          ? `Three-check · White ${kcVariantChecks.w}/3 · Black ${kcVariantChecks.b}/3`
+          : (kcVariantId ? `${VARIANT_NAMES[kcVariantId]} · reach the center` : '');
+      }
       const ac = activeChess();
       const b = ac.board();
       const fen = ac.fen();
@@ -2868,8 +3125,10 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
       const topNameEl = $('#topName'), botNameEl = $('#botName');
       const topCapEl = $('#topCap'), botCapEl = $('#botCap');
       const topAdvEl = $('#topAdv'), botAdvEl = $('#botAdv');
-      if (topNameEl) topNameEl.textContent = topIsWhite ? wLabel : bLabel;
-      if (botNameEl) botNameEl.textContent = topIsWhite ? bLabel : wLabel;
+      if (!document.body.classList.contains('kc-online')) {
+        if (topNameEl) topNameEl.textContent = topIsWhite ? wLabel : bLabel;
+        if (botNameEl) botNameEl.textContent = topIsWhite ? bLabel : wLabel;
+      }
       if (topCapEl) topCapEl.innerHTML = renderCapturedPieces(topIsWhite ? mat.capByW : mat.capByB);
       if (botCapEl) botCapEl.innerHTML = renderCapturedPieces(topIsWhite ? mat.capByB : mat.capByW);
       const topDiff = topIsWhite ? mat.diff : -mat.diff;
@@ -2923,6 +3182,13 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
         txt = whiteWon ? '1-0' : '0-1';
         st = `⏰ Flagged! ${whiteWon ? '⚪ White' : '⚫ Black'} wins on time`;
         winMsg = `⏰ ${whiteWon ? 'White' : 'Black'} wins on time! (${txt})`;
+      } else if (kcVariantWinner) {
+        const whiteWon = kcVariantWinner === 1;
+        wpw = whiteWon ? 100 : 0;
+        scWhite = whiteWon ? 100000 : -100000;
+        txt = whiteWon ? '1-0' : '0-1';
+        st = `🏁 ${VARIANT_NAMES[kcVariantId]} · ${whiteWon ? '⚪ White' : '⚫ Black'} wins`;
+        winMsg = `🏆 ${whiteWon ? 'White' : 'Black'} wins by ${VARIANT_NAMES[kcVariantId]}! (${txt})`;
       } else if (ac.in_checkmate()) {
         const whiteWon = ac.turn() === 'b';
         wpw = whiteWon ? 100 : 0;
@@ -2940,7 +3206,7 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
         else if (pgnResult === '0-1') { wpw = 0; scWhite = -100000; txt = '0-1'; winMsg = '🏆 Black wins (0-1)'; }
         else if (pgnResult === '1/2-1/2') { wpw = 50; scWhite = 0; txt = '½-½'; winMsg = '🤝 Game drawn (½-½)'; }
       }
-      if (!ac.game_over() && !clockFlagged) {
+      if (!ac.game_over() && !kcVariantWinner && !clockFlagged) {
         if (a && a.lines[0]) {
           const sc = ac.turn() === 'w' ? a.lines[0].sc : -a.lines[0].sc;
           scWhite = sc;
@@ -3011,7 +3277,7 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
           }).join('') + thrLine;
         }
       } else {
-        const emptyTxt = busy ? '🤔 Engine calculating…' : (ac.game_over() ? 'Game over' : '—');
+        const emptyTxt = busy ? '🤔 Engine calculating…' : (ac.game_over() || kcVariantWinner ? 'Game over' : '—');
         if (topLinesEl) topLinesEl.innerHTML = `<span class="mut">${emptyTxt}</span>`;
         if (linesEl) linesEl.innerHTML = emptyTxt;
       }
@@ -3090,6 +3356,8 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
 lastEv = { wpw: 50, sc: 0, txt: '+0.00' };
     try {
       gen++;
+      kcVariantChecks = { w: 0, b: 0 };
+      kcVariantWinner = 0;
       startFen = START_FEN;
       chess = createChess(START_FEN);
       hist = [];
@@ -3108,6 +3376,11 @@ lastEv = { wpw: 50, sc: 0, txt: '+0.00' };
       resetClock();
       SFX.play('start');
       render();
+      if (document.body.classList.contains('kc-online')) {
+        busy = false;
+        render();
+        return;
+      }
       ensure(chess.fen()).then(() => {
         busy = false;
         render();
@@ -3126,9 +3399,8 @@ lastEv = { wpw: 50, sc: 0, txt: '+0.00' };
         val = 'stockfish';
         toast('Lc0 is temporarily unavailable: this site does not yet have a real Lc0 runtime.');
       }
-      const e1 = $('#sEngine'), e2 = $('#sEngineSet');
+      const e1 = $('#sEngine');
       if (e1) e1.value = val;
-      if (e2) e2.value = val;
       const maiaRow = $('#maiaRatingRow');
       if (maiaRow) maiaRow.style.display = val === 'maia3' ? 'flex' : 'none';
       updateEngineStatus();
@@ -3178,7 +3450,7 @@ lastEv = { wpw: 50, sc: 0, txt: '+0.00' };
       const boardEl = $('#board');
       if (boardEl) {
         let drag = null, noClick = false;
-const srcPc = () => drag && boardEl.querySelector(`[data-sq="${drag.from}"] .pc-svg`);
+const srcPc = () => drag && boardEl.querySelector(`[data-sq="${drag.from}"] .pc-svg, [data-sq="${drag.from}"] .pc-sprite`);
 const endDrag = () => {
   if (drag && drag.ghost) drag.ghost.remove();
   const s = srcPc(); if (s) s.style.opacity = '';
@@ -3187,17 +3459,16 @@ const endDrag = () => {
 boardEl.addEventListener('pointerdown', (e) => {
   if (drag) return;
   noClick = false;
-  if (promo || busy || clockFlagged || e.button > 0) return;
+  if (promo || busy || kcVariantWinner || clockFlagged || e.button > 0) return;
   const sqEl = e.target.closest('[data-sq]');
   if (!sqEl) return;
   const sq = sqEl.dataset.sq, ac = activeChess(), engSide = getSideMode();
-  if (ac.game_over() || (engSide !== 'off' && ac.turn() === engSide)) return;
+  if (ac.game_over() || kcVariantWinner || (engSide !== 'off' && ac.turn() === engSide)) return;
   const p = ac.get(sq);
   if (!p || p.color !== ac.turn()) return;
-  e.preventDefault();
-  noClick = true;
+  if (typeof window.kcCanDragPiece === 'function' && !window.kcCanDragPiece(p.color)) return;
   drag = { from: sq, id: e.pointerId, x: e.clientX, y: e.clientY, size: sqEl.offsetWidth, ghost: null };
-  boardEl.setPointerCapture(e.pointerId);
+  try { boardEl.setPointerCapture(e.pointerId); } catch (_) {}
   dragFrom = sel = sq;
   render();
 });
@@ -3206,6 +3477,7 @@ boardEl.addEventListener('pointermove', (e) => {
   if (!drag.ghost) {
     if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
     const s = srcPc(); if (!s) return;
+    noClick = true;
     drag.ghost = s.cloneNode(true);
     drag.ghost.style.cssText = `position:fixed;z-index:9999;pointer-events:none;opacity:1;width:${drag.size * 1.2}px;height:${drag.size * 1.2}px;transform:translate(-50%,-50%)`;
     document.body.appendChild(drag.ghost);
@@ -3218,12 +3490,18 @@ boardEl.addEventListener('pointerup', (e) => {
   if (!drag || e.pointerId !== drag.id) return;
   const from = drag.from, moved = !!drag.ghost;
   endDrag();
-  if (!moved) return;
+  if (!moved) {
+    onSq(from);
+    noClick = true;
+    setTimeout(() => { noClick = false; }, 0);
+    return;
+  }
   const t = document.elementFromPoint(e.clientX, e.clientY);
   const s = t && t.closest('[data-sq]');
   const to = s && s.dataset.sq;
   if (to && activeChess().moves({ square: from, verbose: true }).some((m) => m.to === to)) attemptMoveOrSelect(from, to);
   else render();
+  setTimeout(() => { noClick = false; }, 0);
 });
 boardEl.addEventListener('pointercancel', () => { endDrag(); noClick = false; });
 boardEl.addEventListener('lostpointercapture', (e) => { if (e.target === boardEl) endDrag(); });
@@ -3264,7 +3542,7 @@ const pr = e.target.closest('[data-pr]');
           try {
             if (busy) return;
             const ac = activeChess();
-            if (ac.game_over()) {
+            if (ac.game_over() || kcVariantWinner) {
               toast('Game is already over');
               return;
             }
@@ -3330,8 +3608,10 @@ const pr = e.target.closest('[data-pr]');
             pgnResult = null;
             sel = null;
             promo = null;
-            render();
-            if (engSide !== 'off' && chess.turn() === engSide) engineMove();
+            rebuildVariantState().then(() => {
+              render();
+              if (engSide !== 'off' && chess.turn() === engSide) engineMove();
+            });
           } catch (_) {}
         };
       }
@@ -3359,9 +3639,8 @@ const pr = e.target.closest('[data-pr]');
         };
       }
 
-      const sEngine = $('#sEngine'), sEngineSet = $('#sEngineSet');
+      const sEngine = $('#sEngine');
       if (sEngine) sEngine.onchange = (e) => syncEngine(e.target.value);
-      if (sEngineSet) sEngineSet.onchange = (e) => syncEngine(e.target.value);
 
       const sMaiaRating = $('#sMaiaRating');
       if (sMaiaRating) sMaiaRating.onchange = (e) => syncMaiaRating(e.target.value);
@@ -3406,6 +3685,8 @@ const pr = e.target.closest('[data-pr]');
           toast(sClock.value === '0' ? '⏱️ Clock turned off' : '⏱️ Clock ready');
         };
       }
+      const sClockInc = $('#sClockInc');
+      if (sClockInc) sClockInc.onchange = () => resetClock();
 
       const sSoundPack = $('#sSoundPack');
       if (sSoundPack) {
@@ -3428,8 +3709,16 @@ const pr = e.target.closest('[data-pr]');
 
       const sBoard = $('#sBoard');
       if (sBoard) {
+        try {
+          const savedBoard = localStorage.getItem('kc_board');
+          if (savedBoard && ['wood', 'green', 'slate'].includes(savedBoard)) sBoard.value = savedBoard;
+        } catch (_) {}
+        document.documentElement.setAttribute('data-board', sBoard.value);
+        const homeBoard = $('#kcHomeBoard');
+        if (homeBoard) homeBoard.value = sBoard.value;
         sBoard.onchange = (e) => {
           document.documentElement.setAttribute('data-board', e.target.value);
+          try { localStorage.setItem('kc_board', e.target.value); } catch (_) {}
         };
       }
 
@@ -3437,6 +3726,8 @@ const pr = e.target.closest('[data-pr]');
       if (sPieceStyle) {
         try { sPieceStyle.value = localStorage.getItem('kc_piece_style') || 'modern'; } catch (_) {}
         if (sPieceStyle.value === '2d' || !['modern', 'staunton', 'original'].includes(sPieceStyle.value)) sPieceStyle.value = 'modern';
+        const homePiece = $('#kcHomePiece');
+        if (homePiece) homePiece.value = sPieceStyle.value;
         document.documentElement.setAttribute('data-piece-style', sPieceStyle.value);
         sPieceStyle.onchange = (e) => {
           document.documentElement.setAttribute('data-piece-style', e.target.value);
@@ -3447,9 +3738,18 @@ const pr = e.target.closest('[data-pr]');
 
       const sTheme = $('#sTheme');
       if (sTheme) {
+        try {
+          const savedTheme = localStorage.getItem('kc_theme');
+          if (savedTheme && ['auto', 'light', 'dark'].includes(savedTheme)) sTheme.value = savedTheme;
+        } catch (_) {}
+        const homeTheme = $('#kcHomeTheme');
+        if (homeTheme) homeTheme.value = sTheme.value;
+        if (sTheme.value === 'auto') document.documentElement.removeAttribute('data-theme');
+        else document.documentElement.setAttribute('data-theme', sTheme.value);
         sTheme.onchange = (e) => {
           if (e.target.value === 'auto') document.documentElement.removeAttribute('data-theme');
           else document.documentElement.setAttribute('data-theme', e.target.value);
+          try { localStorage.setItem('kc_theme', e.target.value); } catch (_) {}
         };
       }
 
@@ -3517,6 +3817,10 @@ const pr = e.target.closest('[data-pr]');
   function initApp() {
     try {
       kcLoad(18, 'Setting up the board…');
+      // The CDN chess.js script is deferred in the document head. Recreate
+      // the initial position now that deferred scripts have loaded so the
+      // first game gets full SAN, PGN, and repetition support.
+      chess = createChess(startFen);
       buildBook();
       bindEvents();
       render();
@@ -3586,10 +3890,11 @@ const pr = e.target.closest('[data-pr]');
       '#kcHome span{padding:10px;font-weight:700;font-size:14px}',
       '#kcMenu{margin-bottom:8px}',
       'body.kc-online #moveInsights,body.kc-online .move-mark,body.kc-online .mv i,body.kc-online .mv .badge{display:none!important}',
+      'body.kc-online .eval-card,body.kc-online .bw .bar{display:none!important}',
       '.kc-live-actions{display:none}',
       'body.kc-online.kc-match-active{overflow:hidden;background:var(--bg)}',
       'body.kc-online.kc-match-active .app-shell{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;min-height:100dvh;overflow:hidden;display:flex;flex-direction:column;gap:0;padding:max(5px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));box-sizing:border-box}',
-      'body.kc-online.kc-match-active .hdr,body.kc-online.kc-match-active .eng-status-bar,body.kc-online.kc-match-active .quick-bar,body.kc-online.kc-match-active .eval-card,body.kc-online.kc-match-active #kcMenu,body.kc-online.kc-match-active #kcNetBox,body.kc-online.kc-match-active #kcBookBox,body.kc-online.kc-match-active .mut,body.kc-online.kc-match-active .bw .bar,body.kc-online.kc-match-active .app-shell>.card,body.kc-online.kc-match-active #moveInsights,body.kc-online.kc-match-active #kcLiveActions[hidden],body.kc-online.kc-match-active #kcBottomNav{display:none!important}',
+      'body.kc-online.kc-match-active .hdr,body.kc-online.kc-match-active .eng-status-bar,body.kc-online.kc-match-active .quick-bar,body.kc-online.kc-match-active .eval-card,body.kc-online.kc-match-active #kcMenu,body.kc-online.kc-match-active #kcNetBox,body.kc-online.kc-match-active #kcBookBox,body.kc-online.kc-match-active .mut,body.kc-online.kc-match-active .bw .bar,body.kc-online.kc-match-active .app-shell>.card,body.kc-online.kc-match-active #moveInsights,body.kc-online.kc-match-active #kcLiveActions,body.kc-online.kc-match-active #kcBottomNav{display:none!important}',
       'body.kc-online.kc-match-active .p-strip{flex:0 0 auto;margin:3px 0;padding:8px 10px;border-radius:9px;min-height:48px}',
       '.kc-player-avatar{width:34px;height:34px;flex:0 0 34px;border-radius:50%;object-fit:cover;background:var(--card-2);border:1px solid var(--border);display:none}',
       'body.kc-online.kc-match-active .kc-player-avatar{display:block}',
@@ -3601,12 +3906,10 @@ const pr = e.target.closest('[data-pr]');
       'body.kc-online.kc-match-active .clk{display:block!important;font-size:19px;padding:6px 12px;min-width:76px;text-align:center}',
       'body.kc-online.kc-match-active #topStrip,body.kc-online.kc-match-active #botStrip{display:flex!important;visibility:visible!important;opacity:1!important}',
       'body.kc-online.kc-match-active .bw{flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;margin:2px 0;overflow:hidden}',
-      'body.kc-online.kc-match-active .board-wrap{width:min(100vw,calc(100dvh - 180px));max-width:100%;max-height:100%;aspect-ratio:1/1;flex:0 1 auto;margin:auto}',
+      'body.kc-online.kc-match-active .board-wrap{width:min(100vw,calc(100dvh - 132px));max-width:100%;max-height:100%;aspect-ratio:1/1;flex:0 1 auto;margin:auto}',
       'body.kc-online.kc-match-active .board{width:100%;height:100%;min-height:0;max-height:100%;aspect-ratio:1/1;border-radius:4px}',
-      'body.kc-online.kc-match-active #kcLiveActions{display:flex;flex:0 0 auto;gap:10px;padding:7px 0 max(4px,env(safe-area-inset-bottom));}',
-      'body.kc-online.kc-match-active #kcLiveActions button{flex:1;min-height:44px;border-radius:9px;font-weight:750;font-size:14px}',
-      'body.kc-online.kc-match-active #kcDraw{background:var(--card-2)}',
-      'body.kc-online.kc-match-active #kcResign{background:#9f3030;color:#fff;border-color:#9f3030}'
+      'body.kc-online.kc-match-active .p-info{cursor:pointer;touch-action:manipulation}',
+      'body.kc-online.kc-match-active .p-info:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:8px}'
     ].join('');
     document.head.appendChild(css);
     const $id = (x) => document.getElementById(x);
@@ -3616,34 +3919,301 @@ const pr = e.target.closest('[data-pr]');
       '<div class=\"kcx\" id=\"kcBookBox\"><div id=\"kcBook\"></div></div>';
     const timePicker = document.createElement('label');
     timePicker.className = 'kc-time-picker';
-    timePicker.innerHTML = 'Time control <select id="kcTimeControl"><option value="300">Blitz · 5 min</option><option value="600" selected>Rapid · 10 min</option><option value="1800">Classical · 30 min</option><option value="86400">Daily · 1 day</option></select>';
+    timePicker.innerHTML = 'Time control <select id="kcTimeControl"><option value="60">Bullet · 1 min</option><option value="180">Blitz · 3 min</option><option value="300">Blitz · 5 min</option><option value="600" selected>Rapid · 10 min</option><option value="900">Rapid · 15 min</option><option value="1800">Classical · 30 min</option><option value="86400">Daily · 1 day</option></select>';
     box.querySelector('#kcNetBox').insertBefore(timePicker, box.querySelector('#kcNet'));
+    const incrementPicker = document.createElement('label');
+    incrementPicker.className = 'kc-time-picker';
+    incrementPicker.innerHTML = 'Increment <select id="kcIncrement"><option value="0" selected>0 sec</option><option value="1">1 sec</option><option value="2">2 sec</option><option value="3">3 sec</option><option value="5">5 sec</option><option value="10">10 sec</option><option value="15">15 sec</option></select>';
+    box.querySelector('#kcNetBox').insertBefore(incrementPicker, box.querySelector('#kcNet'));
     $id('botStrip').after(box); // outside the board row, so the board keeps its full width
     const menu = document.createElement('button');
-    menu.type = 'button'; menu.id = 'kcMenu'; menu.textContent = 'Menu';
+    menu.type = 'button'; menu.id = 'kcMenu'; menu.textContent = '← Back to lobby';
     $id('topStrip').before(menu);
 
     const home = document.createElement('nav');
     home.id = 'kcHome';
-    home.innerHTML = '<div><h1>KnightCore</h1>' + [
-      ['analysis', 'Analysis'], ['openings', 'Opening explorer'],
-      ['random', 'Online game without a friend'], ['friend', 'Online game with a friend']
-    ].map(([m, t]) => '<button type="button" data-m="' + m + '"><img src="assets/home-' + m + '.webp" alt=""><span>' + t + '</span></button>').join('') + '</div>';
+    home.setAttribute('aria-label', 'KnightCore home');
+    home.innerHTML = `<div class="kc-home-layout">
+      <header class="kc-home-head"><div><h1>KnightCore</h1><p>Find a game. Keep improving.</p></div><button type="button" class="kc-home-profile" id="kcHomeProfile">Profile <span>↗</span></button></header>
+      <nav class="kc-home-sidebar" aria-label="KnightCore sections">
+        <span class="kc-side-eyebrow">YOUR CHESS</span>
+        <button type="button" class="active" data-home-action="play">Play</button>
+        <button type="button" data-home-action="variants">Variants</button>
+        <button type="button" data-home-action="customize">Customize</button>
+        <button type="button" data-home-action="profile">Profile &amp; achievements</button>
+        <button type="button" data-home-action="leaderboard">Leaderboard</button>
+        <div class="kc-side-note"><strong>Keep improving</strong><small>Play, review, and make your next move better.</small></div>
+      </nav>
+      <section class="kc-home-hero">
+        <div class="kc-home-eyebrow"><i></i> PLAY CHESS</div>
+        <h2>Your next game<br>starts here.</h2>
+        <p>Match with a player, invite a friend, or take on Maia 3 and Stockfish.</p>
+        <div class="kc-home-actions">
+          <button type="button" class="kc-home-primary" data-m="random"><span>Find an opponent</span><b>↗</b></button>
+          <button type="button" class="kc-home-secondary" data-m="friend">Invite a friend <span>＋</span></button>
+          <button type="button" class="kc-home-secondary" data-m="bot">Play a bot <span>♟</span></button>
+        </div>
+      </section>
+      <section class="kc-home-panel kc-home-clocks" aria-label="Game settings">
+        <div class="kc-panel-head"><div><span class="kc-home-eyebrow">MATCH SETTINGS</span><h3>Choose your clock</h3></div><span class="kc-panel-icon">◷</span></div>
+        <div class="kc-clock-presets" aria-label="Quick clock presets">
+          <button type="button" data-clock="60" data-inc="0">1+0</button>
+          <button type="button" data-clock="180" data-inc="2">3+2</button>
+          <button type="button" data-clock="300" data-inc="0">5+0</button>
+          <button type="button" data-clock="600" data-inc="0">10+0</button>
+          <button type="button" data-clock="900" data-inc="10">15+10</button>
+          <button type="button" data-clock="1800" data-inc="0">30+0</button>
+        </div>
+        <div class="kc-clock-selects">
+          <label>Time<select id="kcHomeTimeControl"><option value="60">1 min · Bullet</option><option value="180">3 min · Blitz</option><option value="300">5 min · Blitz</option><option value="600" selected>10 min · Rapid</option><option value="900">15 min · Rapid</option><option value="1800">30 min · Classical</option><option value="86400">1 day · Daily</option></select></label>
+          <label>Increment<select id="kcHomeIncrement"><option value="0" selected>0 seconds</option><option value="1">1 second</option><option value="2">2 seconds</option><option value="3">3 seconds</option><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option></select></label>
+        </div>
+        <div class="kc-bot-settings"><label>Bot if matchmaking is quiet<select id="kcBotEngine"><option value="maia3" selected>Maia 3 · real neural model</option><option value="stockfish">Stockfish 19 Lite</option></select></label><label id="kcBotRatingWrap">Maia strength<select id="kcBotRating"><option value="1100">1100 Elo</option><option value="1400" selected>1400 Elo</option><option value="1700">1700 Elo</option><option value="1900">1900+ Elo</option></select></label></div>
+        <p class="kc-model-note">Maia 3 plays from its published human move prediction model. Stockfish is available as a separate engine.</p>
+      </section>
+      <section class="kc-home-modes" aria-label="Other chess modes">
+        <button type="button" data-m="analysis"><span class="kc-mode-glyph">⌕</span><span><b>Analysis board</b><small>Study any position</small></span><i>↗</i></button>
+        <button type="button" data-m="openings"><span class="kc-mode-glyph">▤</span><span><b>Opening library</b><small>Browse main lines</small></span><i>↗</i></button>
+      </section>
+      <section class="kc-home-panel kc-variant-panel" id="kcVariantPanel" aria-label="Choose a chess variant">
+        <div class="kc-panel-head"><div><span class="kc-home-eyebrow">NEW GAME TYPE</span><h3>Choose a variant</h3></div><span class="kc-panel-icon">♟</span></div>
+        <div class="kc-variant-list" role="group" aria-label="Chess variants">
+          <button type="button" data-variant="0" aria-pressed="true"><strong>Standard</strong><small>Classic chess rules</small></button>
+          <button type="button" data-variant="1" aria-pressed="false"><strong>King of the Hill</strong><small>Reach the four center squares</small></button>
+          <button type="button" data-variant="2" aria-pressed="false"><strong>Three-check</strong><small>Give check three times to win</small></button>
+        </div>
+        <p class="kc-model-note">Variants run locally with pass-and-play or your selected engine. Online matchmaking stays standard chess.</p>
+        <button type="button" class="kc-variant-start" data-m="variant">Start this variant <span>→</span></button>
+      </section>
+      <section class="kc-home-panel kc-customize-card" aria-label="Board customization">
+        <div class="kc-panel-head"><div><span class="kc-home-eyebrow">MAKE IT YOURS</span><h3>Board &amp; pieces</h3></div><span class="kc-panel-icon">◐</span></div>
+        <div class="kc-customize-fields">
+          <label>Board<select id="kcHomeBoard"><option value="wood">Wood</option><option value="green">Green</option><option value="slate">Slate</option></select></label>
+          <label>Pieces<select id="kcHomePiece"><option value="modern">Modern 2D</option><option value="staunton">Classic Staunton</option><option value="original">Original</option></select></label>
+          <label>Theme<select id="kcHomeTheme"><option value="auto">System</option><option value="dark">Dark</option><option value="light">Light</option></select></label>
+        </div>
+        <button type="button" class="kc-customize-more" data-home-action="customize">More game options <span>→</span></button>
+      </section>
+    </div>`;
     document.body.appendChild(home);
 
+    const queuePanel = document.createElement('section');
+    queuePanel.id = 'kcQueuePanel';
+    queuePanel.className = 'kc-queue-panel';
+    queuePanel.hidden = true;
+    queuePanel.setAttribute('role', 'status');
+    queuePanel.setAttribute('aria-live', 'polite');
+    queuePanel.innerHTML = '<div class="kc-queue-card"><div class="kc-queue-mark"><i></i><span>♞</span></div><div class="kc-queue-kicker">KNIGHTCORE MATCHMAKING</div><h2 id="kcQueueTitle">Looking for a player</h2><p id="kcQueueMessage">Finding someone for your clock.</p><div class="kc-queue-progress"><i></i></div><div class="kc-queue-meta"><span>Searching</span><b id="kcQueueTimer">00:00</b></div><div class="kc-queue-fallback">If no player joins, you’ll play <strong id="kcQueueBotName">Maia 3</strong>.</div><button type="button" id="kcCancelQueue">Cancel search</button></div>';
+    document.body.appendChild(queuePanel);
+
+    const AFK_IDLE_MS = 120000, HEARTBEAT_MS = 5000, DISCONNECT_GRACE_MS = 20000;
     let db = null, ch = null, lobby = null, mine = null, netFinished = false, opponentSeen = false, queue = Promise.resolve(), seen = '';
-    let savedClockSetting = null;
+    let savedClockSetting = null, savedIncrementSetting = null, disconnectTimer = null, matchFallbackTimer = null, queueElapsedTimer = null;
+    let queueStartedAt = 0, botMatch = null, botMovePending = false;
+    let roomReconnect = null, roomReconnectTimer = null, roomAttempt = 0, channelReady = false;
+    let heartbeatTimer = null, heartbeatFailures = 0;
+    let opponentLastSeenAt = 0, opponentIdleMs = 0, lastLocalActivityAt = Date.now(), finalOutcome = null;
+    let lobbyWanted = false, lobbyRetryTimer = null, lobbyAttempt = 0, lobbyConnect = null;
     const sans = () => hist.map((h) => h.m.san);
     let gameRoom = '';
-    setInterval(() => { if (online && mine && hist.length && window.kcSaveGame) window.kcSaveGame(gameRoom, mine, sans(), window.kcOpp); }, 3000);
-    const getDb = () => db || (db = window.supabase.createClient('https://nkimirilrkskldqhwfgg.supabase.co', 'sb_publishable_y0nvmmJrBBbB4hPrToVCJA_uFenfxZM'));
+    setInterval(() => { if (online && !netFinished && mine && hist.length && window.kcSaveGame) window.kcSaveGame(gameRoom, mine, sans(), window.kcOpp); }, 3000);
+    const getDb = () => {
+      if (db) return db;
+      if (window.kcRealtimeDb) return (db = window.kcRealtimeDb);
+      if (!window.supabase) throw new Error('Supabase client did not load');
+      db = window.supabase.createClient('https://nkimirilrkskldqhwfgg.supabase.co', 'sb_publishable_y0nvmmJrBBbB4hPrToVCJA_uFenfxZM', {
+        realtime: { heartbeatIntervalMs: 15000, params: { eventsPerSecond: 20 } }
+      });
+      window.kcRealtimeDb = db;
+      return db;
+    };
+    window.kcGetRealtimeDb = getDb;
     const status = (t) => { $id('kcNet').textContent = t; };
+    function stopHeartbeat() {
+      if (heartbeatTimer) { clearInterval(heartbeatTimer); heartbeatTimer = null; }
+    }
+    function sendHeartbeat() {
+      if (!online || botMatch || netFinished || !ch || !channelReady) return;
+      const channel = ch;
+      const payload = { at: Date.now(), idle: Math.max(0, Date.now() - lastLocalActivityAt), uid: window.kcUid || null };
+      Promise.resolve().then(() => channel.send({ type: 'broadcast', event: 'heartbeat', payload })).catch(() => {
+        heartbeatFailures++;
+        if (heartbeatFailures >= 2) { heartbeatFailures = 0; scheduleRoomReconnect(); }
+      });
+    }
+    function startHeartbeat() {
+      stopHeartbeat();
+      heartbeatFailures = 0;
+      if (!online || botMatch || netFinished) return;
+      sendHeartbeat();
+      heartbeatTimer = setInterval(sendHeartbeat, HEARTBEAT_MS);
+    }
+    function resendOutcome() {
+      if (!online || botMatch || !ch || !finalOutcome) return;
+      const channel = ch;
+      try {
+        const pending = channel.send({ type: 'broadcast', event: 'action', payload: { type: 'result', result: finalOutcome.result, reason: finalOutcome.reason || null } });
+        if (pending && pending.catch) pending.catch(() => {});
+      } catch (_) {}
+    }
+    function scheduleRoomReconnect() {
+      if (roomReconnectTimer || !roomReconnect || !online || botMatch || netFinished) return;
+      const wait = Math.min(10000, 800 * Math.pow(2, Math.min(roomAttempt++, 4)));
+      roomReconnectTimer = setTimeout(() => {
+        roomReconnectTimer = null;
+        if (roomReconnect && online && !botMatch && !netFinished) {
+          try { roomReconnect(); } catch (err) { console.warn('KnightCore realtime reconnect:', err); scheduleRoomReconnect(); }
+        }
+      }, wait);
+    }
+    function stopLobbySearch() {
+      lobbyWanted = false;
+      lobbyConnect = null;
+      if (lobbyRetryTimer) { clearTimeout(lobbyRetryTimer); lobbyRetryTimer = null; }
+      if (lobby) { const old = lobby; lobby = null; if (db) { try { db.removeChannel(old); } catch (_) {} } }
+    }
+    const markActivity = () => { if (online && !botMatch && !netFinished) lastLocalActivityAt = Date.now(); };
+    ['pointerdown', 'touchstart', 'touchmove', 'keydown', 'mousemove', 'wheel'].forEach((eventName) => {
+      window.addEventListener(eventName, markActivity, { passive: true });
+    });
+    setInterval(() => {
+      if (!online || botMatch || netFinished || !mine || !opponentSeen) return;
+      const now = Date.now();
+      if (now - lastLocalActivityAt >= AFK_IDLE_MS) { abandonSelf('inactive'); return; }
+      if (opponentLastSeenAt && now - opponentLastSeenAt >= AFK_IDLE_MS) { finishOpponentLeft(mine === 'w' ? 'b' : 'w', 'inactive'); return; }
+      if (opponentLastSeenAt && opponentIdleMs + (now - opponentLastSeenAt) >= AFK_IDLE_MS) finishOpponentLeft(mine === 'w' ? 'b' : 'w', 'inactive');
+    }, 1000);
+    window.addEventListener('online', () => {
+      if (!online || botMatch || netFinished) return;
+      if (!channelReady) scheduleRoomReconnect(); else sendHeartbeat();
+    });
+    window.addEventListener('offline', () => {
+      if (online && !botMatch && !netFinished) status('Network offline. Waiting to reconnect…');
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && online && !botMatch && !netFinished) {
+        if (!channelReady) scheduleRoomReconnect(); else sendHeartbeat();
+      }
+    });
     const hidden = (on) => {
       document.body.classList.toggle('kc-online', on);
       if (!on) document.body.classList.remove('kc-match-active');
       ['bNew', 'bUndo', 'bHint', 'bImp'].forEach((x) => { if ($id(x)) $id(x).style.display = on ? 'none' : ''; });
       ['lines', 'sum'].forEach((x) => { const c = $id(x) && $id(x).closest('.card'); if (c) c.style.display = on ? 'none' : ''; });
     };
+
+    function syncClockPreset() {
+      const time = $id('kcHomeTimeControl')?.value || '600';
+      const increment = $id('kcHomeIncrement')?.value || '0';
+      home.querySelectorAll('[data-clock]').forEach((button) => {
+        const active = button.dataset.clock === time && button.dataset.inc === increment;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+    function setClockSelection(time, increment, save = true) {
+      const homeTime = $id('kcHomeTimeControl'), homeIncrement = $id('kcHomeIncrement');
+      const networkTime = $id('kcTimeControl'), networkIncrement = $id('kcIncrement');
+      const localTime = $id('sClock'), localIncrement = $id('sClockInc');
+      if (homeTime) homeTime.value = String(time);
+      if (homeIncrement) homeIncrement.value = String(increment);
+      if (networkTime) networkTime.value = String(time);
+      if (networkIncrement) networkIncrement.value = String(increment);
+      if (localTime) localTime.value = String(time);
+      if (localIncrement) localIncrement.value = String(increment);
+      syncClockPreset();
+      if (save) {
+        try { localStorage.setItem('kc_match_time', String(time)); localStorage.setItem('kc_match_increment', String(increment)); } catch (_) {}
+      }
+    }
+    try {
+      const savedTime = localStorage.getItem('kc_match_time');
+      const savedIncrement = localStorage.getItem('kc_match_increment');
+      if (savedTime && [...$id('kcHomeTimeControl').options].some((option) => option.value === savedTime)) {
+        setClockSelection(savedTime, savedIncrement || '0', false);
+      }
+    } catch (_) {}
+    home.querySelectorAll('[data-clock]').forEach((button) => {
+      button.addEventListener('click', () => setClockSelection(button.dataset.clock, button.dataset.inc));
+    });
+    ['kcHomeTimeControl', 'kcHomeIncrement'].forEach((id) => {
+      const select = $id(id);
+      if (select) select.addEventListener('change', () => setClockSelection($id('kcHomeTimeControl').value, $id('kcHomeIncrement').value));
+    });
+    [$id('sClock'), $id('sClockInc')].forEach((select) => {
+      if (select) select.addEventListener('change', () => setClockSelection($id('sClock').value, $id('sClockInc').value));
+    });
+    let selectedVariant = 0;
+    try { selectedVariant = Number(localStorage.getItem('kc_variant')) || 0; } catch (_) {}
+    home.querySelectorAll('[data-variant]').forEach((button) => {
+      const selected = Number(button.dataset.variant) === selectedVariant;
+      button.classList.toggle('active', selected);
+      button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      button.addEventListener('click', () => {
+        selectedVariant = Number(button.dataset.variant) || 0;
+        home.querySelectorAll('[data-variant]').forEach((choice) => {
+          const active = choice === button;
+          choice.classList.toggle('active', active);
+          choice.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        try { localStorage.setItem('kc_variant', String(selectedVariant)); } catch (_) {}
+      });
+    });
+    const customizePairs = [['kcHomeBoard', 'sBoard'], ['kcHomePiece', 'sPieceStyle'], ['kcHomeTheme', 'sTheme']];
+    customizePairs.forEach(([homeId, settingId]) => {
+      const homeSelect = $id(homeId), setting = $id(settingId);
+      if (!homeSelect || !setting) return;
+      homeSelect.value = setting.value;
+      homeSelect.addEventListener('change', () => {
+        setting.value = homeSelect.value;
+        setting.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+    });
+    const botEnginePicker = $id('kcBotEngine');
+    const syncBotLabels = () => {
+      const isMaia = !botEnginePicker || botEnginePicker.value === 'maia3';
+      const label = isMaia ? 'Maia 3' : 'Stockfish 19 Lite';
+      $id('kcQueueBotName').textContent = label;
+      $id('kcBotRatingWrap').style.display = isMaia ? '' : 'none';
+    };
+    if (botEnginePicker) botEnginePicker.addEventListener('change', syncBotLabels);
+    const botRatingPicker = $id('kcBotRating');
+    if (botRatingPicker) botRatingPicker.addEventListener('change', () => {
+      const select = $id('sMaiaRating');
+      if (select) select.value = botRatingPicker.value;
+      syncMaiaRating(botRatingPicker.value);
+    });
+    const settingsRatingPicker = $id('sMaiaRating');
+    if (settingsRatingPicker) settingsRatingPicker.addEventListener('change', () => {
+      if (botRatingPicker) botRatingPicker.value = settingsRatingPicker.value;
+    });
+    syncBotLabels();
+    $id('kcHomeProfile').addEventListener('click', () => {
+      if (window.kcUid && window.kcProfile) window.kcProfile(window.kcUid);
+      else if ($id('kcAcc')) $id('kcAcc').style.display = 'flex';
+    });
+    function hideQueue() {
+      queuePanel.hidden = true;
+      if (queueElapsedTimer) { clearInterval(queueElapsedTimer); queueElapsedTimer = null; }
+      if (matchFallbackTimer) { clearTimeout(matchFallbackTimer); matchFallbackTimer = null; }
+    }
+    function showQueue() {
+      queueStartedAt = Date.now();
+      queuePanel.hidden = false;
+      $id('kcQueueTitle').textContent = 'Looking for a player';
+      $id('kcQueueMessage').textContent = 'Finding someone for your clock.';
+      const tick = () => {
+        const elapsed = Math.floor((Date.now() - queueStartedAt) / 1000);
+        $id('kcQueueTimer').textContent = String(Math.floor(elapsed / 60)).padStart(2, '0') + ':' + String(elapsed % 60).padStart(2, '0');
+      };
+      tick();
+      if (queueElapsedTimer) clearInterval(queueElapsedTimer);
+      queueElapsedTimer = setInterval(tick, 1000);
+    }
+    $id('kcCancelQueue').addEventListener('click', () => {
+      leave();
+      home.style.display = '';
+    });
 
     let selectedOpening = 0, activeFamily = 'All', explorerQuery = '';
     const familyOf = (name) => {
@@ -3700,9 +4270,14 @@ const pr = e.target.closest('[data-pr]');
       if (netFinished) return true;
       if (!online) return false;
       if (!mine) { status('Connecting to your opponent…'); return true; }
+      if (!opponentSeen) { status('Waiting for your opponent to connect…'); return true; }
       const turn = activeChess().turn();
       if (turn !== mine) { status('Waiting for ' + (turn === 'w' ? 'White' : 'Black') + ' to move.'); return true; }
       return false;
+    };
+    window.kcCanDragPiece = (color) => {
+      if (!online) return true;
+      return !blocked() && color === mine && activeChess().turn() === mine;
     };
     const baseSq = onSq, baseTry = attemptMoveOrSelect, basePlay = play;
     onSq = function (sq) { if (!blocked()) return baseSq(sq); };
@@ -3717,16 +4292,109 @@ const pr = e.target.closest('[data-pr]');
       }
       return baseTry(a, b);
     };
-    const send = () => ch && ch.send({ type: 'broadcast', event: 'state', payload: { sans: sans() } });
+    const broadcast = (event, payload) => {
+      if (!ch) return Promise.resolve(false);
+      return Promise.resolve(ch.send({ type: 'broadcast', event, payload }))
+        .then(() => true)
+        .catch((err) => {
+          console.warn('KnightCore realtime broadcast:', err);
+          if (online && !netFinished) status('Realtime connection interrupted. Trying to reconnect…');
+          return false;
+        });
+    };
+    const send = () => broadcast('state', { sans: sans(), clock: window.kcClock.snapshot() });
+    const resultForCurrentPosition = () => {
+      if (chess.in_checkmate()) return chess.turn() === 'w' ? '0-1' : '1-0';
+      return chess.in_draw() || chess.in_stalemate() ? '1/2-1/2' : '*';
+    };
+    function finishLiveGame(message, result, notify = true, reason = null) {
+      if (!online || netFinished) return;
+      netFinished = true;
+      if (disconnectTimer) { clearTimeout(disconnectTimer); disconnectTimer = null; }
+      if (roomReconnectTimer) { clearTimeout(roomReconnectTimer); roomReconnectTimer = null; }
+      stopHeartbeat();
+      window.kcClock.stop();
+      if (result && !botMatch) finalOutcome = { result, reason: reason || null };
+      const draw = $id('kcDraw'), resign = $id('kcResign');
+      if (draw) draw.disabled = true;
+      if (resign) resign.disabled = true;
+      status(message);
+      const banner = $id('winBan');
+      if (banner) banner.textContent = message;
+      if (notify) toast(message);
+      if (result && !botMatch) resendOutcome();
+      if (result && window.kcSettleRatedGame) {
+        Promise.resolve(window.kcSettleRatedGame(gameRoom, mine, sans(), window.kcOpp, result))
+          .catch((err) => console.warn('KnightCore game settlement:', err));
+      }
+      render();
+    }
+    async function playBotTurn() {
+      if (!botMatch || botMovePending || netFinished || !online || chess.turn() === mine || chess.game_over() || clockFlagged) return;
+      botMovePending = true;
+      const my = gen, fen = chess.fen(), level = getLevelCfg();
+      let uci = null;
+      try {
+        if (botMatch.engine === 'maia3') {
+          const profile = MAIA_PROFILES[botMatch.elo] || MAIA_PROFILES[1400];
+          const response = await runMaia3(fen, profile.elo, profile.temp, 1);
+          uci = response && response.best;
+        } else {
+          const lines = await run(fen, level.ms, 1, level.skill, level.depth, level.fbDepth, level.jitter);
+          uci = lines && lines[0] && lines[0].pv[0];
+        }
+      } catch (error) {
+        if (botMatch && botMatch.engine === 'maia3') {
+          botMatch.engine = 'stockfish';
+          botMatch.name = 'Stockfish 19 Lite';
+          const name = $('#topName'); if (name) name.textContent = botMatch.name;
+          const engineSelect = $('#sEngine'); if (engineSelect) engineSelect.value = 'stockfish';
+          updateEngineStatus();
+          toast('Maia 3 could not load. This game is switching to Stockfish.');
+          try {
+            const lines = await run(fen, level.ms, 1, level.skill, level.depth, level.fbDepth, level.jitter);
+            uci = lines && lines[0] && lines[0].pv[0];
+          } catch (_) {}
+        }
+      }
+      if (my !== gen || !botMatch || netFinished) { botMovePending = false; return; }
+      const legal = createChess(fen).moves({ verbose: true });
+      if (!uci || !legal.some((move) => uci === move.from + move.to + (move.promotion || ''))) {
+        const fallback = await runFB(fen, 1, level.fbDepth || 2, level.jitter || 0);
+        uci = fallback && fallback[0] && fallback[0].pv[0];
+      }
+      if (!uci) { botMovePending = false; status('The bot could not find a legal move.'); return; }
+      const before = hist.length;
+      await basePlay({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
+      botMovePending = false;
+      if (hist.length !== before + 1) return;
+      const result = resultForCurrentPosition();
+      if (result !== '*') finishLiveGame(result === '1/2-1/2' ? 'Game drawn.' : 'Checkmate — game over.', result);
+      else status('Your move');
+      send();
+    }
+    window.kcHandleClockFlag = (side) => {
+      if (!online || netFinished) return;
+      const result = chess.insufficient_material() ? '1/2-1/2' : (side === 'w' ? '0-1' : '1-0');
+      broadcast('action', { type: 'flag', color: side, result });
+      finishLiveGame(result === '1/2-1/2' ? 'Draw — insufficient material to win on time.' : `${side === 'w' ? 'White' : 'Black'} ran out of time.`, result);
+    };
     play = function (o) {
       if (netFinished) return false;
       if (online && viewIdx !== hist.length - 1) { jumpTo(hist.length - 1); return; }
       const before = hist.length, p = basePlay(o);
-      if (online && hist.length > before) send();
+      if (online && hist.length > before) {
+        lastLocalActivityAt = Date.now();
+        const result = resultForCurrentPosition();
+        if (result !== '*') finishLiveGame(result === '1/2-1/2' ? 'Game drawn.' : 'Checkmate — game over.', result, false);
+        send();
+        if (botMatch && result === '*') setTimeout(playBotTurn, 220);
+      }
       return p;
     };
-    function receive(list) {
+    function receive(payload) {
       queue = queue.then(async () => {
+        const list = Array.isArray(payload) ? payload : payload && payload.sans;
         if (!Array.isArray(list) || !online || netFinished) return;
         const local = sans();
         const common = Math.min(local.length, list.length);
@@ -3735,15 +4403,31 @@ const pr = e.target.closest('[data-pr]');
           // Histories diverged: ask the peer to resend its complete move list
           // after our next state update instead of silently freezing input.
           status('Synchronizing game moves…');
-          ch && ch.send({ type: 'broadcast', event: 'sync-request', payload: { plies: local.length } });
+          broadcast('sync-request', { plies: local.length });
           return;
         }
         if (list.length < local.length) { send(); return; }
         for (const san of list.slice(local.length)) {
+          if (local.length > 0 && chess.turn() === mine) {
+            status('Rejected an out-of-turn move from the other player.');
+            broadcast('sync-request', { plies: hist.length });
+            return;
+          }
           viewIdx = hist.length - 1;
+          const before = hist.length;
           await basePlay(san);
+          if (hist.length !== before + 1) {
+            status('Could not apply the latest game state.');
+            broadcast('sync-request', { plies: hist.length });
+            return;
+          }
         }
-        status('Your move' === (activeChess().turn() === mine ? 'Your move' : '') ? 'Your move' : 'Waiting for opponent…');
+        if (payload && !Array.isArray(payload) && payload.clock && Number(payload.clock.ply) === hist.length) {
+          window.kcClock.apply(payload.clock);
+        }
+        const result = resultForCurrentPosition();
+        if (result !== '*') finishLiveGame(result === '1/2-1/2' ? 'Game drawn.' : 'Checkmate — game over.', result);
+        if (!netFinished) status(activeChess().turn() === mine ? 'Your move' : 'Waiting for opponent…');
       }).catch((err) => { console.warn('KnightCore online sync:', err); status('Move sync failed. Reconnecting…'); });
     }
 
@@ -3751,33 +4435,90 @@ const pr = e.target.closest('[data-pr]');
       // Disable presence callbacks before intentionally removing our own channel.
       const wasOnline = online;
       online = false;
-      if (ch) db.removeChannel(ch);
-      if (lobby) db.removeChannel(lobby);
-      ch = lobby = mine = null;
+      botMatch = null;
+      window.kcBotMatch = null;
+      botMovePending = false;
+      hideQueue();
+      stopLobbySearch();
+      stopHeartbeat();
+      if (disconnectTimer) { clearTimeout(disconnectTimer); disconnectTimer = null; }
+      if (roomReconnectTimer) { clearTimeout(roomReconnectTimer); roomReconnectTimer = null; }
+      roomReconnect = null; channelReady = false; roomAttempt = 0; heartbeatFailures = 0;
+      if (ch) { const old = ch; ch = null; if (db) { try { db.removeChannel(old); } catch (_) {} } }
+      lobby = null;
+      mine = null;
       netFinished = false; opponentSeen = false;
+      finalOutcome = null; opponentLastSeenAt = 0; opponentIdleMs = 0; lastLocalActivityAt = Date.now();
+      window.kcOpp = null;
       hidden(false);
       if (savedClockSetting !== null) { const clockSelect = $id('sClock'); if (clockSelect) clockSelect.value = savedClockSetting; savedClockSetting = null; }
-      if (wasOnline) { resetGame(); resetClock(); }
+      if (savedIncrementSetting !== null) { const incSelect = $id('sClockInc'); if (incSelect) incSelect.value = savedIncrementSetting; savedIncrementSetting = null; }
+      if ($id('kcTimeControl')) $id('kcTimeControl').disabled = false;
+      if ($id('kcIncrement')) $id('kcIncrement').disabled = false;
+      if (wasOnline) { window.kcClock.stop(); resetGame(); resetClock(); }
     }
 
-    function finishOpponentLeft(leftColor) {
+    function finishOpponentLeft(leftColor, reason = 'disconnect') {
       if (!online || netFinished || leftColor === mine) return;
-      const plies = sans().length;
-      const opponentMoves = leftColor === 'w' ? Math.ceil(plies / 2) : Math.floor(plies / 2);
-      netFinished = true;
-      const banner = $id('winBan');
-      if (opponentMoves === 0) {
-        status('Game aborted — your opponent left before making a move.');
-        if (banner) banner.textContent = 'Game aborted';
-      } else {
-        status('Opponent resigned — you win.');
-        if (banner) banner.textContent = 'You win — opponent resigned';
-        if (window.kcSettleRatedGame) window.kcSettleRatedGame(gameRoom,mine,sans(),window.kcOpp,mine==='w'?'1-0':'0-1');
-      }
-      render();
+      const result = mine === 'w' ? '1-0' : '0-1';
+      const message = reason === 'inactive'
+        ? 'Opponent was inactive for 2 minutes — game abandoned. You win.'
+        : 'Opponent disconnected — game abandoned. You win.';
+      finishLiveGame(message, result, true, reason);
     }
 
-    function join(room, color, sharedTime) {
+    function abandonSelf(reason = 'inactive') {
+      if (!online || netFinished || botMatch || !mine) return;
+      const result = mine === 'w' ? '0-1' : '1-0';
+      broadcast('action', { type: 'abandon', color: mine, reason });
+      finishLiveGame(reason === 'inactive'
+        ? 'You were inactive for 2 minutes — game abandoned. You lose Elo.'
+        : 'You disconnected — game abandoned. You lose Elo.', result, true, reason);
+    }
+
+    async function restoreSavedGame(room) {
+      try {
+        if (hist.length) return null;
+        if (window.kcAuthReady) await window.kcAuthReady;
+        const accountDb = window.kcAccountDb || window.kcDb;
+        if (!window.kcUid || !accountDb) return null;
+        const result = await accountDb.from('games').select('moves,result').eq('room', room);
+        if (result.error || !Array.isArray(result.data) || !result.data.length) return null;
+        const rows = result.data.map((row) => ({ ...row, sans: String(row.moves || '').split(' ').filter(Boolean) }))
+          .sort((a, b) => b.sans.length - a.sans.length || Number(b.result !== '*') - Number(a.result !== '*'));
+        const saved = rows[0];
+        if (!saved.sans.length) return saved;
+        const restored = createChess(START_FEN), restoredHist = [];
+        for (const san of saved.sans) {
+          const fb = restored.fen(), move = restored.move(san);
+          if (!move) break;
+          restoredHist.push({ m: move, fb, fa: restored.fen(), uci: move.from + move.to + (move.promotion || ''), sac: false, color: move.color, cls: null });
+        }
+        if (restoredHist.length) {
+          chess = restored;
+          hist = restoredHist;
+          viewIdx = hist.length - 1;
+          sel = null; dragFrom = null; promo = null;
+          render();
+        }
+        return { result: saved.result || '*', restored: restoredHist.length };
+      } catch (err) {
+        console.warn('KnightCore saved game restore:', err);
+        return null;
+      }
+    }
+
+    function join(room, color, sharedTime, sharedIncrement) {
+      hideQueue();
+      stopLobbySearch();
+      stopHeartbeat();
+      if (roomReconnectTimer) { clearTimeout(roomReconnectTimer); roomReconnectTimer = null; }
+      if (disconnectTimer) { clearTimeout(disconnectTimer); disconnectTimer = null; }
+      roomReconnect = null; channelReady = false; roomAttempt = 0; heartbeatFailures = 0;
+      finalOutcome = null; opponentLastSeenAt = 0; opponentIdleMs = 0; lastLocalActivityAt = Date.now();
+      botMatch = null;
+      window.kcBotMatch = null;
+      botMovePending = false;
       // Always enter the same live-game UI for both the room creator and invitee.
       // Do not rely on the preceding menu path to have enabled online mode.
       online = true;
@@ -3791,108 +4532,357 @@ const pr = e.target.closest('[data-pr]');
       const sideSelect = $id('sSide'); if (sideSelect) sideSelect.value = 'off';
       const sideSelectSet = $id('sSideSet'); if (sideSelectSet) sideSelectSet.value = 'off';
       if (savedClockSetting === null) { const clockSelect = $id('sClock'); savedClockSetting = clockSelect ? clockSelect.value : '0'; }
+      if (savedIncrementSetting === null) { const incSelect = $id('sClockInc'); savedIncrementSetting = incSelect ? incSelect.value : '0'; }
       const selectedTime = String(sharedTime || ($id('kcTimeControl') && $id('kcTimeControl').value) || '600');
+      const selectedIncrement = String(sharedIncrement ?? ($id('kcIncrement') && $id('kcIncrement').value) ?? '0');
       const clockSelect = $id('sClock');
       if (clockSelect) { if (![...clockSelect.options].some(o => o.value === selectedTime)) { const opt=document.createElement('option'); opt.value=selectedTime; opt.textContent='Online time control'; clockSelect.appendChild(opt); } clockSelect.value=selectedTime; }
+      const incrementSelect = $id('kcIncrement'), localIncrement = $id('sClockInc');
+      if (incrementSelect) incrementSelect.value = selectedIncrement;
+      if (localIncrement) localIncrement.value = selectedIncrement;
+      if ($id('kcTimeControl')) $id('kcTimeControl').disabled = true;
+      if (incrementSelect) incrementSelect.disabled = true;
       $id('topClk').classList.remove('hide'); $id('botClk').classList.remove('hide');
       $id('kcLiveActions').hidden = false;
       netFinished = false; opponentSeen = false;
-      const drawButton = $id('kcDraw'); drawButton.textContent = 'Offer draw'; drawButton.disabled = false; delete drawButton.dataset.offered;
-      const resignButton = $id('kcResign'); resignButton.disabled = false;
+      const drawButton = $id('kcDraw'); drawButton.textContent = 'Offer draw'; drawButton.disabled = true; delete drawButton.dataset.offered;
+      const resignButton = $id('kcResign'); resignButton.disabled = true;
+      const authUser = window.kcUser || window.supabaseUser || null;
+      const fallbackName = (authUser && (authUser.user_metadata?.username || authUser.user_metadata?.preferred_username || authUser.user_metadata?.full_name || authUser.email?.split('@')[0])) || 'You';
+      const localAvatar = $id('botAvatar'), localName = $id('botName'), remoteName = $id('topName'), remoteAvatar = $id('topAvatar');
+      if (localName) localName.textContent = fallbackName;
+      if (remoteName) remoteName.textContent = 'Opponent';
+      if (localAvatar) { localAvatar.removeAttribute('src'); localAvatar.style.display = 'none'; }
+      if (remoteAvatar) { remoteAvatar.removeAttribute('src'); remoteAvatar.style.display = 'none'; }
+      flip = color === 'b';
       resetGame();
       resetClock();
       // Online play is human-vs-human; do not wait for background engine analysis.
       busy = false;
       sel = null; dragFrom = null; promo = null;
-      flip = color === 'b';
-      render();
-      const authUser = window.kcUser || window.supabaseUser || null;
-      const fallbackName = (authUser && (authUser.user_metadata?.username || authUser.user_metadata?.preferred_username || authUser.user_metadata?.full_name || authUser.email?.split('@')[0])) || 'You';
       const me = fallbackName;
-      const localAvatar = $id('botAvatar'), localName = $id('botName'), remoteName = $id('topName'), remoteAvatar = $id('topAvatar');
-      if (localName) localName.textContent = fallbackName;
-      if (remoteName) remoteName.textContent = 'Opponent';
-      if (remoteAvatar) { remoteAvatar.removeAttribute('src'); remoteAvatar.style.display='none'; }
+      const identity = { color, joinedAt: Date.now(), uid: (authUser && authUser.id) || window.kcUid || null, username: fallbackName, avatar_url: null };
       const loadLocalIdentity = async () => {
         let currentUser=authUser;
-        if (!currentUser && window.kcUid) { try { const result=await getDb().auth.getUser(); currentUser=result.data && result.data.user; } catch (_) {} }
+        const accountDb = window.kcAccountDb || window.kcDb;
+        if (!currentUser && window.kcUid && accountDb) { try { const result=await accountDb.auth.getUser(); currentUser=result.data && result.data.user; } catch (_) {} }
         let profile=null;
-        if (currentUser && currentUser.id) { try { const result=await getDb().from('profiles').select('username,avatar_url').eq('id',currentUser.id).maybeSingle(); profile=result.data; } catch (_) {} }
+        if (currentUser && currentUser.id && accountDb) { try { const result=await accountDb.from('profiles').select('username,avatar_url').eq('id',currentUser.id).maybeSingle(); profile=result.data; } catch (_) {} }
         if (!online || mine !== color) return;
         const actualName=profile?.username || currentUser?.user_metadata?.username || currentUser?.user_metadata?.preferred_username || currentUser?.user_metadata?.full_name || currentUser?.email?.split('@')[0] || fallbackName;
         if (localName) localName.textContent=actualName;
         const avatarUrl=profile?.avatar_url || currentUser?.user_metadata?.avatar_url || currentUser?.user_metadata?.picture;
         if (localAvatar && avatarUrl) { localAvatar.src=avatarUrl; localAvatar.onerror=()=>{localAvatar.style.display='none'}; localAvatar.style.display='block'; }
-        if (ch && online) { try { await ch.track({color,joinedAt:Date.now(),uid:currentUser?.id || window.kcUid || null,username:actualName,avatar_url:avatarUrl || null}); } catch (_) {} }
+        identity.uid = currentUser?.id || window.kcUid || identity.uid;
+        identity.username = actualName;
+        identity.avatar_url = avatarUrl || null;
+        if (ch && channelReady) { try { await ch.track({ color, joinedAt: identity.joinedAt, uid: identity.uid, username: identity.username, avatar_url: identity.avatar_url }); } catch (_) {} }
       };
+      const attachRoomChannel = () => {
+        if (!online || mine !== color || netFinished) return;
+        if (roomReconnectTimer) { clearTimeout(roomReconnectTimer); roomReconnectTimer = null; }
+        if (ch) { const old = ch; ch = null; if (db) { try { db.removeChannel(old); } catch (_) {} } }
+        channelReady = false;
+        let channel;
+        try { channel = getDb().channel('kc-' + room, { config: { presence: { key: color } } }); }
+        catch (err) {
+          console.warn('KnightCore realtime channel:', err);
+          status('Realtime unavailable. Retrying connection…');
+          scheduleRoomReconnect();
+          return;
+        }
+        ch = channel;
+        const trackSelf = async () => {
+          try { await channel.track({ color, joinedAt: identity.joinedAt, uid: identity.uid, username: identity.username, avatar_url: identity.avatar_url }); } catch (_) {}
+        };
+        channel.on('presence', { event: 'sync' }, () => {
+            if (ch !== channel || !online || netFinished) return;
+            const state = channel.presenceState();
+            const opponentColor = color === 'w' ? 'b' : 'w';
+            if (state[opponentColor] && state[opponentColor].length) {
+              const wasSeen = opponentSeen;
+              if (disconnectTimer) { clearTimeout(disconnectTimer); disconnectTimer = null; }
+              opponentSeen = true; const peer=state[opponentColor][0]; window.kcOpp=peer.uid || window.kcOpp || null;
+              if (!netFinished) { $id('kcDraw').disabled = false; $id('kcResign').disabled = false; }
+              const nameEl=$id('topName'); if(nameEl)nameEl.textContent=peer.username || peer.name || 'Opponent';
+              const img=$id('topAvatar'); if(img && peer.avatar_url){img.src=peer.avatar_url;img.onerror=()=>{img.style.display='none'};img.style.display='block';}
+              window.kcClock.start();
+              if (!wasSeen) {
+                opponentLastSeenAt = Date.now(); opponentIdleMs = 0; lastLocalActivityAt = Date.now();
+                status('Opponent connected. You are ' + me + '.');
+                send();
+              }
+            }
+          })
+          .on('presence', { event: 'leave' }, ({ key }) => {
+            if (ch !== channel || !online || !opponentSeen || key === color || netFinished) return;
+            opponentSeen = false; opponentLastSeenAt = 0; opponentIdleMs = 0;
+            $id('kcDraw').disabled = true; $id('kcResign').disabled = true;
+            if (disconnectTimer) clearTimeout(disconnectTimer);
+            status('Opponent disconnected. Waiting up to ' + Math.round(DISCONNECT_GRACE_MS / 1000) + ' seconds for them to reconnect…');
+            disconnectTimer = setTimeout(() => { disconnectTimer = null; finishOpponentLeft(key, 'disconnect'); }, DISCONNECT_GRACE_MS);
+          })
+          .on('broadcast', { event: 'state' }, (m) => {
+            if (ch !== channel || !online || netFinished) return;
+            opponentLastSeenAt = Date.now(); opponentIdleMs = 0;
+            receive(m.payload);
+          })
+          .on('broadcast', { event: 'sync-request' }, () => {
+            if (ch !== channel || !online) return;
+            if (netFinished) resendOutcome(); else send();
+          })
+          .on('broadcast', { event: 'hello' }, () => {
+            if (ch !== channel || !online) return;
+            if (netFinished) { resendOutcome(); return; }
+            opponentLastSeenAt = Date.now(); opponentIdleMs = 0;
+            send(); status('Opponent connected. You are ' + me + '.');
+          })
+          .on('broadcast', { event: 'heartbeat' }, (m) => {
+            if (ch !== channel || !online) return;
+            if (netFinished) { resendOutcome(); return; }
+            if (botMatch) return;
+            opponentLastSeenAt = Date.now();
+            opponentIdleMs = Math.max(0, Number(m && m.payload && m.payload.idle) || 0);
+            if (opponentIdleMs >= AFK_IDLE_MS) finishOpponentLeft(mine === 'w' ? 'b' : 'w', 'inactive');
+          })
+          .on('broadcast', { event: 'action' }, (m) => {
+            if (ch !== channel || !online) return;
+            if (netFinished) {
+              if (m && m.payload && (m.payload.type === 'result-request' || m.payload.type === 'abandon')) resendOutcome();
+              return;
+            }
+            if (!m.payload) return;
+            if (m.payload.type === 'draw-offer') {
+              const b = $id('kcDraw'); b.textContent = 'Accept draw'; b.dataset.offered = '1';
+              toast('Opponent offered a draw');
+            } else if (m.payload.type === 'draw-accept') {
+              finishLiveGame('Draw agreed.', '1/2-1/2');
+            } else if (m.payload.type === 'resign') {
+              finishLiveGame('Opponent resigned — you win.', mine === 'w' ? '1-0' : '0-1');
+            } else if (m.payload.type === 'flag') {
+              const result = m.payload.result || (m.payload.color === 'w' ? '0-1' : '1-0');
+              finishLiveGame(result === '1/2-1/2' ? 'Draw on time.' : 'Opponent ran out of time — you win.', result);
+            } else if (m.payload.type === 'abandon') {
+              if (m.payload.color === mine) return;
+              const result = mine === 'w' ? '1-0' : '0-1';
+              const reason = m.payload.reason === 'inactive' ? 'inactive' : 'disconnect';
+              finishLiveGame(reason === 'inactive'
+                ? 'Opponent was inactive for 2 minutes — game abandoned. You win.'
+                : 'Opponent disconnected — game abandoned. You win.', result, true, reason);
+            } else if (m.payload.type === 'result') {
+              const result = m.payload.result;
+              if (!['1-0', '0-1', '1/2-1/2'].includes(result)) return;
+              const reason = m.payload.reason === 'inactive' ? 'inactive' : m.payload.reason === 'disconnect' ? 'disconnect' : null;
+              const iWon = result !== '1/2-1/2' && ((result === '1-0') === (mine === 'w'));
+              const message = result === '1/2-1/2'
+                ? 'Game drawn.'
+                : iWon
+                  ? (reason === 'inactive' ? 'Opponent was inactive for 2 minutes — game abandoned. You win.' : reason === 'disconnect' ? 'Opponent disconnected — game abandoned. You win.' : 'You win.')
+                  : (reason === 'inactive' ? 'You were inactive for 2 minutes — game abandoned. You lose Elo.' : reason === 'disconnect' ? 'You disconnected — game abandoned. You lose Elo.' : 'You lose.');
+              finishLiveGame(message, result, true, reason);
+            }
+          })
+          .subscribe(async (s) => {
+            if (ch !== channel || !online) return;
+            if (s !== 'SUBSCRIBED') {
+              if (s === 'CHANNEL_ERROR' || s === 'TIMED_OUT' || s === 'CLOSED') {
+                channelReady = false;
+                opponentSeen = false;
+                $id('kcDraw').disabled = true; $id('kcResign').disabled = true;
+                if (disconnectTimer) { clearTimeout(disconnectTimer); disconnectTimer = null; }
+                if (!netFinished) {
+                  status('Connection interrupted. Reconnecting…');
+                  scheduleRoomReconnect();
+                }
+              }
+              return;
+            }
+            channelReady = true; roomAttempt = 0;
+            startHeartbeat();
+            const restored = await restoreSavedGame(room);
+            if (ch !== channel || !online) return;
+            if (restored && restored.result && restored.result !== '*') {
+              finishLiveGame(restored.result === '1/2-1/2' ? 'This game has already ended in a draw.' : 'This game has already ended.', null);
+            }
+            await trackSelf();
+            if (ch !== channel || !online) return;
+            broadcast('hello', {});
+            if (!netFinished) status((color === 'b' ? 'Joined. ' : 'Waiting for your opponent. ') + 'You are ' + me + '.');
+          });
+      };
+      roomReconnect = attachRoomChannel;
       loadLocalIdentity();
-      ch = getDb().channel('kc-' + room, { config: { presence: { key: color } } });
-      ch.on('presence', { event: 'sync' }, () => {
-          if (!ch || !online || netFinished) return;
-          const state = ch.presenceState();
-          const opponentColor = color === 'w' ? 'b' : 'w';
-          if (state[opponentColor] && state[opponentColor].length) {
-            opponentSeen = true; const peer=state[opponentColor][0]; window.kcOpp=peer.uid || null;
-            const nameEl=$id('topName'); if(nameEl)nameEl.textContent=peer.username || peer.name || 'Opponent';
-            const img=$id('topAvatar'); if(img && peer.avatar_url){img.src=peer.avatar_url;img.onerror=()=>{img.style.display='none'};img.style.display='block';}
-          }
-        })
-        .on('presence', { event: 'leave' }, ({ key }) => {
-          if (online && opponentSeen && key !== color) finishOpponentLeft(key);
-        })
-        .on('broadcast', { event: 'state' }, (m) => { receive(m.payload.sans); })
-        .on('broadcast', { event: 'sync-request' }, () => { send(); })
-        .on('broadcast', { event: 'hello' }, () => { send(); status('Opponent connected. You are ' + me + '.'); })
-        .on('broadcast', { event: 'action' }, (m) => {
-          if (!online || netFinished || !m.payload) return;
-          if (m.payload.type === 'draw-offer') {
-            const b = $id('kcDraw'); b.textContent = 'Accept draw'; b.dataset.offered = '1';
-            toast('Opponent offered a draw');
-          } else if (m.payload.type === 'draw-accept') {
-            netFinished = true; toast('Draw agreed');
-            const banner = $id('winBan'); if (banner) banner.textContent = 'Draw agreed';
-            if (window.kcSettleRatedGame) window.kcSettleRatedGame(gameRoom,mine,sans(),window.kcOpp,'1/2-1/2');
-          } else if (m.payload.type === 'resign') {
-            netFinished = true; toast('Opponent resigned — you win');
-            const banner = $id('winBan'); if (banner) banner.textContent = 'You win — opponent resigned';
-            if (window.kcSettleRatedGame) window.kcSettleRatedGame(gameRoom,mine,sans(),window.kcOpp,mine==='w'?'1-0':'0-1');
-          }
-        })
-        .subscribe((s) => {
-          if (s !== 'SUBSCRIBED') return;
-          ch.track({ color, joinedAt: Date.now(), uid: window.kcUid || null, username: $id('botName')?.textContent || 'Player', avatar_url: $id('botAvatar')?.src || null });
-          ch.send({ type: 'broadcast', event: 'hello', payload: {} });
-          status((color === 'b' ? 'Joined. ' : 'Waiting for your opponent. ') + 'You are ' + me + '.');
-        });
+      attachRoomChannel();
       render();
+    }
+
+    function startBotMatch(sharedTime, sharedIncrement, selectedEngine) {
+      hideQueue();
+      setVariant(0, false);
+      stopLobbySearch();
+      stopHeartbeat();
+      if (disconnectTimer) { clearTimeout(disconnectTimer); disconnectTimer = null; }
+      if (roomReconnectTimer) { clearTimeout(roomReconnectTimer); roomReconnectTimer = null; }
+      roomReconnect = null; channelReady = false; roomAttempt = 0; heartbeatFailures = 0;
+      finalOutcome = null; opponentLastSeenAt = 0; opponentIdleMs = 0; lastLocalActivityAt = Date.now();
+      if (ch) { const old = ch; ch = null; if (db) { try { db.removeChannel(old); } catch (_) {} } }
+      const engine = selectedEngine || (botEnginePicker && botEnginePicker.value) || 'maia3';
+      const rating = Number(($id('kcBotRating') && $id('kcBotRating').value) || ($id('sMaiaRating') && $id('sMaiaRating').value) || 1400);
+      const profile = MAIA_PROFILES[rating] || MAIA_PROFILES[1400];
+      const botName = engine === 'maia3' ? profile.label : 'Stockfish 19 Lite';
+      const time = String(sharedTime || ($id('kcHomeTimeControl') && $id('kcHomeTimeControl').value) || '600');
+      const increment = String(sharedIncrement ?? ($id('kcHomeIncrement') && $id('kcHomeIncrement').value) ?? '0');
+      setClockSelection(time, increment, false);
+      online = true;
+      netFinished = false;
+      opponentSeen = true;
+      mine = Math.random() < 0.5 ? 'w' : 'b';
+      gameRoom = 'bot-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+      window.kcOpp = null;
+      botMatch = { engine, elo: profile.elo, name: botName };
+      window.kcBotMatch = botMatch;
+      home.style.display = 'none';
+      hidden(true);
+      $id('kcNetBox').style.display = 'none';
+      $id('kcBookBox').style.display = 'none';
+      document.body.classList.add('kc-online', 'kc-match-active');
+      const sideSelect = $id('sSide'); if (sideSelect) sideSelect.value = 'off';
+      const sideSelectSet = $id('sSideSet'); if (sideSelectSet) sideSelectSet.value = 'off';
+      const selectedEngineControl = $id('sEngine'); if (selectedEngineControl) selectedEngineControl.value = engine;
+      if (engine === 'maia3' && $id('sMaiaRating')) $id('sMaiaRating').value = String(profile.elo);
+      updateEngineStatus();
+      const authUser = window.kcUser || window.supabaseUser || null;
+      const fallbackName = (authUser && (authUser.user_metadata?.username || authUser.user_metadata?.preferred_username || authUser.user_metadata?.full_name || authUser.email?.split('@')[0])) || 'You';
+      $id('topName').textContent = botName;
+      $id('botName').textContent = fallbackName;
+      [$id('topAvatar'), $id('botAvatar')].forEach((avatar) => { if (avatar) { avatar.removeAttribute('src'); avatar.style.display = 'none'; } });
+      flip = mine === 'b';
+      resetGame();
+      resetClock();
+      const clock = $id('sClock'); if (clock) clock.value = time;
+      const inc = $id('sClockInc'); if (inc) inc.value = increment;
+      $id('kcLiveActions').hidden = false;
+      busy = false;
+      render();
+      window.kcClock.start();
+      status('Playing ' + botName + ' · you are ' + (mine === 'w' ? 'White' : 'Black') + '.');
+      if (chess.turn() !== mine) setTimeout(playBotTurn, 350);
     }
 
     function findOpponent() {
       const id = Math.random().toString(36).slice(2, 10), since = Date.now();
       status('Looking for an opponent…');
-      lobby = getDb().channel('kc-lobby', { config: { presence: { key: id } } });
-      const start = (room, color, tc) => { const l = lobby; lobby = null; db.removeChannel(l); join(room, color, tc || ($id('kcTimeControl') && $id('kcTimeControl').value) || '600'); };
+      showQueue();
+      stopLobbySearch();
+      lobbyWanted = true;
+      lobbyAttempt = 0;
+      matchFallbackTimer = setTimeout(() => {
+        if (!lobbyWanted || netFinished) return;
+        $id('kcQueueTitle').textContent = 'No player has joined yet';
+        $id('kcQueueMessage').textContent = 'Starting your game with ' + ($id('kcQueueBotName').textContent || 'Maia 3') + '…';
+        const engine = botEnginePicker && botEnginePicker.value || 'maia3';
+        const time = $id('kcTimeControl') && $id('kcTimeControl').value || '600';
+        const inc = $id('kcIncrement') && $id('kcIncrement').value || '0';
+        matchFallbackTimer = setTimeout(() => startBotMatch(time, inc, engine), 1100);
+      }, 15000);
       const timePicker=$id('kcTimeControl');
-      if(timePicker) timePicker.onchange=()=>{ if(lobby) lobby.track({since,timeControl:timePicker.value}); };
-
-      lobby.on('presence', { event: 'sync' }, () => {
-        if (!lobby) return;
-        const state = lobby.presenceState();
-        const wait = Object.keys(state).sort((a, b) => state[a][0].since - state[b][0].since || a.localeCompare(b));
-        const i = wait.indexOf(id);
-        if (i < 0 || i % 2 || !wait[i + 1]) return; // the earlier player of each pair invites
-        const l = lobby;
-        const tc = state[wait[i]]?.[0]?.timeControl || '600';
-        l.send({ type: 'broadcast', event: 'match', payload: { to: wait[i + 1], room: id, timeControl: tc } })
-          .then(() => { if (lobby === l) start(id, 'w', tc); });
-      }).on('broadcast', { event: 'match' }, (m) => { if (lobby && m.payload.to === id) start(m.payload.room, 'b', m.payload.timeControl); })
-        .subscribe((s) => { if (s === 'SUBSCRIBED' && lobby) lobby.track({ since, timeControl: ($id('kcTimeControl') && $id('kcTimeControl').value) || '600' }); });
+      const incrementPicker=$id('kcIncrement');
+      const queueState=()=>({since,timeControl:timePicker&&timePicker.value||'600',increment:incrementPicker&&incrementPicker.value||'0'});
+      const updateQueue=()=>{ if(lobby&&lobbyWanted){ try{Promise.resolve(lobby.track(queueState())).catch(()=>{});}catch(_){}} };
+      if(timePicker) timePicker.onchange=updateQueue;
+      if(incrementPicker) incrementPicker.onchange=updateQueue;
+      const start=(room,color,tc,inc)=>{
+        if(!lobbyWanted)return;
+        if(matchFallbackTimer){clearTimeout(matchFallbackTimer);matchFallbackTimer=null;}
+        stopLobbySearch();
+        join(room,color,tc||(timePicker&&timePicker.value)||'600',inc??(incrementPicker&&incrementPicker.value)??'0');
+      };
+      const scheduleLobbyRetry=()=>{
+        if(!lobbyWanted||netFinished||lobbyRetryTimer)return;
+        const wait=Math.min(5000,800*Math.pow(2,Math.min(lobbyAttempt++,3)));
+        lobbyRetryTimer=setTimeout(()=>{
+          lobbyRetryTimer=null;
+          if(lobbyConnect&&lobbyWanted&&!netFinished)lobbyConnect();
+        },wait);
+      };
+      const connectLobby=()=>{
+        if(!lobbyWanted||netFinished)return;
+        if(lobbyRetryTimer){clearTimeout(lobbyRetryTimer);lobbyRetryTimer=null;}
+        if(lobby){const old=lobby;lobby=null;if(db){try{db.removeChannel(old);}catch(_){}}}
+        let channel;
+        try{channel=getDb().channel('kc-lobby',{config:{presence:{key:id}}});}
+        catch(error){
+          if(lobbyAttempt===0)toast('Matchmaking is unavailable. Starting a bot game.');
+          stopLobbySearch();
+          startBotMatch(timePicker?.value||'600',incrementPicker?.value||'0');
+          return;
+        }
+        lobby=channel;
+        channel.on('presence',{event:'sync'},()=>{
+            if(lobby!==channel||!lobbyWanted||netFinished)return;
+            const state=channel.presenceState();
+            const wait=Object.keys(state).sort((a,b)=>state[a][0].since-state[b][0].since||a.localeCompare(b));
+            const i=wait.indexOf(id);
+            if(i<0||i%2||!wait[i+1])return; // the earlier player of each pair invites
+            const tc=state[wait[i]]?.[0]?.timeControl||'600';
+            const inc=state[wait[i]]?.[0]?.increment||'0';
+            channel.send({type:'broadcast',event:'match',payload:{to:wait[i+1],room:id,timeControl:tc,increment:inc}})
+              .then(()=>{if(lobby===channel)start(id,'w',tc,inc);})
+              .catch(()=>{
+                if(lobby!==channel)return;
+                lobby=null;
+                if(db){try{db.removeChannel(channel);}catch(_){}}
+                scheduleLobbyRetry();
+              });
+          })
+          .on('broadcast',{event:'match'},(m)=>{
+            if(lobby!==channel||!lobbyWanted||netFinished||!m.payload)return;
+            if(m.payload.to===id)start(m.payload.room,'b',m.payload.timeControl,m.payload.increment);
+          })
+          .subscribe((s)=>{
+            if(lobby!==channel)return;
+            if(s==='SUBSCRIBED'){lobbyAttempt=0;updateQueue();return;}
+            if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'||s==='CLOSED'){
+              lobby=null;
+              if(db){try{db.removeChannel(channel);}catch(_){}}
+              scheduleLobbyRetry();
+            }
+          });
+      };
+      lobbyConnect=connectLobby;
+      connectLobby();
     }
 
-    function open(m, room, sharedTime) {
+    function open(m, room, sharedTime, sharedIncrement) {
+      if (m === 'bot') {
+        leave();
+        setVariant(0, false);
+        startBotMatch($id('kcHomeTimeControl')?.value || '600', $id('kcHomeIncrement')?.value || '0', botEnginePicker && botEnginePicker.value || 'maia3');
+        return;
+      }
+      if (m === 'variant') {
+        leave();
+        online = false;
+        document.body.classList.remove('kc-online', 'kc-match-active', 'kc-explorer');
+        setVariant(selectedVariant, false);
+        syncSide('off');
+        home.style.display = 'none';
+        hidden(false);
+        resetGame();
+        return;
+      }
       const net = m === 'random' || m === 'friend';
-      if (net && !window.supabase) { toast('Online play could not load. Refresh and try again.'); return; }
+      if (m === 'random' && !window.supabase) {
+        leave();
+        toast('Matchmaking is unavailable. Starting a bot game.');
+        startBotMatch($id('kcHomeTimeControl')?.value || '600', $id('kcHomeIncrement')?.value || '0');
+        return;
+      }
+      if (m === 'friend' && !window.supabase) { toast('Friend games could not load. Refresh and try again.'); return; }
       leave();
+      const wasVariant = kcVariantId !== 0;
+      setVariant(0, false);
+      if (!net && wasVariant) resetGame();
       home.style.display = 'none';
       $id('kcNetBox').style.display = net ? '' : 'none';
       $id('kcBookBox').style.display = m === 'openings' ? '' : 'none';
@@ -3906,32 +4896,46 @@ const pr = e.target.closest('[data-pr]');
       resetGame();
       $id('kcNetTitle').textContent = m === 'friend' ? 'Play with a friend' : 'Play without a friend';
       $id('kcInvite').style.display = m === 'friend' && !room ? '' : 'none';
-      if (room) join(room, 'b', sharedTime);
+      if (room) join(room, 'b', sharedTime, sharedIncrement);
       else if (m === 'random') findOpponent();
       else status('Create a link and send it to your friend.');
     }
 
-    home.querySelectorAll('button').forEach((b) => { b.onclick = () => open(b.dataset.m); });
+    home.querySelectorAll('button[data-m]').forEach((b) => { b.onclick = () => open(b.dataset.m); });
+    home.querySelectorAll('[data-home-action]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const action = button.dataset.homeAction;
+        home.querySelectorAll('[data-home-action]').forEach((item) => item.classList.toggle('active', item === button));
+        if (action === 'variants') $id('kcVariantPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        else if (action === 'customize') $id('bGear').click();
+        else if (action === 'profile') {
+          if (window.kcUid && window.kcProfile) window.kcProfile(window.kcUid);
+          else if ($id('kcAcc')) $id('kcAcc').style.display = 'flex';
+        } else if (action === 'leaderboard') {
+          if (window.kcOpenLeaderboard) window.kcOpenLeaderboard();
+        } else $id('kcHome').scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
     menu.onclick = () => { leave(); home.style.display = ''; };
     $id('kcDraw').onclick = () => {
-      if (!online || netFinished || !ch) return;
+      if (!online || !opponentSeen || netFinished || !ch) return;
       const b = $id('kcDraw');
       if (b.dataset.offered === '1') {
-        ch.send({ type: 'broadcast', event: 'action', payload: { type: 'draw-accept' } });
-        netFinished = true; b.textContent = 'Draw agreed';
-        const banner = $id('winBan'); if (banner) banner.textContent = 'Draw agreed';
-        if (window.kcSettleRatedGame) window.kcSettleRatedGame(gameRoom,mine,sans(),window.kcOpp,'1/2-1/2');
+        broadcast('action', { type: 'draw-accept' });
+        b.textContent = 'Draw agreed';
+        finishLiveGame('Draw agreed.', '1/2-1/2');
       } else {
-        ch.send({ type: 'broadcast', event: 'action', payload: { type: 'draw-offer' } });
+        broadcast('action', { type: 'draw-offer' });
         b.textContent = 'Offer sent'; b.disabled = true;
       }
     };
     $id('kcResign').onclick = async () => {
-      if (!online || netFinished || !ch) return;
+      if (!online || !opponentSeen || netFinished || !ch) return;
       if (!confirm('Resign this game?')) return;
       const resignButton=$id('kcResign'); if(resignButton){resignButton.disabled=true;resignButton.textContent='Resigning…';}
       const activeChannel=ch, room=gameRoom, color=mine, moves=sans().slice(), opponent=window.kcOpp;
       netFinished=true;
+      window.kcClock.stop();
       try { await Promise.race([activeChannel.send({type:'broadcast',event:'action',payload:{type:'resign'}}),new Promise(resolve=>setTimeout(resolve,700))]); } catch(err) { console.warn('KnightCore resignation broadcast:',err); }
       try { if(window.kcSettleRatedGame) Promise.resolve(window.kcSettleRatedGame(room,color,moves,opponent,color==='w'?'0-1':'1-0')).catch(err=>console.warn('KnightCore rating settlement:',err)); } catch(err) { console.warn('KnightCore rating settlement:',err); }
       toast('You resigned');
@@ -3943,8 +4947,9 @@ const pr = e.target.closest('[data-pr]');
     $id('kcInvite').onclick = () => {
       const code = Math.random().toString(36).slice(2, 10);
       const tc = ($id('kcTimeControl') && $id('kcTimeControl').value) || '600';
-      const url = location.origin + location.pathname + '?room=' + code + '&tc=' + encodeURIComponent(tc);
-      join(code, 'w', tc);
+      const inc = ($id('kcIncrement') && $id('kcIncrement').value) || '0';
+      const url = location.origin + location.pathname + '?room=' + code + '&tc=' + encodeURIComponent(tc) + '&inc=' + encodeURIComponent(inc);
+      join(code, 'w', tc, inc);
       $id('kcInvite').style.display = 'none';
       copyText(url, 'Invite link');
       const t = document.createElement('div');
@@ -3954,10 +4959,12 @@ const pr = e.target.closest('[data-pr]');
     };
     const room = new URLSearchParams(location.search).get('room');
     const roomTimeControl = new URLSearchParams(location.search).get('tc') || '600';
+    const roomIncrement = new URLSearchParams(location.search).get('inc') || '0';
     if (room) {
       const picker=$id('kcTimeControl'); if(picker)picker.value=roomTimeControl;
+      const incPicker=$id('kcIncrement'); if(incPicker)incPicker.value=roomIncrement;
       home.style.display = 'none';
-      window.addEventListener('load', () => setTimeout(() => open('friend', room, roomTimeControl), 1500));
+      window.addEventListener('load', () => setTimeout(() => open('friend', room, roomTimeControl, roomIncrement), 1500));
     }
   })();
 
@@ -3999,7 +5006,9 @@ window.addEventListener('load', function () {
   var gear = document.getElementById('bGear');
   if (!window.supabase || !gear) return;
   var URL_ = 'https://unjkngqrvukmgvcqsfug.supabase.co', KEY = 'sb_publishable_-upehFb4nZgs2fdHCUQ8iw_D8xUM38L';
-  var db = window.supabase.createClient(URL_, KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }); window.kcDb = db;
+  var db = window.supabase.createClient(URL_, KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+  window.kcAccountDb = db;
+  window.kcDb = db;
   var $ = function (i) { return document.getElementById(i); };
   var msg = function (t) { $('kcAccMsg').textContent = t || ''; };
   var user = null;
@@ -4017,7 +5026,9 @@ window.addEventListener('load', function () {
     document.body.style.backgroundImage = bg ? 'url(' + JSON.stringify(bg) + ')' : '';
   }
   async function show(session) {
-    user = session ? session.user : null; window.kcUid = user && user.id;
+    user = session ? session.user : null;
+    window.kcUser = user;
+    window.kcUid = user && user.id;
     $('kcAccOut').style.display = user ? 'none' : 'grid';
     $('kcAccIn').style.display = user ? 'grid' : 'none';
     $('kcWho').textContent = user ? (user.email || 'Signed in') : '';
@@ -4026,6 +5037,11 @@ window.addEventListener('load', function () {
     if (r.error) msg(r.error.message); else paint(r.data);
   }
   db.auth.onAuthStateChange(function (_e, s) { setTimeout(function () { show(s); }, 0); });
+  window.kcAuthReady = db.auth.getSession().then(function (result) {
+    var session = result.data && result.data.session;
+    show(session);
+    return session;
+  }).catch(function () { return null; });
 
   var back = location.origin + location.pathname;
   document.querySelectorAll('#kcAcc [data-p]').forEach(function (b) {
@@ -4085,28 +5101,38 @@ window.addEventListener('load', function () {
   var $=function(i){return document.getElementById(i)}, last='';
   function el(tag,text,fn){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(fn)e.onclick=fn;return e}
   function page(){var r=$('kcP').firstElementChild;r.textContent='';$('kcP').style.display='block';r.append(el('button','← Back',function(){$('kcP').style.display='none'}));return r}
-  function resultOf(moves){var c=new Chess();moves.split(' ').forEach(function(m){c.move(m)});return c.in_checkmate()?(c.turn()==='w'?'0-1':'1-0'):c.in_draw()||c.in_stalemate()?'1/2-1/2':'*'}
+  function resultOf(moves){var c=window.kcCreateChess?window.kcCreateChess():(typeof Chess==='function'?new Chess() : null);if(!c)return '*';moves.split(' ').filter(Boolean).forEach(function(m){c.move(m)});return c.in_checkmate()?(c.turn()==='w'?'0-1':'1-0'):c.in_draw()||c.in_stalemate()?'1/2-1/2':'*'}
   var settledRooms={};
   window.kcSettleRatedGame=async function(room,color,sans,opp,result){
-    if(!window.kcUid||!opp||!room||!result||settledRooms[room])return;
-    if(!sans||!sans.length)return;
+    if(!window.kcUid||!room||!result||settledRooms[room])return;
+    var moves=Array.isArray(sans)?sans.join(' '):String(sans||'');
     settledRooms[room]=true;
-    var db=window.kcDb;
-    var saved=await db.from('games').upsert({owner:window.kcUid,room:room,color:color,moves:sans.join(' '),opponent:opp,result:result},{onConflict:'owner,room'});
-    if(saved.error){delete settledRooms[room];console.warn('KnightCore game save:',saved.error);return}
-    var rated=await db.rpc('kc_settle_elo',{p_room:room,p_result:result});
-    if(rated.error){delete settledRooms[room];console.warn('KnightCore Elo settlement:',rated.error.message);return}
-    if(rated.data&&rated.data.settled&&window.toast)window.toast('Rated game · Elo updated');
-    if(window.kcRefreshLeaderboard)window.kcRefreshLeaderboard();
+    var db=window.kcAccountDb||window.kcDb;
+    for(var attempt=0;attempt<4;attempt++){
+      try{
+        var saved=await db.from('games').upsert({owner:window.kcUid,room:room,color:color,moves:moves,opponent:opp||null,result:result},{onConflict:'owner,room'});
+        if(saved.error)throw saved.error;
+        if(!opp)return;
+        var rated=await db.rpc('kc_settle_elo',{p_room:room,p_result:result});
+        if(rated.error)throw rated.error;
+        if(rated.data&&rated.data.settled&&window.toast)window.toast('Rated game · Elo updated');
+        if(window.kcRefreshLeaderboard)window.kcRefreshLeaderboard();
+        return;
+      }catch(err){
+        console.warn('KnightCore Elo settlement:',(err&&err.message)||err);
+        if(attempt===3){delete settledRooms[room];return}
+        await new Promise(function(resolve){setTimeout(resolve,800*(attempt+1))});
+      }
+    }
   };
   window.kcSaveGame=function(room,color,sans,opp){
     var moves=sans.join(' '),key=room+moves;if(!window.kcUid||key===last)return;last=key;
     var result=resultOf(moves);
-    window.kcDb.from('games').upsert({owner:window.kcUid,room:room,color:color,moves:moves,opponent:opp||null,result:result},{onConflict:'owner,room'}).then(function(r){if(r.error)last='';else if(result!=='*')window.kcSettleRatedGame(room,color,sans,opp,result);});
+    (window.kcAccountDb||window.kcDb).from('games').upsert({owner:window.kcUid,room:room,color:color,moves:moves,opponent:opp||null,result:result},{onConflict:'owner,room'}).then(function(r){if(r.error)last='';else if(result!=='*')window.kcSettleRatedGame(room,color,sans,opp,result);});
   };
   function watch(g,uid){
-    var r=page(),moves=g.moves.split(' '),i=0,bd=el('div');bd.className='bd';
-    function draw(){var c=new Chess();moves.slice(0,i).forEach(function(m){c.move(m)});bd.textContent='';
+    var r=page(),moves=g.moves.split(' ').filter(Boolean),i=0,bd=el('div');bd.className='bd';
+    function draw(){var c=window.kcCreateChess?window.kcCreateChess():(typeof Chess==='function'?new Chess():null);if(!c)return;moves.slice(0,i).forEach(function(m){c.move(m)});bd.textContent='';
       c.board().forEach(function(row,y){row.forEach(function(p,x){var s=el('div');s.style.background=(x+y)%2?'#779556':'#ebecd0';if(p)s.innerHTML=typeof pcSvg==='function'?pcSvg(p.color,p.type):'<span class="pc-sprite" data-piece="'+p.color+p.type+'"></span>';bd.append(s)})})}
     r.append(bd,el('button','‹ Previous',function(){if(i>0){i--;draw()}}),el('button','Next ›',function(){if(i<moves.length){i++;draw()}}),el('button','Back to profile',function(){show(uid)}));draw();
   }
@@ -4157,10 +5183,17 @@ window.addEventListener('load', function () {
   window.kcOpenLeaderboard=leaderboard;
   window.kcRefreshLeaderboard=function(){if($('kcP').style.display==='block'&&$('kcP').firstElementChild.textContent.indexOf('Leaderboard')>=0)leaderboard();};
   window.kcProfile=show;
+  window.kcShowBotProfile=function(bot){
+    var r=page(),isMaia=bot&&bot.engine==='maia3';
+    var badge=el('div','♞');badge.style.cssText='display:grid;place-items:center;width:94px;height:94px;border-radius:26px;background:linear-gradient(145deg,#34452a,#20281b);border:1px solid #526a3e;color:#b8e58e;font-size:54px';
+    r.append(badge,el('h2',bot&&bot.name||'Chess bot'),el('div',isMaia?'Maia 3 · Human move prediction model':'Stockfish 19 Lite · Local chess engine'));
+    if(isMaia)r.append(el('p','Playing strength: '+(bot.elo||1400)+' Elo. This opponent uses the KnightCore Maia 3 ONNX model in your browser.'));
+    else r.append(el('p','Stockfish 19 Lite is running locally in your browser for this game.'));
+    r.append(el('button','Close profile',function(){$('kcP').style.display='none'}));
+  };
   document.addEventListener('click',function(e){
-    var t=e.target.closest('#kcMine,#topName,#botName');if(!t)return;
-    if(t.id==='kcMine'){$('kcAcc').style.display='none';show(window.kcUid)}
-    else if(document.body.classList.contains('kc-online')&&window.kcOpp&&t.id==='topName')show(window.kcOpp);
+    var t=e.target.closest('#kcMine');if(!t)return;
+    $('kcAcc').style.display='none';show(window.kcUid);
   });
 })();
 </script>
@@ -4173,12 +5206,29 @@ body.kc-match-active #kcBottomNav{display:none}
 #kcP{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
 </style>
 <div id="kcBottomNav" role="navigation" aria-label="Main navigation">
- <button type="button" data-kc-tab="play" class="active"><span>♟</span>Play</button>
- <button type="button" data-kc-tab="leaderboard"><span>🏆</span>Leaderboard</button>
- <button type="button" data-kc-tab="profile"><span>◉</span>Profile</button>
+ <button type="button" data-kc-tab="play" class="active">Play</button>
+ <button type="button" data-kc-tab="variants">Variants</button>
+ <button type="button" data-kc-tab="customize">Options</button>
+ <button type="button" data-kc-tab="profile">Profile</button>
+ <button type="button" data-kc-tab="leaderboard">Ranks</button>
 </div>
 <script>
-(function(){var nav=document.getElementById('kcBottomNav');if(!nav)return;nav.addEventListener('click',function(e){var b=e.target.closest('button[data-kc-tab]');if(!b)return;nav.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});if(b.dataset.kcTab==='leaderboard'){if(window.kcOpenLeaderboard)window.kcOpenLeaderboard();}else if(b.dataset.kcTab==='profile'){if(window.kcUid&&window.kcProfile)window.kcProfile(window.kcUid);else{var a=document.getElementById('kcAcc');if(a)a.style.display='flex';}}else{var p=document.getElementById('kcP');if(p)p.style.display='none';window.scrollTo({top:0,behavior:'smooth'});}});})();
+(function(){
+ var nav=document.getElementById('kcBottomNav'),home=document.getElementById('kcHome');if(!nav)return;
+ function sync(){nav.hidden=!!home&&home.style.display!=='none'}
+ sync();if(home&&window.MutationObserver)new MutationObserver(sync).observe(home,{attributes:true,attributeFilter:['style']});
+ nav.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-kc-tab]');if(!b)return;
+  nav.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});
+  var p=document.getElementById('kcP');if(p)p.style.display='none';
+  var action=b.dataset.kcTab;
+  if(action==='leaderboard'){if(window.kcOpenLeaderboard)window.kcOpenLeaderboard();}
+  else if(action==='profile'){if(window.kcUid&&window.kcProfile)window.kcProfile(window.kcUid);else{var a=document.getElementById('kcAcc');if(a)a.style.display='flex';}}
+  else if(action==='customize'){var gear=document.getElementById('bGear');if(gear)gear.click();}
+  else if(action==='variants'){if(home)home.style.display='';setTimeout(function(){var panel=document.getElementById('kcVariantPanel');if(panel)panel.scrollIntoView({behavior:'smooth',block:'center'});},0);}
+  else if(home)home.style.display='';
+ });
+})();
 </script>
 <style id="kc-mockup">
 #kcHome{background:#161512;color:#f3f3f3;padding-bottom:110px;font-family:Inter,system-ui,sans-serif}
@@ -4199,8 +5249,8 @@ body.kc-match-active #kcBottomNav{display:none}
 <style id="kc-v2">
 #kcHome h1::before{display:none!important}#kcHome h1 .kc-crest{width:38px;height:38px}
 #kcHome button[data-m="random"] img{display:none}#kcHome button[data-m="random"]{min-height:66px}
-body.kc-online.kc-match-active .app-shell>*:not(#topStrip,.bw,#botStrip,#kcLiveActions,:has(#topStrip,#botStrip,.bw,#kcLiveActions)),body.kc-match-active #advGraphCard{display:none!important}
-#topStrip,#botStrip{cursor:pointer}.p-name[data-elo]::after{content:" (" attr(data-elo) ")";opacity:.65;font-weight:500}
+body.kc-online.kc-match-active .app-shell>*:not(#topStrip,.bw,#botStrip),body.kc-match-active #advGraphCard{display:none!important}
+#topStrip .p-info,#botStrip .p-info{cursor:pointer}.p-name[data-elo]::after{content:" (" attr(data-elo) ")";opacity:.65;font-weight:500}
 #kcP{z-index:10001!important;background:#161512!important;color:#f3f3f3}
 #kcP .av{width:104px;height:104px;border-radius:28px;border:3px solid #81b64c;object-fit:cover}
 #kcP button{border-radius:12px;border:1px solid #34322d;background:#21201d;color:#f3f3f3;padding:11px 14px;margin:4px 2px}
@@ -4213,54 +5263,663 @@ body.kc-online.kc-match-active .app-shell>*:not(#topStrip,.bw,#botStrip,#kcLiveA
 #kcPz{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,400px);aspect-ratio:1}#kcPz i{display:flex;align-items:center;justify-content:center;background:#ebecd0;min-width:0;min-height:0}#kcPz i.d{background:#779556}#kcPz i.s{background:#f5f682}
 html[data-piece-style="original"] #kcPz .pc-sprite{background-image:url(assets/pieces-modern.webp)}
 </style>
+<style id="kc-live-redesign">
+body.kc-online{--bg:#11150f;--fg:#edf1e9;--card:#1b2119;--card-2:#151a14;--mut:#a0aa9a;--bd:#303a2e;--ac:#81b64c;--ac-hover:#93c85a;--ac-soft:rgba(129,182,76,.14);background:var(--bg);color:var(--fg)}
+body.kc-online .p-strip{background:#1b2119;border-color:#303a2e;box-shadow:0 8px 26px #0003}
+body.kc-online .clk{background:#151a14;border-color:#394335;color:#dce5d5}
+body.kc-online .clk.act{background:#81b64c;color:#10150d;border-color:#81b64c}
+body.kc-online .kc-player-avatar{border-color:#414e3b}
+body.kc-online.kc-match-active .app-shell>*:not(#kcMenu,#topStrip,.bw,#botStrip){display:none!important}
+body.kc-online.kc-match-active #kcMenu{display:block!important;align-self:flex-start;flex:0 0 auto;margin:0 0 4px;padding:8px 12px;border-radius:10px;border:1px solid #303a2e;background:#1b2119;color:#edf1e9;font:700 12px Inter,system-ui,sans-serif}
+body.kc-online.kc-match-active .app-shell{padding: max(7px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+body.kc-online.kc-match-active .p-strip{min-height:54px;padding:8px 11px;margin:4px 0}
+body.kc-online.kc-match-active .board{border-radius:8px}
+#kcHome{z-index:10004;background:radial-gradient(ellipse at 50% -10%,#293421 0%,#171b15 40%,#11140f 100%);color:#f1f4ec;padding:calc(20px + env(safe-area-inset-top)) 16px calc(100px + env(safe-area-inset-bottom));font-family:Inter,system-ui,-apple-system,sans-serif}
+#kcHome .kc-home-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:560px;margin:0 auto}
+#kcHome .kc-home-layout div{max-width:none;margin:0;gap:0}
+#kcHome .kc-home-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:3px 2px 13px;border-bottom:1px solid #30362b}
+#kcHome .kc-home-head>div{display:block}
+#kcHome h1{display:flex;align-items:center;gap:10px;margin:0;font:800 22px/1.15 Inter,system-ui,sans-serif;letter-spacing:-.7px}
+#kcHome .kc-home-head p{margin:4px 0 0 48px;color:#a7ad9e;font-size:12px}
+#kcHome .kc-home-profile{display:inline-flex;align-items:center;gap:9px;padding:10px 12px;border-radius:11px;border:1px solid #394333;background:#20251e;color:#eaf0e5;font:700 12px Inter,system-ui,sans-serif}
+#kcHome .kc-home-profile span{padding:0;font-size:14px;color:#95c968}
+#kcHome .kc-home-hero{position:relative;overflow:hidden;padding:22px;border:1px solid #3c4c34;border-radius:22px;background:linear-gradient(132deg,#263522 0%,#202a1c 48%,#1a2117 100%);box-shadow:0 22px 60px #0003}
+#kcHome .kc-home-hero::after{content:"♞";position:absolute;right:17px;top:20px;color:#f1f4ec0b;font:180px/1 Georgia,serif;transform:rotate(-12deg);pointer-events:none}
+#kcHome .kc-home-eyebrow{display:inline-flex;align-items:center;gap:8px;color:#a7d47a;font-size:10px;font-weight:800;letter-spacing:1.5px}
+#kcHome .kc-home-eyebrow i{width:7px;height:7px;border-radius:50%;background:#91c85b;box-shadow:0 0 0 4px #91c85b20}
+#kcHome .kc-home-hero h2{position:relative;z-index:1;margin:12px 0 8px;font:700 clamp(29px,8vw,42px)/1.02 "Space Grotesk",Inter,sans-serif;letter-spacing:-1.7px}
+#kcHome .kc-home-hero>p{position:relative;z-index:1;max-width:360px;margin:0;color:#b7c1ad;font-size:13px;line-height:1.55}
+#kcHome .kc-home-actions{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+#kcHome button{min-height:46px;padding:11px 13px;border-radius:12px;border:1px solid #3b4635;background:#20251e;color:#edf1e9;text-align:left;font:700 13px Inter,system-ui,sans-serif;cursor:pointer;transition:transform .16s ease,border-color .16s ease,background .16s ease}
+#kcHome button:active{transform:translateY(1px)}
+#kcHome button:focus-visible,#kcQueuePanel button:focus-visible{outline:2px solid #a4d879;outline-offset:2px}
+#kcHome .kc-home-primary{order:0;grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;min-height:56px;margin:0;padding:13px 16px;border:1px solid #92c65f;border-radius:12px;box-shadow:none;background:#8bbb58;color:#11170d;font-size:15px}
+#kcHome button[data-m="random"].kc-home-primary span{padding:0!important;font-size:15px!important}
+#kcHome button[data-m="random"].kc-home-primary span::after{content:none!important}
+#kcHome .kc-home-primary b{font-size:20px}
+#kcHome .kc-home-secondary{display:flex;align-items:center;justify-content:space-between}
+#kcHome .kc-home-secondary span{padding:0;color:#9acb6b;font-size:18px}
+#kcHome .kc-home-panel{padding:17px;border:1px solid #30382d;border-radius:18px;background:#1b2019;box-shadow:0 12px 30px #0002}
+#kcHome .kc-panel-head{display:flex;align-items:center;justify-content:space-between}
+#kcHome .kc-panel-head>div{display:block}
+#kcHome .kc-panel-head h3{margin:5px 0 0;font:700 17px "Space Grotesk",Inter,sans-serif}
+#kcHome .kc-panel-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#283522;color:#a5d37a;font-size:22px}
+#kcHome .kc-clock-presets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:14px 0 12px}
+#kcHome .kc-clock-presets button{min-height:39px;padding:6px 2px;text-align:center;border-radius:9px;background:#151a14;color:#aeb8a7;font-size:11px}
+#kcHome .kc-clock-presets button.active{background:#2b3c22;border-color:#81b64c;color:#c6ee9f}
+#kcHome .kc-clock-selects,#kcHome .kc-bot-settings{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#kcHome label{display:grid;gap:6px;color:#aab3a2;font-size:10px;font-weight:750;letter-spacing:.3px}
+#kcHome select{width:100%;min-width:0;padding:10px 9px;border:1px solid #394334;border-radius:10px;background:#131811;color:#edf1e9;font:600 11px Inter,system-ui,sans-serif}
+#kcHome .kc-bot-settings{padding-top:11px;margin-top:12px;border-top:1px solid #30382d}
+#kcHome .kc-model-note{margin:10px 0 0;color:#8e9986;font-size:10px;line-height:1.5}
+#kcHome .kc-home-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#kcHome .kc-home-modes button{display:grid;grid-template-columns:35px minmax(0,1fr) 18px;align-items:center;gap:8px;padding:11px 10px;min-width:0}
+#kcHome .kc-mode-glyph{display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:10px;background:#2a3524;color:#9aca6e;font-size:19px}
+#kcHome .kc-home-modes button>span:nth-child(2){display:grid;gap:3px;min-width:0;padding:0}
+#kcHome .kc-home-modes b{font-size:11px;white-space:nowrap}
+#kcHome .kc-home-modes small{color:#929c8b;font-size:9px;font-weight:500}
+#kcHome .kc-home-modes i{color:#8fbd66;font-style:normal}
+#kcHome .kc-card{grid-column:1/-1;order:3;margin:0;padding:14px;border-radius:15px;background:#1b2019;border:1px solid #30382d;color:#edf1e9}
+#kcHome .kc-card button{display:block;width:100%;margin-top:8px;text-align:center}
+#kcQueuePanel{position:fixed;inset:0;z-index:10006;display:flex;align-items:center;justify-content:center;padding:20px;background:#0b0f0beF;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#edf1e9}
+#kcQueuePanel[hidden]{display:none!important}
+#kcQueuePanel .kc-queue-card{width:min(100%,390px);padding:25px 22px 20px;border:1px solid #3a4633;border-radius:22px;background:linear-gradient(145deg,#20291d,#151a14);box-shadow:0 28px 90px #0008;text-align:center}
+#kcQueuePanel .kc-queue-mark{position:relative;display:grid;place-items:center;width:104px;height:104px;margin:4px auto 18px;border:1px solid #4b5c3f;border-radius:50%;background:#273522;color:#b6e18d}
+#kcQueuePanel .kc-queue-mark::before,#kcQueuePanel .kc-queue-mark::after{content:"";position:absolute;inset:-8px;border:1px solid #83ba5730;border-radius:50%;animation:kcQueuePulse 2.2s ease-out infinite}
+#kcQueuePanel .kc-queue-mark::after{animation-delay:1.1s}
+#kcQueuePanel .kc-queue-mark>i{position:absolute;inset:-1px;border:2px solid transparent;border-top-color:#9ed071;border-right-color:#9ed071;border-radius:50%;animation:kcQueueSpin 2.8s linear infinite}
+#kcQueuePanel .kc-queue-mark span{font-size:47px;line-height:1}
+#kcQueuePanel .kc-queue-kicker{color:#9bcf70;font-size:9px;font-weight:850;letter-spacing:1.7px}
+#kcQueuePanel h2{margin:8px 0 4px;font:700 24px "Space Grotesk",Inter,sans-serif}
+#kcQueuePanel p{margin:0;color:#9eaa96;font-size:12px}
+#kcQueuePanel .kc-queue-progress{height:4px;margin:22px 0 10px;border-radius:99px;background:#303a2c;overflow:hidden}
+#kcQueuePanel .kc-queue-progress i{display:block;width:38%;height:100%;border-radius:99px;background:#8fc963;animation:kcQueueProgress 1.7s ease-in-out infinite}
+#kcQueuePanel .kc-queue-meta{display:flex;justify-content:space-between;color:#98a58f;font-size:10px}
+#kcQueuePanel .kc-queue-meta b{color:#dce7d3;font-variant-numeric:tabular-nums}
+#kcQueuePanel .kc-queue-fallback{margin-top:18px;padding:11px;border:1px solid #35402f;border-radius:11px;background:#171d15;color:#aab5a1;font-size:11px}
+#kcQueuePanel .kc-queue-fallback strong{color:#c4e59f}
+#kcQueuePanel #kcCancelQueue{width:100%;margin-top:12px;text-align:center;background:transparent;border-color:#3a4633;color:#d9e2d2}
+@keyframes kcQueueSpin{to{transform:rotate(360deg)}}
+@keyframes kcQueuePulse{0%{transform:scale(.85);opacity:.7}100%{transform:scale(1.23);opacity:0}}
+@keyframes kcQueueProgress{0%{transform:translateX(-120%)}100%{transform:translateX(280%)}}
+#kcP{z-index:10007!important;background:#141812!important;color:#edf1e9!important}
+#kcAcc{z-index:10008}
+.modal-bg{z-index:10009!important}
+.kc-ov{z-index:10010}
+#kcP>div{max-width:520px;padding-top:4px}
+#kcP button,#kcP input{background:#20261d;color:#edf1e9;border-color:#3a4534}
+#kcP .av{border-color:#81b64c}
+#kcBottomNav{z-index:10005;background:rgba(18,22,16,.96);border-color:#30382d}
+#kcBottomNav button.active{color:#a9d47d;background:#283522}
+@media(max-width:460px){#kcHome{padding-left:12px;padding-right:12px}#kcHome .kc-home-hero{padding:19px}#kcHome .kc-home-panel{padding:14px}#kcHome .kc-clock-presets{gap:4px}#kcHome .kc-clock-presets button{font-size:10px}#kcHome .kc-home-modes{gap:6px}#kcHome .kc-home-modes button{grid-template-columns:30px minmax(0,1fr) 12px;padding:9px 7px}#kcHome .kc-mode-glyph{width:29px;height:29px}}
+@media(prefers-reduced-motion:reduce){#kcQueuePanel .kc-queue-mark::before,#kcQueuePanel .kc-queue-mark::after,#kcQueuePanel .kc-queue-mark>i,#kcQueuePanel .kc-queue-progress i{animation:none}}
+</style>
 <script>(function(){
 var $=function(i){return document.getElementById(i)};
 function el(t,x,f,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(f)e.onclick=f;if(c)e.className=c;return e}
 function say(m){window.toast?window.toast(m):alert(m)}
 window.kcAch=function(p,gs){var w=p.rated_wins||0,r=p.elo_rating||1200,box=el('div');box.append(el('h3','Achievements'));var g=el('div',null,null,'kc-ach');
 [['First game','Play 1 game',gs.length>0],['First win','Win a rated game',w>0],['Winner','10 rated wins',w>=10],['Regular','25 games',gs.length>=25],['Rising','Reach 1300',r>=1300],['Expert','Reach 1500',r>=1500]].forEach(function(a){var d=el('div',null,null,a[2]?'on':'');d.append(el('strong',a[0]),el('small',a[1]));g.append(d)});box.append(g);return box};
-window.kcFriend=function(uid){var box=el('div');async function load(){var me=window.kcUid,db=window.kcDb;if(!me)return;var q=await db.from('kc_friends').select('*').or('sender.eq.'+me+',receiver.eq.'+me);box.textContent='';if(q.error)return;var rows=q.data;
+  window.kcFriend=function(uid){var box=el('div');async function load(){var me=window.kcUid,db=window.kcAccountDb||window.kcDb;if(!me)return;if(!db){box.textContent='Friend requests are unavailable right now.';return}var q=await db.from('kc_friends').select('*').or('sender.eq.'+me+',receiver.eq.'+me);box.textContent='';if(q.error){box.textContent='Friend requests are unavailable right now.';return}var rows=q.data;
 if(uid===me){for(const f of rows.filter(function(f){return f.receiver===me&&!f.accepted})){var p=(await db.from('profiles').select('username').eq('id',f.sender).maybeSingle()).data;box.append(el('button','Accept friend request from '+((p&&p.username)||'Player'),async function(){await db.from('kc_friends').update({accepted:true}).match({sender:f.sender,receiver:me});load()}))}
 box.append(el('div','Friends: '+rows.filter(function(f){return f.accepted}).length));return}
 var f=rows.find(function(f){return f.sender===uid||f.receiver===uid});
 if(!f)box.append(el('button','Add friend',async function(){var r=await db.from('kc_friends').insert({sender:me,receiver:uid});if(r.error)say('Could not send request');load()}));
 else if(f.accepted)box.append(el('div','You are friends'));else if(f.sender===me)box.append(el('div','Friend request sent'));
 else box.append(el('button','Accept friend request',async function(){await db.from('kc_friends').update({accepted:true}).match({sender:uid,receiver:me});load()}))}load();return box};
-['topStrip','botStrip'].forEach(function(id){$(id).addEventListener('click',function(){if(!document.body.classList.contains('kc-match-active'))return;var u=id==='topStrip'?window.kcOpp:window.kcUid;u?window.kcProfile(u):say('This player is not signed in')})});
+['topStrip','botStrip'].forEach(function(id){var strip=$(id),info=strip&&strip.querySelector('.p-info');if(!info)return;info.tabIndex=0;info.setAttribute('role','button');info.setAttribute('aria-label',id==='topStrip'?'Open opponent profile':'Open your profile');var openProfile=function(){if(!document.body.classList.contains('kc-match-active'))return;if(id==='topStrip'&&window.kcBotMatch&&window.kcShowBotProfile){window.kcShowBotProfile(window.kcBotMatch);return}var u=id==='topStrip'?window.kcOpp:window.kcUid;if(u&&window.kcProfile)window.kcProfile(u);else if(id==='botStrip'&&$('kcAcc'))$('kcAcc').style.display='flex';else say('This player is not signed in')};info.addEventListener('click',openProfile);info.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openProfile()}})});
 var seen={};setInterval(function(){if(!window.kcUid||!document.body.classList.contains('kc-match-active'))return;[['topName',window.kcOpp],['botName',window.kcUid]].forEach(async function(x){var n=$(x[0]),u=x[1];if(!n||!u)return;if(!seen[u]||Date.now()-seen[u].t>15000){seen[u]={t:Date.now(),e:seen[u]&&seen[u].e};var r=await window.kcDb.from('profiles').select('elo_rating').eq('id',u).maybeSingle();seen[u].e=(r.data&&r.data.elo_rating)||1200}if(seen[u].e)n.dataset.elo=seen[u].e})},2000);
 ['kcTimeControl','sClock'].forEach(function(id){var s=$(id);if(s&&!s.querySelector('[value="60"]'))s.insertBefore(new Option('Bullet · 1 min','60'),s.querySelector('[value="180"],[value="300"]'))});
 function clean(root){var w=document.createTreeWalker(root,4),n;while(n=w.nextNode())n.nodeValue=n.nodeValue.replace(/[\p{Extended_Pictographic}\uFE0F]\s*/gu,'')}
 document.querySelectorAll('.modal-bg').forEach(clean);
 function overlay(){var o=el('div',null,null,'kc-ov');document.body.append(o);return o}
-$('kcBottomNav').append(el('button','More',function(){var o=overlay();function go(t,f){o.append(el('button',t,function(){o.remove();f&&f()}))}go('Settings',function(){$('bGear').click()});go('Update log',function(){$('bLog').click()});go('Close')}));
-var PZ=['6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1','r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4','6rk/6pp/7N/8/8/8/8/6K1 w - - 0 1','rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2','7k/6pp/8/8/8/8/5PPP/4Q1K1 w - - 0 1'];
-function puzzle(){var fen=PZ[Math.floor(Date.now()/864e5)%PZ.length],c=new Chess(fen),o=overlay(),msg=el('strong',(c.turn()==='w'?'White':'Black')+' to move: mate in 1'),b=el('div'),sel=null;b.id='kcPz';
-function draw(){b.textContent='';c.board().forEach(function(row,y){row.forEach(function(p,x){var sq='abcdefgh'[x]+(8-y),s=el('i',null,function(){if(c.in_checkmate())return;if(p&&p.color===c.turn())sel=sq;else if(sel){var m=c.move({from:sel,to:sq,promotion:'q'});if(m){if(c.in_checkmate())msg.textContent='Checkmate! Puzzle solved';else{c.undo();msg.textContent='Not mate, try again'}}sel=null}draw()},((x+y)%2?'d':'')+(sel===sq?' s':''));if(p){var k=el('span',null,null,'pc-sprite');k.dataset.piece=p.color+p.type;s.append(k)}b.append(s)})})}
-draw();o.append(msg,b,el('button','Close',function(){o.remove()}))}
+var PZ=[
+  '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1',
+  'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4',
+  '6rk/6pp/7N/8/8/8/8/6K1 w - - 0 1',
+  'rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2',
+  '7k/6pp/8/8/8/8/5PPP/4Q1K1 w - - 0 1'
+];
+function puzzle(){
+  function create(fen){return window.kcCreateChess?window.kcCreateChess(fen):(typeof Chess==='function'?new Chess(fen):null)}
+  function mateMoves(position){
+    var mates=[];
+    position.moves({verbose:true}).forEach(function(move){
+      var played=position.move({from:move.from,to:move.to,promotion:move.promotion||'q'});
+      if(played&&position.in_checkmate())mates.push(move.from+move.to+(move.promotion||''));
+      if(played)position.undo();
+    });
+    return mates;
+  }
+  var valid=PZ.map(function(fen){try{var position=create(fen);return position&&mateMoves(position).length?fen:null}catch(_){return null}}).filter(Boolean);
+  if(!valid.length){say('Today’s puzzle could not load. Refresh and try again.');return}
+  var fen=valid[Math.floor(Date.now()/864e5)%valid.length],c=create(fen);
+  if(!c){say('Chess rules could not load. Refresh and try again.');return}
+  var side=c.turn(),blackAtBottom=side==='b',selected=null,solved=false;
+  var o=overlay(),head=el('div',null,null,'kc-pz-head'),eyebrow=el('span','TACTIC OF THE DAY',null,'kc-pz-eyebrow');
+  head.append(eyebrow,el('strong','Mate in one'));
+  var msg=el('p',(side==='w'?'White':'Black')+' to move. Find checkmate in one.',null,'kc-pz-status');
+  msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');
+  var b=el('div');b.id='kcPz';b.setAttribute('role','grid');b.setAttribute('aria-label','Daily chess puzzle board');
+  var help=el('p','Tap a piece to see all of its legal moves.',null,'kc-pz-help');
+  var actions=el('div',null,null,'kc-pz-actions');
+  function announce(text){msg.textContent=text}
+  function draw(){
+    b.textContent='';
+    var position=c.board(),legal=selected?c.moves({square:selected,verbose:true}):[],targets={};
+    legal.forEach(function(move){targets[move.to]=move});
+    for(var row=0;row<8;row++)for(var col=0;col<8;col++){
+      var rr=blackAtBottom?7-row:row,ff=blackAtBottom?7-col:col;
+      var sq='abcdefgh'[ff]+(8-rr),piece=position[rr]&&position[rr][ff],target=targets[sq];
+      var classes='kc-pz-square '+(((rr+ff)%2===0)?'light':'dark');
+      if(selected===sq)classes+=' selected';
+      if(target)classes+=piece?' is-legal capture':' is-legal';
+      var square=el('button',null,function(targetSq){return function(){
+        if(solved)return;
+        var current=c.get(targetSq);
+        if(current&&current.color===side){selected=selected===targetSq?null:targetSq;announce(selected?'Legal moves are marked on the board.':'Select a piece to see its legal moves.');draw();return}
+        if(!selected)return;
+        var legalMove=c.moves({square:selected,verbose:true}).find(function(move){return move.to===targetSq});
+        if(!legalMove){announce('Choose one of the highlighted legal squares.');return}
+        var played=c.move({from:selected,to:targetSq,promotion:legalMove.promotion||'q'});
+        selected=null;
+        if(played&&c.in_checkmate()){solved=true;announce('Puzzle solved. Checkmate!');}
+        else{if(played)c.undo();announce('That move is legal, but it is not mate. Try again.');}
+        draw();
+      }}(sq),classes);
+      square.type='button';square.setAttribute('role','gridcell');
+      square.setAttribute('aria-label',sq+(piece?' '+(piece.color==='w'?'White ':'Black ')+({p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'}[piece.type]):'')+(target?' legal move':''));
+      if(piece){var sprite=el('span',null,null,'pc-sprite');sprite.dataset.piece=piece.color+piece.type;square.append(sprite)}
+      if(col===0)square.append(el('span',String(8-rr),null,'kc-pz-coord rank'));
+      if(row===7)square.append(el('span','abcdefgh'[ff],null,'kc-pz-coord file'));
+      b.append(square);
+    }
+  }
+  actions.append(el('button','Reset puzzle',function(){c=create(fen);selected=null;solved=false;announce((side==='w'?'White':'Black')+' to move. Find checkmate in one.');draw()}));
+  actions.append(el('button','Close',function(){o.remove()}));
+  draw();o.append(head,msg,b,help,actions);
+}
 var grid=document.querySelector('#kcHome div'),h=grid.querySelector('h1'),crest=document.querySelector('.hdr .kc-crest');if(crest)h.prepend(crest.cloneNode(true));
 function card(t,btn,f){var c=el('section',null,null,'kc-card');c.append(el('strong',t),el('button',btn,f));grid.append(c);return c}
 card('Daily puzzle',"Solve today's puzzle",puzzle);
 card('Daily game','Play a friend, 1 day clock',function(){var s=$('kcTimeControl');if(s)s.value='86400';grid.querySelector('[data-m="friend"]').click()});
 })();</script>
-<style id="kc-v3">#kcHome{background:radial-gradient(circle at 50% 0,#2e3a24,#161512 55%)!important}#kcHome button{transition:transform .15s,box-shadow .15s}#kcHome button:hover{transform:translateY(-3px);box-shadow:0 8px 22px #0008}#kcHome .kc-card button{background:#81b64c;color:#10130c;border:0;font-weight:800}</style>
-<script>(function(){
-var grid=document.querySelector('#kcHome div');if(!grid)return;
-function el(t,x,f){var e=document.createElement(t);if(x)e.textContent=x;if(f)e.onclick=f;return e}
-function load(k){try{return +localStorage.getItem(k)||0}catch(e){return 0}}
-function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function open(){var o=el('div');o.className='kc-ov';var m=el('strong'),b=el('div');b.id='kcPz';o.append(m,b,el('button','Close',function(){o.remove()}));document.body.append(o);return{o:o,m:m,b:b}}
-function board(b,c,sel,tap){b.textContent='';for(var y=0;y<8;y++)for(var x=0;x<8;x++){(function(x,y){var sq='abcdefgh'[x]+(8-y),s=el('i',null,function(){tap(sq)}),p=c&&c.get(sq);s.dataset.sq=sq;s.className=((x+y)%2?'d':'')+(sq===sel?' s':'');if(p){var k=el('span');k.className='pc-sprite';k.dataset.piece=p.color+p.type;s.append(k)}b.append(s)})(x,y)}}
-function coords(){var v=open(),score=0,end=Date.now()+30000,t,target;
-function next(){target='abcdefgh'[Math.random()*8|0]+(1+(Math.random()*8|0))}
-function text(){v.m.textContent='Tap '+target+'  |  Score '+score+'  |  '+Math.max(0,Math.ceil((end-Date.now())/1000))+'s'}
-next();board(v.b,null,null,function(sq){if(Date.now()<end&&sq===target){score++;next();text()}});text();
-t=setInterval(function(){if(!v.o.isConnected)return clearInterval(t);if(Date.now()>=end){clearInterval(t);var best=Math.max(score,load('kcCoordBest'));save('kcCoordBest',best);v.m.textContent='Time! Score '+score+'  |  Best '+best}else text()},250)}
-var F=["6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1", "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4", "6rk/6pp/7N/8/8/8/8/6K1 w - - 0 1", "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2", "7k/6pp/8/8/8/8/5PPP/4Q1K1 w - - 0 1", "7k/5Q2/6K1/8/8/8/8/8 w - - 0 1", "k7/8/1K6/8/8/8/8/7R w - - 0 1", "r5k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1", "6k1/4Rppp/8/8/8/8/5PPP/6K1 w - - 0 1"];
-function streak(){var v=open(),n=0,i=Math.random()*F.length|0,c,sel,busy;
-function next(){i=(i+1)%F.length;c=new Chess(F[i]);sel=null;busy=false;v.m.textContent=(c.turn()==='w'?'White':'Black')+' mates in 1  |  Streak '+n+'  |  Best '+load('kcStreakBest');draw()}
-function draw(){board(v.b,c,sel,function(sq){if(busy)return;var p=c.get(sq);if(p&&p.color===c.turn())sel=sq;else if(sel){var m=c.move({from:sel,to:sq,promotion:'q'});sel=null;if(m){busy=true;if(c.in_checkmate()){n++;save('kcStreakBest',Math.max(n,load('kcStreakBest')));v.m.textContent='Checkmate!'}else{n=0;v.m.textContent='Not mate. Streak reset'}draw();setTimeout(next,900);return}}draw()})}
-next()}
-[['Puzzle streak','Start solving',streak],['Coordinate trainer','30 second challenge',coords]].forEach(function(a){var c=el('section');c.className='kc-card';c.append(el('strong',a[0]),el('button',a[1],a[2]));grid.append(c)});
-})();</script>
+<style id="kc-product-redesign">
+  .app-shell {
+    width: min(100%, 1240px);
+    max-width: 1240px;
+    padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(30px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  }
+
+  .hdr { margin-bottom: 2px; }
+  .eng-status-bar { margin-bottom: 0; border-radius: 12px; }
+  .quick-bar { margin: 0; gap: 10px; }
+  .quick-bar select, .engine-picker { min-height: 48px; border-radius: 12px; }
+  .eval-card, .app-shell > .card, .p-strip {
+    border-radius: 15px;
+    box-shadow: 0 10px 28px rgba(0,0,0,.09);
+  }
+  .eval-card, .app-shell > .card { padding: 15px; }
+  .p-strip { min-height: 54px; padding: 9px 12px; }
+  .bw { gap: 10px; align-items: stretch; min-height: 0; }
+  .bw .bar { width: 20px; min-width: 20px; min-height: 0; border-radius: 8px; }
+  .board-wrap { width: min(100%, 760px); margin: 0 auto; }
+  #board {
+    width: 100%;
+    min-height: 0;
+    border: 2px solid color-mix(in srgb, var(--bd) 75%, transparent);
+    border-radius: 13px;
+    box-shadow: 0 16px 38px rgba(0,0,0,.2);
+  }
+  #board .co {
+    font-size: clamp(9px, 1.1vw, 12px);
+    font-weight: 800;
+    text-shadow: 0 1px 2px rgba(0,0,0,.18);
+  }
+  .sq.l .co { color: color-mix(in srgb, var(--dk) 84%, #10130f); }
+  .sq.d .co { color: color-mix(in srgb, var(--lt) 90%, white); }
+  .app-shell > .card { border: 1px solid var(--bd); }
+  .app-shell > .card > b { font-family: "Space Grotesk", Inter, sans-serif; font-size: 16px; }
+  .dev-footer { margin-top: 0; padding: 8px 2px; }
+
+  #kcHome {
+    background:
+      radial-gradient(ellipse at 15% 0%, rgba(137,188,94,.13), transparent 33%),
+      radial-gradient(ellipse at 100% 45%, rgba(195,160,91,.08), transparent 34%),
+      #11150f;
+  }
+  #kcHome .kc-home-layout {
+    width: min(100%, 980px);
+    max-width: 980px;
+    grid-template-columns: minmax(0, 1.12fr) minmax(310px, .88fr);
+    align-items: stretch;
+    gap: 14px;
+  }
+  #kcHome .kc-home-head { grid-column: 1 / -1; }
+  #kcHome .kc-home-hero { grid-column: 1; grid-row: 2 / span 2; min-height: 100%; }
+  #kcHome .kc-home-panel { grid-column: 2; grid-row: 2; }
+  #kcHome .kc-home-modes { grid-column: 2; grid-row: 3; }
+  #kcHome .kc-card { grid-column: 1 / -1; }
+  #kcHome .kc-home-hero, #kcHome .kc-home-panel { box-shadow: 0 18px 48px rgba(0,0,0,.2); }
+  #kcHome .kc-home-hero { border-color: #46583b; }
+  #kcHome .kc-home-primary { box-shadow: 0 8px 22px rgba(137,188,94,.17); }
+  #kcHome .kc-card button { background: #81b64c; color: #10130c; border: 0; font-weight: 800; }
+  #kcHome .kc-home-secondary:hover, #kcHome .kc-home-modes button:hover { border-color: #70865a; background: #252c20; }
+
+  .kc-ov { overflow: auto; justify-content: center; }
+  .kc-pz-head { width: min(100%, 480px); display: grid; gap: 3px; }
+  .kc-pz-eyebrow { color: #9dcc72; font-size: 10px; font-weight: 850; letter-spacing: 1.7px; }
+  .kc-pz-head strong { font: 700 24px/1.1 "Space Grotesk", Inter, sans-serif; }
+  .kc-pz-status { width: min(100%, 480px); margin: 0; color: #dce5d5; font-size: 13px; text-align: left; }
+  #kcPz {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-rows: repeat(8, minmax(0, 1fr));
+    width: min(100%, 480px, 68vh);
+    aspect-ratio: 1;
+    flex: none;
+    overflow: hidden;
+    border: 7px solid #20271b;
+    border-radius: 12px;
+    background: #20271b;
+    box-shadow: 0 18px 45px rgba(0,0,0,.4);
+  }
+  #kcPz .kc-pz-square {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  #kcPz .kc-pz-square.light { background: #eeeed2; }
+  #kcPz .kc-pz-square.dark { background: #779556; }
+  #kcPz .kc-pz-square.selected { box-shadow: inset 0 0 0 999px rgba(125,190,81,.4); }
+  #kcPz .kc-pz-square.is-legal::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    width: 25%;
+    height: 25%;
+    border-radius: 50%;
+    background: rgba(20,25,18,.44);
+    pointer-events: none;
+  }
+  #kcPz .kc-pz-square.capture::after {
+    width: 83%;
+    height: 83%;
+    border: clamp(3px, .75vw, 6px) solid rgba(20,25,18,.43);
+    background: transparent;
+  }
+  #kcPz .pc-sprite { width: 84%; height: 84%; }
+  #kcPz .kc-pz-coord {
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+    font: 800 clamp(8px, 1.3vw, 12px)/1 Inter, system-ui, sans-serif;
+  }
+  #kcPz .kc-pz-coord.rank { top: 3px; left: 4px; }
+  #kcPz .kc-pz-coord.file { right: 4px; bottom: 3px; }
+  #kcPz .light .kc-pz-coord { color: #607d42; }
+  #kcPz .dark .kc-pz-coord { color: #eff1d6; }
+  .kc-pz-help { width: min(100%, 480px); margin: 0; color: #9eaa96; font-size: 11px; text-align: left; }
+  .kc-pz-actions { display: flex; width: min(100%, 480px); gap: 8px; }
+  .kc-pz-actions button { flex: 1; }
+
+  @media (min-width: 980px) {
+    .app-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(330px, .92fr);
+      grid-template-areas:
+        "header header"
+        "status status"
+        "quick quick"
+        "top eval"
+        "board eval"
+        "bottom eval"
+        "hint lines"
+        "controls lines"
+        "graph review"
+        "moves review"
+        "footer footer";
+      align-items: start;
+      column-gap: 18px;
+      row-gap: 12px;
+    }
+    .hdr { grid-area: header; }
+    .eng-status-bar { grid-area: status; }
+    .quick-bar { grid-area: quick; }
+    .eval-card { grid-area: eval; position: sticky; top: 12px; }
+    #topStrip { grid-area: top; }
+    .bw { grid-area: board; }
+    #botStrip { grid-area: bottom; }
+    #boardGuide { grid-area: hint; margin: 0 !important; }
+    #controlsCard { grid-area: controls; }
+    #linesCard { grid-area: lines; }
+    #advGraphCard { grid-area: graph; }
+    #movesCard { grid-area: moves; }
+    #moveInsights { grid-area: review; }
+    .dev-footer { grid-area: footer; }
+    #kcLiveActions { display: none; }
+  }
+  @media (max-width: 979px) {
+    #kcHome .kc-home-layout { grid-template-columns: minmax(0, 1fr); }
+    #kcHome .kc-home-head, #kcHome .kc-home-hero, #kcHome .kc-home-panel,
+    #kcHome .kc-home-modes, #kcHome .kc-card { grid-column: 1; grid-row: auto; }
+    #kcHome .kc-home-hero { min-height: 0; }
+  }
+  @media (max-width: 480px) {
+    .app-shell { padding-left: 10px; padding-right: 10px; }
+    .quick-bar { gap: 6px; }
+    .quick-bar select, .engine-picker { min-height: 44px; }
+    .eval-card, .app-shell > .card { padding: 12px; }
+    .bw { gap: 7px; }
+    .bw .bar { width: 16px; min-width: 16px; }
+    #board { border-radius: 8px; }
+    #kcHome .kc-home-hero { padding: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #kcHome button { transition: none; }
+  }
+</style>
+<script>
+(function(){
+  var grid=document.querySelector('#kcHome .kc-home-layout');
+  if(!grid)return;
+  function el(tag,text,action,className){
+    var node=document.createElement(tag);
+    if(text!=null)node.textContent=text;
+    if(action)node.onclick=action;
+    if(className)node.className=className;
+    return node;
+  }
+  function load(key){try{return +localStorage.getItem(key)||0}catch(_){return 0}}
+  function save(key,value){try{localStorage.setItem(key,value)}catch(_){}}
+  function makeChess(fen){return window.kcCreateChess?window.kcCreateChess(fen):(typeof Chess==='function'?new Chess(fen):null)}
+  function open(){
+    var overlay=el('div',null,null,'kc-ov'),message=el('strong'),board=el('div');
+    overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');
+    message.className='kc-pz-status';message.setAttribute('role','status');message.setAttribute('aria-live','polite');
+    board.id='kcPz';board.setAttribute('role','grid');board.setAttribute('aria-label','Chess training board');
+    overlay.append(message,board,el('button','Close',function(){overlay.remove()}));
+    document.body.append(overlay);
+    return{overlay:overlay,message:message,board:board};
+  }
+  function drawBoard(root,chess,selected,onSquare){
+    root.textContent='';
+    var blackAtBottom=!!chess&&chess.turn()==='b',targets={};
+    if(chess&&selected)chess.moves({square:selected,verbose:true}).forEach(function(move){targets[move.to]=move});
+    for(var row=0;row<8;row++)for(var col=0;col<8;col++){
+      var rr=blackAtBottom?7-row:row,ff=blackAtBottom?7-col:col;
+      var square='abcdefgh'[ff]+(8-rr),piece=chess&&chess.get(square),target=targets[square];
+      var classes='kc-pz-square '+(((rr+ff)%2===0)?'light':'dark');
+      if(selected===square)classes+=' selected';
+      if(target)classes+=piece?' is-legal capture':' is-legal';
+      var cell=el('button',null,function(sq){return function(){onSquare(sq)}}(square),classes);
+      cell.type='button';cell.setAttribute('role','gridcell');
+      cell.setAttribute('aria-label',square+(piece?' '+(piece.color==='w'?'White ':'Black ')+({p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'}[piece.type]):'')+(target?' legal move':''));
+      if(piece){var sprite=el('span');sprite.className='pc-sprite';sprite.dataset.piece=piece.color+piece.type;cell.append(sprite)}
+      if(col===0)cell.append(el('span',String(8-rr),null,'kc-pz-coord rank'));
+      if(row===7)cell.append(el('span','abcdefgh'[ff],null,'kc-pz-coord file'));
+      root.append(cell);
+    }
+  }
+  function hasMateInOne(fen){
+    try{
+      var chess=makeChess(fen),found=false;
+      if(!chess)return false;
+      chess.moves({verbose:true}).some(function(move){
+        var played=chess.move({from:move.from,to:move.to,promotion:move.promotion||'q'});
+        found=!!played&&chess.in_checkmate();
+        if(played)chess.undo();
+        return found;
+      });
+      return found;
+    }catch(_){return false}
+  }
+  var puzzles=[
+    '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1',
+    'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4',
+    '6rk/6pp/7N/8/8/8/8/6K1 w - - 0 1',
+    'rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2',
+    '7k/6pp/8/8/8/8/5PPP/4Q1K1 w - - 0 1',
+    '7k/5Q2/6K1/8/8/8/8/8 w - - 0 1',
+    'k7/8/1K6/8/8/8/8/7R w - - 0 1',
+    'r5k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1',
+    '6k1/4Rppp/8/8/8/8/5PPP/6K1 w - - 0 1'
+  ];
+  function startStreak(){
+    var playable=puzzles.filter(hasMateInOne);
+    if(!playable.length){window.toast&&window.toast('No puzzle could be loaded right now.');return}
+    var session=open(),streak=0,index=Math.random()*playable.length|0,chess=null,selected=null,busy=false;
+    function next(){
+      if(!session.overlay.isConnected)return;
+      index=(index+1)%playable.length;chess=makeChess(playable[index]);selected=null;busy=false;
+      session.message.textContent=(chess.turn()==='w'?'White':'Black')+' to move · Mate in one · Streak '+streak+' · Best '+load('kcStreakBest');
+      draw();
+    }
+    function draw(){drawBoard(session.board,chess,selected,function(square){
+      if(busy)return;
+      var piece=chess.get(square);
+      if(piece&&piece.color===chess.turn()){
+        selected=selected===square?null:square;
+        session.message.textContent=selected?'Legal moves are marked · Streak '+streak+' · Best '+load('kcStreakBest'):'Select a piece · Streak '+streak+' · Best '+load('kcStreakBest');
+      }else if(selected){
+        var legal=chess.moves({square:selected,verbose:true}).find(function(move){return move.to===square});
+        if(!legal){session.message.textContent='Tap a highlighted legal square, or select another piece.';return}
+        var played=chess.move({from:selected,to:square,promotion:legal.promotion||'q'});selected=null;
+        if(played){
+          busy=true;
+          if(chess.in_checkmate()){streak++;save('kcStreakBest',Math.max(streak,load('kcStreakBest')));session.message.textContent='Checkmate! Streak '+streak+' · Best '+load('kcStreakBest')}
+          else{streak=0;session.message.textContent='Legal move, but not mate. Streak reset.'}
+          drawBoard(session.board,chess,null,function(){});
+          setTimeout(next,900);return;
+        }
+      }
+      draw();
+    })}
+    next();
+  }
+  function startCoordinates(){
+    var session=open(),score=0,end=Date.now()+30000,timer=0,target='';
+    function nextSquare(){target='abcdefgh'[Math.random()*8|0]+(1+(Math.random()*8|0))}
+    function update(){session.message.textContent='Tap '+target+' · Score '+score+' · '+Math.max(0,Math.ceil((end-Date.now())/1000))+'s'}
+    nextSquare();drawBoard(session.board,null,null,function(square){if(Date.now()<end&&square===target){score++;nextSquare();update()}});update();
+    timer=setInterval(function(){
+      if(!session.overlay.isConnected){clearInterval(timer);return}
+      if(Date.now()>=end){
+        clearInterval(timer);var best=Math.max(score,load('kcCoordBest'));save('kcCoordBest',best);
+        session.message.textContent='Time · Score '+score+' · Best '+best;
+      }else update();
+    },250);
+  }
+  [['Puzzle streak','Keep finding mate in one',startStreak],['Coordinate trainer','Find squares in 30 seconds',startCoordinates]].forEach(function(item){
+    var card=el('section',null,null,'kc-card');
+    card.append(el('strong',item[0]),el('button',item[1],item[2]));
+    grid.append(card);
+  });
+})();
+</script>
+<style id="kc-dashboard-refresh">
+  :root, :root:not([data-theme="light"]) {
+    --bg: #11150f;
+    --fg: #edf1e9;
+    --card: #1b2119;
+    --card-2: #151a14;
+    --mut: #a0aa9a;
+    --bd: #303a2e;
+    --ac: #81b64c;
+    --ac-hover: #93c85a;
+    --ac-soft: rgba(129, 182, 76, .14);
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f1f3ef;
+    --fg: #20261d;
+    --card: #fff;
+    --card-2: #f7f8f5;
+    --mut: #626c5d;
+    --bd: #d8ddd3;
+    --ac: #739e45;
+    --ac-hover: #60853a;
+    --ac-soft: rgba(115, 158, 69, .14);
+  }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme]) {
+      color-scheme: light;
+      --bg: #f1f3ef;
+      --fg: #20261d;
+      --card: #fff;
+      --card-2: #f7f8f5;
+      --mut: #626c5d;
+      --bd: #d8ddd3;
+      --ac: #739e45;
+      --ac-hover: #60853a;
+      --ac-soft: rgba(115, 158, 69, .14);
+    }
+  }
+  .variant-status {
+    display: block;
+    padding: 8px 12px;
+    border: 1px solid color-mix(in srgb, var(--ac) 42%, var(--bd));
+    border-radius: 10px;
+    background: var(--ac-soft);
+    color: var(--fg);
+    font-size: 12px;
+    font-weight: 750;
+  }
+  .variant-status[hidden] { display: none !important; }
+  #kcBottomNav[hidden] { display: none !important; }
+  #kcBottomNav {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    background: rgba(18, 22, 16, .96);
+    border-color: #30382d;
+  }
+  #kcBottomNav button { color: #aab4a3; }
+  #kcBottomNav button.active { color: #c8e5aa; background: #283522; }
+
+  #kcHome {
+    background:
+      radial-gradient(ellipse at 11% -10%, rgba(129, 182, 76, .18), transparent 34%),
+      radial-gradient(ellipse at 96% 36%, rgba(69, 102, 47, .12), transparent 32%),
+      #11150f;
+    color: #edf1e9;
+    padding: max(22px, env(safe-area-inset-top)) 22px max(30px, env(safe-area-inset-bottom));
+  }
+  #kcHome .kc-home-layout {
+    width: min(100%, 1380px);
+    max-width: 1380px;
+    grid-template-columns: minmax(190px, 220px) minmax(390px, 1.2fr) minmax(310px, .82fr);
+    grid-auto-rows: min-content;
+    align-items: start;
+    gap: 18px;
+  }
+  #kcHome .kc-home-head { grid-column: 1 / -1; padding: 4px 2px 16px; }
+  #kcHome .kc-home-head p { color: #a7ad9e; }
+  #kcHome .kc-home-sidebar {
+    grid-column: 1;
+    grid-row: 2 / span 5;
+    position: sticky;
+    top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 13px 10px;
+    border: 1px solid #30382d;
+    border-radius: 18px;
+    background: rgba(27, 33, 25, .88);
+  }
+  #kcHome .kc-side-eyebrow { padding: 5px 9px 9px; color: #87927e; font-size: 9px; font-weight: 850; letter-spacing: 1.4px; }
+  #kcHome .kc-home-sidebar button {
+    min-height: 44px;
+    padding: 10px 11px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: transparent;
+    color: #b8c1b1;
+    text-align: left;
+    font-size: 12px;
+  }
+  #kcHome .kc-home-sidebar button:hover { border-color: #3c4935; background: #20281c; }
+  #kcHome .kc-home-sidebar button.active { border-color: #3e5830; background: #2a3921; color: #c5e69e; }
+  #kcHome .kc-home-layout .kc-side-note { display: grid; gap: 5px; margin-top: 12px; padding: 12px 10px 4px; border-top: 1px solid #30382d; }
+  #kcHome .kc-side-note strong { color: #dbe7d1; font-size: 11px; }
+  #kcHome .kc-side-note small { color: #929c8b; font-size: 10px; line-height: 1.5; }
+  #kcHome .kc-home-hero { grid-column: 2; grid-row: 2; min-height: 325px; padding: 28px; }
+  #kcHome .kc-home-hero h2 { max-width: 560px; font-size: clamp(38px, 5.6vw, 60px); }
+  #kcHome .kc-home-hero > p { max-width: 440px; font-size: 14px; }
+  #kcHome .kc-home-actions { max-width: 470px; }
+  #kcHome .kc-home-clocks { grid-column: 3; grid-row: 2 / span 2; }
+  #kcHome .kc-home-modes { grid-column: 2; grid-row: 3; }
+  #kcHome .kc-variant-panel { grid-column: 2; grid-row: 4; }
+  #kcHome .kc-customize-card { grid-column: 3; grid-row: 4 / span 2; }
+  #kcHome .kc-home-panel { border-color: #303a2e; background: #1b2119; }
+  #kcHome .kc-panel-icon { background: #283522; color: #a5d37a; }
+  #kcHome .kc-variant-list { display: grid; gap: 7px; margin: 14px 0 9px; }
+  #kcHome .kc-variant-list button {
+    display: grid;
+    gap: 3px;
+    min-height: 54px;
+    padding: 10px 12px;
+    border: 1px solid #343e31;
+    border-radius: 11px;
+    background: #151a14;
+    text-align: left;
+  }
+  #kcHome .kc-variant-list button.active { border-color: #81b64c; background: #26341f; }
+  #kcHome .kc-variant-list strong { color: #eef3e9; font-size: 12px; }
+  #kcHome .kc-variant-list small { color: #9ca895; font-size: 10px; font-weight: 500; }
+  #kcHome .kc-variant-start, #kcHome .kc-customize-more {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 7px;
+    border: 0;
+    background: #81b64c;
+    color: #12170e;
+    text-align: left;
+  }
+  #kcHome .kc-variant-start span, #kcHome .kc-customize-more span { padding: 0; font-size: 18px; }
+  #kcHome .kc-customize-fields { display: grid; gap: 9px; margin: 14px 0; }
+  #kcHome .kc-customize-fields label { display: grid; grid-template-columns: 70px minmax(0, 1fr); align-items: center; gap: 9px; color: #b0b9a9; font-size: 11px; letter-spacing: 0; }
+  #kcHome .kc-customize-fields select { font-size: 11px; }
+  #kcHome .kc-customize-more { border: 1px solid #3b4635; background: #20271c; color: #dce8d1; }
+  #kcHome .kc-card { grid-column: 2 / -1; margin: 0; border-color: #303a2e; background: #1b2119; }
+  #kcHome .kc-card button { min-height: 42px; background: #81b64c; color: #12170e; }
+  #kcHome button:focus-visible { outline: 2px solid #b8e18d; outline-offset: 2px; }
+
+  @media (max-width: 979px) {
+    #kcHome { padding-left: 14px; padding-right: 14px; }
+    #kcHome .kc-home-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    #kcHome .kc-home-head, #kcHome .kc-home-sidebar, #kcHome .kc-home-hero,
+    #kcHome .kc-home-clocks, #kcHome .kc-home-modes, #kcHome .kc-variant-panel,
+    #kcHome .kc-customize-card, #kcHome .kc-card { grid-column: 1; grid-row: auto; }
+    #kcHome .kc-home-sidebar { position: sticky; z-index: 4; top: 0; flex-direction: row; overflow-x: auto; gap: 5px; padding: 7px; border-radius: 13px; backdrop-filter: blur(14px); }
+    #kcHome .kc-side-eyebrow, #kcHome .kc-side-note { display: none; }
+    #kcHome .kc-home-sidebar button { flex: 0 0 auto; min-height: 40px; padding: 9px 11px; white-space: nowrap; }
+    #kcHome .kc-home-hero { min-height: 0; padding: 22px; }
+    #kcHome .kc-home-clocks { grid-row: auto; }
+    #kcHome .kc-card { grid-column: 1; }
+  }
+  @media (max-width: 520px) {
+    #kcHome { padding-left: 11px; padding-right: 11px; }
+    #kcHome .kc-home-head { align-items: center; }
+    #kcHome .kc-home-profile { padding: 9px 10px; }
+    #kcHome .kc-home-hero { padding: 19px; }
+    #kcHome .kc-home-hero h2 { font-size: 37px; }
+    #kcHome .kc-home-modes { grid-template-columns: 1fr; }
+    #kcHome .kc-customize-fields label { grid-template-columns: 58px minmax(0, 1fr); }
+    #kcBottomNav { padding-left: 5px; padding-right: 5px; gap: 2px; }
+    #kcBottomNav button { font-size: 10px; padding: 11px 1px; }
+  }
+</style>
 </body>
 </html>

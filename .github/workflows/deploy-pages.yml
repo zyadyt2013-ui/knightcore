@@ -27,6 +27,15 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Install Rust WebAssembly target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Build Rust variant rules
+        run: |
+          rustc --edition=2021 --target wasm32-unknown-unknown \
+            --crate-type cdylib -C opt-level=s -C panic=abort \
+            src/variant_rules.rs -o assets/variant-rules.wasm
       - name: Add Stockfish 19
         run: |
           npm pack stockfish@19.0.2
@@ -34,6 +43,12 @@ jobs:
           mkdir -p engine
           cp package/bin/stockfish-19-lite-single.js package/bin/stockfish-19-lite-single.wasm package/Copying.txt engine/
           rm -rf package stockfish-19.0.2.tgz
+      - name: Add Maia 3 model
+        run: |
+          mkdir -p engine/maia3
+          curl --fail --location --retry 3 --retry-delay 2 \
+            https://huggingface.co/bqrio/maia3-onnx/resolve/923df9a2e9396b54a09b168bb858ebbd5e5b76bc/maia3-5m.fp16.onnx \
+            --output engine/maia3/maia3-5m.fp16.onnx
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
