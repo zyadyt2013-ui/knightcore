@@ -2497,6 +2497,15 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
     }
   }
 
+  // Rust (WebAssembly) picks the move label; the JavaScript rules stay as a backup.
+  let kcRust = null;
+  const KC_LABELS = ['brilliant', 'great', 'correct', 'tricky', 'excellent', 'good', 'miss', 'inaccuracy', 'bad', 'blunder'];
+  fetch(new URL('assets/analysis.wasm', document.baseURI))
+    .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
+    .then((b) => WebAssembly.instantiate(b, {}))
+    .then((w) => { kcRust = w.instance.exports; })
+    .catch((e) => console.warn('Rust analysis unavailable:', e));
+
   function classify(i) {
     try {
       const h = hist[i];
@@ -2545,6 +2554,7 @@ if ((!m || m[1] === '1') && skill >= 20 && !s.includes('bound')) paintLive(fen, 
       else if (loss < 10) k = 'inaccuracy';
       else if (loss < 20) k = 'bad';
       else k = 'blunder';
+      if (kcRust) k = KC_LABELS[kcRust.kc_classify(bestWP, aw, gap, oppGap, !!isBest | (!!h.sac << 1) | (prevBad << 2) | (!!recap << 3))];
       h.cls = k;
       h.wpw = h.color === 'w' ? aw : 100 - aw;
     } catch (_) {}
