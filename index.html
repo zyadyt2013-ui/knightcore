@@ -2137,6 +2137,7 @@ function paintLive(fen, line, depth) {
       tt = setTimeout(() => { e.style.display = 'none'; }, 2500);
     } catch (_) {}
   };
+  window.toast = toast;
 
   function copyText(text, label) {
     try {
@@ -4831,11 +4832,16 @@ const pr = e.target.closest('[data-pr]');
         channel.on('presence',{event:'sync'},()=>{
             if(lobby!==channel||!lobbyWanted||netFinished)return;
             const state=channel.presenceState();
-            const wait=Object.keys(state).sort((a,b)=>state[a][0].since-state[b][0].since||a.localeCompare(b));
+            const wanted=queueState();
+            // Only queue players who picked the same clock and increment.
+            const wait=Object.keys(state).filter((key)=>{
+              const meta=state[key]&&state[key][0];
+              return meta&&String(meta.timeControl||'600')===wanted.timeControl&&String(meta.increment||'0')===wanted.increment;
+            }).sort((a,b)=>state[a][0].since-state[b][0].since||a.localeCompare(b));
             const i=wait.indexOf(id);
             if(i<0||i%2||!wait[i+1])return; // the earlier player of each pair invites
-            const tc=state[wait[i]]?.[0]?.timeControl||'600';
-            const inc=state[wait[i]]?.[0]?.increment||'0';
+            const tc=state[wait[i]]?.[0]?.timeControl||wanted.timeControl;
+            const inc=state[wait[i]]?.[0]?.increment||wanted.increment;
             channel.send({type:'broadcast',event:'match',payload:{to:wait[i+1],room:id,timeControl:tc,increment:inc}})
               .then(()=>{if(lobby===channel)start(id,'w',tc,inc);})
               .catch(()=>{
@@ -5111,7 +5117,7 @@ window.addEventListener('load', function () {
   var $=function(i){return document.getElementById(i)}, last='';
   function el(tag,text,fn){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(fn)e.onclick=fn;return e}
   function page(){var r=$('kcP').firstElementChild;r.textContent='';$('kcP').style.display='block';r.append(el('button','← Back',function(){$('kcP').style.display='none'}));return r}
-  function resultOf(moves){var c=window.kcCreateChess?window.kcCreateChess():(typeof Chess==='function'?new Chess() : null);if(!c)return '*';moves.split(' ').filter(Boolean).forEach(function(m){c.move(m)});return c.in_checkmate()?(c.turn()==='w'?'0-1':'1-0'):c.in_draw()||c.in_stalemate()?'1/2-1/2':'*'}
+  function resultOf(moves){try{var c=window.kcCreateChess?window.kcCreateChess():(typeof Chess==='function'?new Chess() : null);if(!c)return '*';moves.split(' ').filter(Boolean).forEach(function(m){c.move(m)});return c.in_checkmate()?(c.turn()==='w'?'0-1':'1-0'):c.in_draw()||c.in_stalemate()?'1/2-1/2':'*'}catch(_){return '*'}}
   var settledRooms={};
   window.kcSettleRatedGame=async function(room,color,sans,opp,result){
     if(!window.kcUid||!room||!result||settledRooms[room])return;
